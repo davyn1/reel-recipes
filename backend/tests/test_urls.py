@@ -25,3 +25,10 @@ def test_reel_ids_keep_their_case():
 
 def test_non_instagram_urls_are_only_stripped():
     assert normalize_reel_url("  https://www.tiktok.com/@cook/video/123  ") == "https://www.tiktok.com/@cook/video/123"
+
+
+def test_reel_and_p_links_to_one_post_are_the_same():
+    """Muse links some posts as /p/<id>/ and others as /reel/<id>/; the post ID is what counts."""
+    assert normalize_reel_url("https://www.instagram.com/p/ChGaylBOg1-/") == normalize_reel_url(
+        "https://www.instagram.com/reel/ChGaylBOg1-/"
+    )

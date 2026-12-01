@@ -125,3 +125,23 @@ def test_dedupe_key_ignores_case_punctuation_and_spacing():
     c = Recipe.model_validate(recipe(title="Chili Oil"))
     assert a.dedupe_key == b.dedupe_key
     assert a.dedupe_key != c.dedupe_key
+
+
+def test_repeated_ingredients_are_never_merged():
+    """The same item can be used twice (bread crumbs in the mix and for coating)."""
+    r = Recipe.model_validate(recipe(ingredients=[
+        {"item": "Bread crumbs", "quantity": "1/4", "unit": "cup"},
+        {"item": "Eggs", "quantity": "2"},
+        {"item": "Bread crumbs", "notes": "for coating"},
+    ]))
+    assert [(i.item, i.quantity.text, i.notes) for i in r.ingredients] == [
+        ("Bread crumbs", "1/4", None), ("Eggs", "2", None), ("Bread crumbs", None, "for coating"),
+    ]
+
+
+def test_times_are_never_derived_from_steps():
+    r = Recipe.model_validate(recipe(
+        prep_minutes=None, cook_minutes=None,
+        steps=["Marinate for 1 hr.", "Bake for 25 minutes, then rest 10 mins."],
+    ))
+    assert r.prep_minutes == Amount() and r.cook_minutes == Amount()

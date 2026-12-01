@@ -30,7 +30,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | API health check | `backend/tests/test_health.py` |
 | Reel URL normalization | `backend/tests/test_urls.py` |
 | Quantity, servings and duration parsing | `backend/tests/test_amounts.py` |
-| Recipe schema: rejection reasons, cleaning, unreadable shapes, dedup key | `backend/tests/test_schema.py`, helpers in `backend/tests/conftest.py` |
+| Recipe schema: rejection reasons, cleaning, unreadable shapes, dedup key, repeated ingredients kept, times never taken from steps | `backend/tests/test_schema.py`, helpers in `backend/tests/conftest.py` |
 | Export loader: parse errors, rejections, wrapper, encodings, file discovery | `backend/tests/test_parse.py` |
 | Unit normalization | `backend/tests/test_units.py` |
 | Flags, "to taste" handling, the "most ingredients" boundary, review vs. information flags | `backend/tests/test_flags.py` |
