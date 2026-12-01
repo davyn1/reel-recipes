@@ -14,11 +14,13 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 
 | Feature | Files |
 |---|---|
+| Health check endpoint (`GET /api/health`) | `backend/app/main.py` |
 
 ## Tests
 
 | Area | Files |
 |---|---|
+| API health check | `backend/tests/test_health.py` |
 
 Tests use fake fixture data only.
 
