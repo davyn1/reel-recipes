@@ -15,9 +15,10 @@ import unicodedata
 from collections.abc import Callable
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, computed_field, field_validator, model_validator
 
 from app.importer.amounts import minutes_range, number_range, servings_range
+from app.importer.units import normalize_unit
 from app.importer.urls import normalize_reel_url
 
 
@@ -67,8 +68,14 @@ class Ingredient(BaseModel):
 
     item: str | None = None
     quantity: Amount = Amount()
-    unit: str | None = None
+    unit: str | None = None  # as Muse wrote it
     notes: str | None = None
+
+    @computed_field
+    @property
+    def unit_normalized(self) -> str | None:
+        """"tbsp" for tbs/tbsp/tablespoons, "lb" for lb/lbs/pound, …; None if the unit isn't known."""
+        return normalize_unit(self.unit)
 
     @field_validator("item", "unit", "notes", mode="before")
     @classmethod

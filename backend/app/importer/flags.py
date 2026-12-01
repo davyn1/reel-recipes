@@ -25,6 +25,7 @@ FLAG_DESCRIPTIONS = {
     "steps_unreadable": "steps isn't a list of text, or some steps aren't text, so they were left out",
     "tags_unreadable": "tags isn't a list of text, or some tags aren't text, so they were left out",
     "quantity_not_numeric": "some quantities have no numeric value (their text is kept)",
+    "unit_not_recognized": "some units aren't in the unit table (their text is kept)",
 }
 
 REVIEW_FLAGS = (
@@ -73,6 +74,8 @@ def compute_flags(recipe: Recipe) -> list[str]:
         flags.append(f"{name}_unreadable")
     if any(i.quantity.unparsed for i in recipe.ingredients):
         flags.append("quantity_not_numeric")
+    if any(i.unit and not i.unit_normalized for i in recipe.ingredients):
+        flags.append("unit_not_recognized")
     return flags
 
 

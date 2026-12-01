@@ -89,6 +89,7 @@ def test_more_than_half_unquantified_goes_to_review():
     ({"steps": ["Boil.", 3]}, "steps_unreadable"),
     ({"tags": "quick, easy"}, "tags_unreadable"),
     ({"ingredients": [{"item": "salt", "quantity": "a pinch"}]}, "quantity_not_numeric"),
+    ({"ingredients": [{"item": "butter", "quantity": 1, "unit": "knob"}]}, "unit_not_recognized"),
 ])
 def test_information_flags_do_not_hold_a_recipe_back(overrides, flag):
     c = classified(**overrides)
