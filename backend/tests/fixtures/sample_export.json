@@ -1,0 +1,74 @@
+[
+  {
+    "reel_url": "https://www.instagram.com/reel/FAKE001/?igsh=abc",
+    "title": "Fake Garlic Noodles",
+    "creator": "fake_cook_one",
+    "ingredients": [
+      {"item": "noodles", "quantity": 200, "unit": "g", "notes": null},
+      {"item": "garlic", "quantity": "4", "unit": "cloves", "notes": "minced"},
+      {"item": "salt", "quantity": null, "unit": null, "notes": "to taste"}
+    ],
+    "steps": ["Boil the noodles.", "Fry the garlic.", "Toss and season."],
+    "servings": "2",
+    "prep_minutes": 5,
+    "cook_minutes": "15 min",
+    "tags": ["Noodles", "quick"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/p/FAKE001/",
+    "title": "Fake Chili Oil",
+    "creator": "fake_cook_one",
+    "ingredients": [
+      {"item": "chili flakes", "quantity": "1/2", "unit": "cup", "notes": null},
+      {"item": "oil", "quantity": "1", "unit": "cup", "notes": null}
+    ],
+    "steps": ["Heat the oil.", "Pour over the flakes."],
+    "servings": null,
+    "prep_minutes": null,
+    "cook_minutes": "10-15 min",
+    "tags": []
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/FAKE001/",
+    "title": "fake garlic noodles!",
+    "creator": "fake_cook_one",
+    "ingredients": [{"item": "noodles", "quantity": 200, "unit": "g", "notes": null}],
+    "steps": ["Boil."],
+    "servings": 2,
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "tags": null
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/FAKE002/",
+    "title": "Fake Mystery Stew",
+    "creator": "fake_cook_two",
+    "ingredients": [
+      {"item": "beef", "quantity": null, "unit": null, "notes": null},
+      {"item": "carrots", "quantity": null, "unit": null, "notes": "chopped"},
+      {"item": "stock", "quantity": "1", "unit": "l", "notes": null}
+    ],
+    "steps": ["Simmer everything."],
+    "servings": "a crowd",
+    "prep_minutes": "about 20",
+    "cook_minutes": "1h 30m",
+    "tags": ["stew"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/FAKE003/",
+    "title": "Fake Smoothie",
+    "creator": "fake_cook_two",
+    "ingredients": null,
+    "steps": null,
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "tags": ["drink"]
+  },
+  {
+    "title": "Fake Recipe Without A Reel",
+    "ingredients": [],
+    "steps": []
+  },
+  "not a recipe object"
+]

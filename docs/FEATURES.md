@@ -20,6 +20,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Recipe schema (Pydantic): rejects only records that aren't objects or have no reel_url; cleans the rest (null and "" mean unknown, strings stripped, tags lowercased), keeps quantity/servings/time text as given with min/max when readable, notes fields in a shape it can't read, and never fills in missing data. A recipe is identified by its normalized reel URL plus its normalized title, since one reel can hold several recipes | `backend/app/importer/schema.py` |
 | Export loader: reads `data/recipes*.json` (a JSON list, or `{"recipes": [...]}`); invalid JSON stops with the file, line and column and is never repaired; each rejected record is listed with its index and reason; kept records carry the original JSON as sent | `backend/app/importer/parse.py`, `backend/app/config.py` |
 | Flags and review classification: a recipe needs review only with no ingredients, no steps, most ingredients lacking both a quantity and a note like "to taste", or unreadable servings/times; other flags are informational. The review reason lists every blocking problem | `backend/app/importer/flags.py` |
+| Check an export without importing (`python -m app.importer.check [file] [--flag FLAG]`): counts of ok / needs review / rejected / duplicates, each rejected record with its reason, duplicates (same reel and title), and the recipes under each flag | `backend/app/importer/check.py` |
 
 ## Tests
 
@@ -31,6 +32,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Recipe schema: rejection reasons, cleaning, unreadable shapes, dedup key | `backend/tests/test_schema.py`, helpers in `backend/tests/conftest.py` |
 | Export loader: parse errors, rejections, wrapper, encodings, file discovery | `backend/tests/test_parse.py` |
 | Flags, "to taste" handling, the "most ingredients" boundary, review vs. information flags | `backend/tests/test_flags.py` |
+| Check CLI against a fake sample export (several recipes from one reel, a duplicate, review cases, rejections) | `backend/tests/test_check.py`, `backend/tests/fixtures/sample_export.json` |
 
 Tests use fake fixture data only.
 
