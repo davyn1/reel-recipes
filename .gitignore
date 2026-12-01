@@ -1,0 +1,30 @@
+# Personal data: real Muse exports. Never commit anything from here.
+data/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# SQLite (holds imported personal data)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
