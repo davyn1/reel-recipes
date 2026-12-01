@@ -1,7 +1,7 @@
 """Per-recipe flags: what is missing or questionable in a record, and whether it needs review.
 
 A recipe goes to review only when it has no ingredients, no steps, most of its ingredients have
-neither a quantity nor a note like "to taste", or its servings or times can't be read. Other
+no quantity and no note excusing it ("to taste", "optional", "to serve", "garnish"), or its servings or times can't be read. Other
 flags are recorded for information and don't hold the recipe back.
 """
 
@@ -14,7 +14,7 @@ FLAG_DESCRIPTIONS = {
     # Send the recipe to review.
     "no_ingredients": "no ingredients",
     "no_steps": "no steps",
-    "most_ingredients_unquantified": 'most ingredients have neither a quantity nor a note like "to taste"',
+    "most_ingredients_unquantified": "most ingredients have no quantity and no note excusing it (to taste, optional, to serve, garnish)",
     "servings_unparsed": "servings couldn't be read as a number or range",
     "prep_minutes_unparsed": "prep time couldn't be read as minutes",
     "cook_minutes_unparsed": "cook time couldn't be read as minutes",
@@ -37,21 +37,17 @@ REVIEW_FLAGS = (
     "cook_minutes_unparsed",
 )
 
-# Notes (or units) that mean "no amount needed": salt "to taste", oil "for frying", a "pinch".
-_NO_AMOUNT_NEEDED = re.compile(
-    r"\b(?:to taste|as needed|as desired|as required|optional|to (?:serve|garnish|finish)"
-    r"|for (?:garnish|garnishing|serving|frying|greasing|dusting|drizzling|topping|coating|finishing)"
-    r"|pinch|dash|splash|handful|drizzle|sprinkle)\b",
-    re.IGNORECASE,
-)
+# The only notes that excuse a missing quantity: "to taste", "optional", "to serve" / "for serving",
+# and garnish in any form ("to garnish", "for garnish", "garnishing"). Any other note ("for coating",
+# "shown in video", "or peach or mango") does not, and neither does a unit.
+_EXCUSES_MISSING_QUANTITY = re.compile(r"\b(?:to taste|optional|to serve|for serving|garnish\w*)\b", re.IGNORECASE)
 
 
 def is_unquantified(ingredient: Ingredient) -> bool:
-    """No quantity at all, and no note (or unit) saying none is needed."""
+    """No quantity, and no note excusing it."""
     if ingredient.quantity.text is not None:
         return False
-    hint = f"{ingredient.notes or ''} {ingredient.unit or ''}"
-    return not _NO_AMOUNT_NEEDED.search(hint)
+    return not _EXCUSES_MISSING_QUANTITY.search(ingredient.notes or "")
 
 
 def compute_flags(recipe: Recipe) -> list[str]:

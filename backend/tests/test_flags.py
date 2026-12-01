@@ -46,19 +46,27 @@ def test_review_reason_lists_every_blocking_problem():
 
 @pytest.mark.parametrize("ingredient, expected", [
     ({"item": "salt"}, True),
+    # Excused: to taste, optional, to serve / for serving, garnish.
     ({"item": "salt", "notes": "to taste"}, False),
-    ({"item": "salt", "notes": "Salt to taste"}, False),
-    ({"item": "oil", "notes": "for frying"}, False),
-    ({"item": "parsley", "notes": "for garnish"}, False),
+    ({"item": "salt", "notes": "Salt To Taste"}, False),
+    ({"item": "jalapeño", "notes": "or crushed red pepper to taste"}, False),
     ({"item": "chili flakes", "notes": "optional"}, False),
-    ({"item": "flour", "notes": "for coating"}, False),
+    ({"item": "jasmine rice", "notes": "hot steaming, to serve"}, False),
+    ({"item": "balsamic", "notes": "optional, for serving"}, False),
+    ({"item": "parsley", "notes": "for garnish"}, False),
     ({"item": "cilantro", "notes": "to garnish, shown in video"}, False),
-    ({"item": "olive oil", "notes": "extra virgin, to finish"}, False),
+    ({"item": "chives", "notes": "garnish"}, False),
+    # Any other note is not an excuse.
+    ({"item": "flour", "notes": "for coating"}, True),
+    ({"item": "oil", "notes": "for frying"}, True),
+    ({"item": "olive oil", "notes": "extra virgin, to finish"}, True),
     ({"item": "nectarines", "notes": "or peach or mango"}, True),
     ({"item": "mayonnaise", "notes": "shown in video"}, True),
-    ({"item": "salt", "unit": "pinch"}, False),
-    ({"item": "salt", "unit": "to taste"}, False),
     ({"item": "flour", "notes": "sifted"}, True),
+    ({"item": "oil", "notes": "as needed"}, True),
+    # A unit alone doesn't excuse a missing quantity.
+    ({"item": "salt", "unit": "pinch"}, True),
+    ({"item": "salt", "unit": "to taste"}, True),
     ({"item": "salt", "quantity": "a pinch"}, False),
     ({"item": "eggs", "quantity": 2}, False),
 ])
