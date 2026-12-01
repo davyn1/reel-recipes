@@ -15,12 +15,14 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Feature | Files |
 |---|---|
 | Health check endpoint (`GET /api/health`) | `backend/app/main.py` |
+| Reel URL normalization: `/p/`, `/reels/`, `/tv/`, a username prefix and query strings all map to `https://www.instagram.com/reel/<id>/` | `backend/app/importer/urls.py` |
 
 ## Tests
 
 | Area | Files |
 |---|---|
 | API health check | `backend/tests/test_health.py` |
+| Reel URL normalization | `backend/tests/test_urls.py` |
 
 Tests use fake fixture data only.
 
