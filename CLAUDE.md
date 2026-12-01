@@ -28,7 +28,9 @@ Seen in the first real export: Muse also sends `source` (`"caption"` or `"mixed"
 - "To taste" ingredients are valid: no numeric quantity, with the phrase kept in notes.
 - **Review** (`importer/flags.py`, `REVIEW_FLAGS`) only when the recipe has no ingredients, no steps, most ingredients (more than half) have no quantity and no excusing note. Only notes saying "to taste", "optional", "to serve"/"for serving" or "garnish" excuse a missing quantity; any other note ("for coating", "shown in video") or a unit does not, or servings or a time can't be read. Other flags (no title, ingredient without an item, unreadable list entries, quantities with no numeric value) are for information only.
 - One reel can hold several recipes: reels to recipes is one-to-many. Deduplicate on normalized reel URL plus normalized title (`Recipe.dedupe_key`). Importing the same export twice must not create duplicates.
-- Keep each record's original JSON exactly as Muse sent it, for the later accuracy check.
+- Keep each record's original JSON exactly as Muse sent it, for the later accuracy check (`recipes.raw_json`, with `source_file` and `source_index`; rejected records too, in `rejected_records`).
+- Store every normalized value next to its original (quantity text plus min/max, unit plus `unit_normalized`, tag plus `tag_normalized`).
+- A recipe already stored (same reel and title) is skipped on import, keeping the first one and any review decision. Flagged recipes are stored with `review_status` pending, approved or rejected, plus `review_reason`.
 - A file that isn't valid JSON stops the import with its line and column, and nothing is written. Exports are every `data/*.json` file: a JSON list, or `{"recipes": [...]}`.
 
 ## Personal data
@@ -53,4 +55,9 @@ python -m venv .venv
 
 # tests (from backend/)
 .venv/Scripts/python -m pytest -q
+
+# import (from backend/): dry run, import into data/reel-recipes.db, review queue
+.venv/Scripts/python -m app.importer.check --each
+.venv/Scripts/python -m app.importer.run
+.venv/Scripts/python -m app.review [approve|reject|pending ID ...]
 ```

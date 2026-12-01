@@ -21,6 +21,9 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Export loader: reads every `data/*.json` (a JSON list, or `{"recipes": [...]}`); invalid JSON stops with the file, line and column and is never repaired; each rejected record is listed with its index and reason; kept records carry the original JSON as sent | `backend/app/importer/parse.py`, `backend/app/config.py` |
 | Unit normalization: tbs/tbsp/tablespoon → tbsp, lb/lbs/pound → lb, cup/cups → cup, and so on, next to the unit as Muse wrote it; units not in the table (and ambiguous single letters like T/t) are left unnormalized and flagged for information | `backend/app/importer/units.py`, `backend/app/importer/schema.py` |
 | Flags and review classification: a recipe needs review only with no ingredients, no steps, most ingredients lacking a quantity without an excusing note (only "to taste", "optional", "to serve"/"for serving" or "garnish" excuse it), or unreadable servings/times; other flags are informational. The review reason lists every blocking problem | `backend/app/importer/flags.py` |
+| Database (SQLite, `data/reel-recipes.db` by default, `REEL_RECIPES_DB` to override): reels with one or more recipes each; ingredients, steps and tags in order; every normalized value next to its original (quantity text with min/max, unit as written with its normalized form, tag as written with lowercase); each recipe's record exactly as Muse sent it with its file and position; flagged recipes with a review status (pending, approved, rejected) and reason; rejected records with their reason and original JSON | `backend/app/models.py`, `backend/app/db.py`, `backend/app/config.py` |
+| Import (`python -m app.importer.run [file] [--db PATH]`): validates every file before writing, then imports in one transaction; skips recipes already stored (same reel and title), keeping the first and any review decision, and says whether the skipped record was identical or different; stores each distinct rejected record once; so re-running an import changes nothing. Prints imported, flagged for review, rejected and skipped counts with a reason for each, plus database totals | `backend/app/importer/run.py` |
+| Review queue CLI (`python -m app.review [list --all \| approve \| reject \| pending ID ...]`): lists pending recipes with reasons; sets a decision, or nothing if any id is wrong or wasn't flagged | `backend/app/review.py` |
 | Check an export without importing (`python -m app.importer.check [file] [--flag FLAG] [--each]`): counts of ok / needs review / rejected / duplicates, each rejected record with its reason, duplicates (same reel and title), and the recipes under each flag; `--each` lists every record in file order as imported, needs review (with the reason), duplicate or rejected (with the reason), with how many ingredients lack an excused quantity | `backend/app/importer/check.py` |
 
 ## Tests
@@ -34,6 +37,8 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Export loader: parse errors, rejections, wrapper, encodings, file discovery | `backend/tests/test_parse.py` |
 | Unit normalization | `backend/tests/test_units.py` |
 | Flags, "to taste" handling, the "most ingredients" boundary, review vs. information flags | `backend/tests/test_flags.py` |
+| Import: sorting the sample into imported / flagged / rejected / skipped, importing twice leaves every table's row count unchanged, review decisions survive a reimport, original and normalized values stored, raw JSON kept exactly (key order too), a broken file writes nothing, CLI summary | `backend/tests/test_import.py` |
+| Review CLI: listing, approve / reject / back to pending, bad ids change nothing | `backend/tests/test_review.py` |
 | Check CLI against a fake sample export (several recipes from one reel, a duplicate, review cases, rejections) | `backend/tests/test_check.py`, `backend/tests/fixtures/sample_export.json` |
 
 Tests use fake fixture data only.
@@ -44,5 +49,5 @@ Tests use fake fixture data only.
 
 ## Safeguards for personal data
 
-- `data/`, `.env` and SQLite files are gitignored (`.gitignore`).
+- `data/` (exports and the database), `.env` and SQLite files are gitignored (`.gitignore`).
 - A pre-commit hook refuses commits that stage any of them (`.githooks/pre-commit`; enable with `git config core.hooksPath .githooks`).

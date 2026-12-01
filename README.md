@@ -4,7 +4,7 @@
 
 A searchable recipe app built from saved Instagram recipe reels. Meta's Muse AI exports the reels as JSON. The app checks every record, imports the good ones, and sends incomplete ones to a review queue instead of guessing at what's missing.
 
-Status: early setup. See [docs/FEATURES.md](docs/FEATURES.md) for what works today.
+Status: importing works (command line); the API and web app are next. See [docs/FEATURES.md](docs/FEATURES.md) for what works today.
 
 ## Planned for version 1
 
@@ -33,7 +33,16 @@ Then open http://localhost:8000/api/health.
 
 ## Your data
 
-Put real Muse exports in `data/` (gitignored). After cloning, turn on the hook that refuses commits of personal files:
+Put real Muse exports in `data/` (gitignored), then from `backend/`:
+
+```
+.venv/Scripts/python -m app.importer.check --each   # dry run: what would happen to each record
+.venv/Scripts/python -m app.importer.run            # import into data/reel-recipes.db (safe to re-run)
+.venv/Scripts/python -m app.review                  # flagged recipes waiting for review
+.venv/Scripts/python -m app.review approve 3 7      # or: reject, pending
+```
+
+After cloning, turn on the hook that refuses commits of personal files:
 
 ```
 git config core.hooksPath .githooks
