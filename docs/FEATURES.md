@@ -18,6 +18,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Reel URL normalization: `/p/`, `/reels/`, `/tv/`, a username prefix and query strings all map to `https://www.instagram.com/reel/<id>/` | `backend/app/importer/urls.py` |
 | Number parsing without guessing: quantities (2, 1.5, 1/2, 1 1/2, 1-1/2, ½, ranges like 2-3 or 2 to 3), servings ("4-6", "serves 4"), and times in minutes ("30", "1 hr", "1h 30m", "1.5 hours", "10-15 min"); anything else stays text only | `backend/app/importer/amounts.py` |
 | Recipe schema (Pydantic): rejects only records that aren't objects or have no reel_url; cleans the rest (null and "" mean unknown, strings stripped, tags lowercased), keeps quantity/servings/time text as given with min/max when readable, notes fields in a shape it can't read, and never fills in missing data. A recipe is identified by its normalized reel URL plus its normalized title, since one reel can hold several recipes | `backend/app/importer/schema.py` |
+| Export loader: reads `data/recipes*.json` (a JSON list, or `{"recipes": [...]}`); invalid JSON stops with the file, line and column and is never repaired; each rejected record is listed with its index and reason; kept records carry the original JSON as sent | `backend/app/importer/parse.py`, `backend/app/config.py` |
 
 ## Tests
 
@@ -27,6 +28,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Reel URL normalization | `backend/tests/test_urls.py` |
 | Quantity, servings and duration parsing | `backend/tests/test_amounts.py` |
 | Recipe schema: rejection reasons, cleaning, unreadable shapes, dedup key | `backend/tests/test_schema.py`, helpers in `backend/tests/conftest.py` |
+| Export loader: parse errors, rejections, wrapper, encodings, file discovery | `backend/tests/test_parse.py` |
 
 Tests use fake fixture data only.
 
