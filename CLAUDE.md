@@ -20,7 +20,7 @@ Seen in the first real export: Muse also sends `source` (`"caption"` or `"mixed"
 ## Import rules
 
 - Validate every record with the Pydantic schema (`importer/schema.py`). **Reject** only records that aren't objects or have no `reel_url`, with a clear reason. Read everything else as far as possible. Never fill in or invent missing data.
-- `null` and `""` both mean unknown. Strip strings. Tags are lowercased without repeats.
+- `null` and `""` both mean unknown. Strip strings. Tags are kept as written (for display) plus `tags_normalized`, lowercase without repeats (for search).
 - Quantities may be numbers or strings. Keep the text as given, plus `min`/`max` when it parses (`importer/amounts.py`): decimals, fractions, mixed numbers (`1 1/2`, `1-1/2`), `½`, and ranges (`2-3`, `2 to 3`). Otherwise min/max are null. Servings parse the same way (`4-6`, `serves 4`). Prep and cook times parse to minutes (`30`, `1 hr`, `1h 30m`, `1.5 hours`, `10-15 min`). Anything else keeps its text and is flagged.
 - Units: keep the unit as written, plus `unit_normalized` from the table in `importer/units.py` (tbs/tbsp/tablespoon → tbsp, lb/lbs/pound → lb, …). Units not in the table stay unnormalized (flag `unit_not_recognized`); add them to the table rather than guessing.
 - Never deduplicate ingredients within a recipe: the same item can appear twice for different uses.

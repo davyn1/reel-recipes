@@ -102,9 +102,11 @@ def test_steps_that_arent_text_are_noted():
     assert r.steps == ["Boil."] and r.unreadable == ["steps"]
 
 
-def test_tags_are_lowercased_without_repeats():
-    r = Recipe.model_validate(recipe(tags=["Vegan", "vegan ", "Quick", ""]))
-    assert r.tags == ["vegan", "quick"]
+def test_tags_keep_their_original_form_with_a_lowercase_list_for_search():
+    r = Recipe.model_validate(recipe(tags=["Italian", "vegan ", "Vegan", ""]))
+    assert r.tags == ["Italian", "vegan", "Vegan"]
+    assert r.tags_normalized == ["italian", "vegan"]
+    assert r.model_dump()["tags_normalized"] == ["italian", "vegan"]
 
 
 def test_source_is_kept_when_muse_sends_it():

@@ -5,6 +5,7 @@ Everything else is accepted as far as it can be read, and what's missing or unre
 left empty, never filled in. flags.py then decides whether the recipe needs review.
 
 Cleaning rules (from reel-map): null and "" both mean unknown; strings are stripped.
+Original text is kept next to anything normalized (units, tags, quantities, times).
 The record exactly as Muse sent it is kept separately by the loader.
 """
 
@@ -163,11 +164,11 @@ class Recipe(BaseModel):
     def _text(cls, value: Any) -> str | None:
         return clean_text(value)
 
-    @field_validator("tags")
-    @classmethod
-    def _tags(cls, tags: list[str]) -> list[str]:
-        """Lowercase, without repeats, in Muse's order."""
-        return list(dict.fromkeys(t.casefold() for t in tags))
+    @computed_field
+    @property
+    def tags_normalized(self) -> list[str]:
+        """For search: lowercase, without repeats, in Muse's order. `tags` keeps them as written, for display."""
+        return list(dict.fromkeys(t.casefold() for t in self.tags))
 
     @field_validator("servings", mode="before")
     @classmethod
