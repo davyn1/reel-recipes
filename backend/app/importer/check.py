@@ -41,9 +41,9 @@ def main(argv=None) -> int:
             print(f"PARSE ERROR {e}")
             return 1
         records += parsed.records
-        rejected += [f"  {path.name}#{index}: {reason}" for index, reason in parsed.rejected]
-        for index, reason in parsed.rejected:
-            outcomes[(position, index)] = [f"{path.name}#{index}  REJECTED: {reason}"]
+        for r in parsed.rejected:
+            rejected.append(f"  {path.name}#{r.index}: {r.reason}")
+            outcomes[(position, r.index)] = [f"{path.name}#{r.index}  REJECTED: {r.reason}"]
     position_of = {path.name: position for position, path in enumerate(files)}
 
     seen: dict[tuple[str, str], ParsedRecord] = {}

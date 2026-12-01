@@ -32,10 +32,17 @@ class ParsedRecord:
 
 
 @dataclass
+class RejectedRecord:
+    index: int
+    reason: str
+    raw: Any  # exactly as Muse sent it, kept so a rejection can be traced back
+
+
+@dataclass
 class ParsedFile:
     path: Path
     records: list[ParsedRecord] = field(default_factory=list)
-    rejected: list[tuple[int, str]] = field(default_factory=list)  # (index, reason)
+    rejected: list[RejectedRecord] = field(default_factory=list)
 
 
 def find_export_files(path: str | Path | None = None) -> list[Path]:
@@ -70,7 +77,7 @@ def load_file(path: Path) -> ParsedFile:
         try:
             recipe = Recipe.model_validate(item)
         except ValidationError as e:
-            parsed.rejected.append((i, rejection_reason(e)))
+            parsed.rejected.append(RejectedRecord(index=i, reason=rejection_reason(e), raw=item))
             continue
         parsed.records.append(ParsedRecord(source_file=path.name, index=i, recipe=recipe, raw=item))
     return parsed

@@ -19,11 +19,13 @@ def test_broken_records_are_rejected_with_index_and_reason(write_export):
     records = [recipe(), "just text", recipe(reel_url=None), {"title": "No URL"}, recipe(reel_url="https://www.instagram.com/reel/B/")]
     parsed = load_file(write_export(records))
     assert [r.index for r in parsed.records] == [0, 4]
-    assert parsed.rejected == [
+    assert [(r.index, r.reason) for r in parsed.rejected] == [
         (1, "record is a str, not an object"),
         (2, "no reel_url"),
         (3, "no reel_url"),
     ]
+    assert parsed.rejected[0].raw == "just text"
+    assert parsed.rejected[2].raw == {"title": "No URL"}
 
 
 def test_invalid_json_stops_with_line_and_column(write_export):
