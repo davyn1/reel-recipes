@@ -17,10 +17,14 @@ A JSON list of recipe objects: `reel_url`, `title`, `creator`, `ingredients` (li
 
 ## Import rules
 
-- Validate every record with the Pydantic schema. Records that are structurally invalid are **rejected**, with a clear reason.
-- Records missing ingredients, quantities or steps go to the **review queue**. Never fill in or invent missing data.
-- Deduplicate by normalized reel URL. Importing the same export twice must not create duplicates.
-- A file that isn't valid JSON stops the import with its line and column, and nothing is written.
+- Validate every record with the Pydantic schema (`importer/schema.py`). **Reject** only records that aren't objects or have no `reel_url`, with a clear reason. Read everything else as far as possible. Never fill in or invent missing data.
+- `null` and `""` both mean unknown. Strip strings. Tags are lowercased without repeats.
+- Quantities may be numbers or strings. Keep the text as given, plus `min`/`max` when it parses (`importer/amounts.py`): decimals, fractions, mixed numbers (`1 1/2`, `1-1/2`), `½`, and ranges (`2-3`, `2 to 3`). Otherwise min/max are null. Servings parse the same way (`4-6`, `serves 4`). Prep and cook times parse to minutes (`30`, `1 hr`, `1h 30m`, `1.5 hours`, `10-15 min`). Anything else keeps its text and is flagged.
+- "To taste" ingredients are valid: no numeric quantity, with the phrase kept in notes.
+- **Review** (`importer/flags.py`, `REVIEW_FLAGS`) only when the recipe has no ingredients, no steps, most ingredients (more than half) have neither a quantity nor a note like "to taste"/"for frying"/"pinch", or servings or a time can't be read. Other flags (no title, ingredient without an item, unreadable list entries, quantities with no numeric value) are for information only.
+- One reel can hold several recipes: reels to recipes is one-to-many. Deduplicate on normalized reel URL plus normalized title (`Recipe.dedupe_key`). Importing the same export twice must not create duplicates.
+- Keep each record's original JSON exactly as Muse sent it, for the later accuracy check.
+- A file that isn't valid JSON stops the import with its line and column, and nothing is written. Exports are `data/recipes*.json`: a JSON list, or `{"recipes": [...]}`.
 
 ## Personal data
 
