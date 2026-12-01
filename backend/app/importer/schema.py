@@ -99,6 +99,9 @@ class Recipe(BaseModel):
     prep_minutes: Amount = Amount()
     cook_minutes: Amount = Amount()
     tags: list[str] = []
+    # Where Muse says it read the recipe from: "caption", or "mixed" (caption plus the video).
+    # Not in the requested format, but Muse sends it, and the accuracy check can compare by it.
+    source: str | None = None
     # Fields Muse sent in a shape that can't be read ("ingredients", "steps", "tags"). The parts
     # that can't be read are left out here; the original record still has them.
     unreadable: list[str] = []
@@ -148,7 +151,7 @@ class Recipe(BaseModel):
             raise ValueError(f"reel_url is a {type(value).__name__}, not text")
         return normalize_reel_url(value)
 
-    @field_validator("title", "creator", mode="before")
+    @field_validator("title", "creator", "source", mode="before")
     @classmethod
     def _text(cls, value: Any) -> str | None:
         return clean_text(value)

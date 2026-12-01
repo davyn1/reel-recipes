@@ -107,6 +107,11 @@ def test_tags_are_lowercased_without_repeats():
     assert r.tags == ["vegan", "quick"]
 
 
+def test_source_is_kept_when_muse_sends_it():
+    assert Recipe.model_validate(recipe(source=" mixed ")).source == "mixed"
+    assert Recipe.model_validate(recipe()).source is None
+
+
 def test_extra_keys_are_ignored_and_unreadable_cannot_be_injected():
     r = Recipe.model_validate(recipe(calories=500, unreadable=["fake"]))
     assert r.unreadable == []

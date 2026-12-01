@@ -15,6 +15,8 @@ After finishing a feature or changing tests, CI, or deployment, update docs/FEAT
 
 A JSON list of recipe objects: `reel_url`, `title`, `creator`, `ingredients` (list of `{item, quantity, unit, notes}`), `steps` (ordered list of strings), `servings`, `prep_minutes`, `cook_minutes`, `tags`. Unknown values are `null`. Muse output is inconsistent, so never trust it blindly.
 
+Seen in the first real export: Muse also sends `source` (`"caption"` or `"mixed"`), which is kept. Quantities and servings come as strings (`"1 1/2"`, `"6-7"`, `"4-6"`), notes often carry metric amounts (`"150g, shredded"`), and one reel often holds a main recipe plus its sauce or glaze, as separate records with the same `reel_url`.
+
 ## Import rules
 
 - Validate every record with the Pydantic schema (`importer/schema.py`). **Reject** only records that aren't objects or have no `reel_url`, with a clear reason. Read everything else as far as possible. Never fill in or invent missing data.
