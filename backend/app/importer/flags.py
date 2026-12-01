@@ -38,8 +38,8 @@ REVIEW_FLAGS = (
 
 # Notes (or units) that mean "no amount needed": salt "to taste", oil "for frying", a "pinch".
 _NO_AMOUNT_NEEDED = re.compile(
-    r"\b(?:to taste|as needed|as desired|as required|optional|to serve"
-    r"|for (?:garnish|garnishing|serving|frying|greasing|dusting|drizzling|topping)"
+    r"\b(?:to taste|as needed|as desired|as required|optional|to (?:serve|garnish|finish)"
+    r"|for (?:garnish|garnishing|serving|frying|greasing|dusting|drizzling|topping|coating|finishing)"
     r"|pinch|dash|splash|handful|drizzle|sprinkle)\b",
     re.IGNORECASE,
 )
