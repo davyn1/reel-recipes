@@ -6,3 +6,5 @@ PROJECT_DIR = BACKEND_DIR.parent
 
 # Real Muse exports (gitignored). Overridable so tests and CI never point at personal data.
 DATA_DIR = Path(os.getenv("REEL_RECIPES_EXPORTS_DIR", PROJECT_DIR / "data"))
+# The SQLite database (gitignored, like everything in data/).
+DB_PATH = Path(os.getenv("REEL_RECIPES_DB", PROJECT_DIR / "data" / "reel-recipes.db"))
