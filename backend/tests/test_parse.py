@@ -56,7 +56,7 @@ def test_byte_order_mark_is_fine(tmp_path):
 
 
 def test_export_files_are_found_by_name(tmp_path, monkeypatch):
-    for name in ("recipes.json", "recipes-2026-11.json", "other.json"):
+    for name in ("wanna-cook-recipes.json", "recipes-2026-11.json", "notes.txt"):
         (tmp_path / name).write_text("[]", encoding="utf-8")
     monkeypatch.setattr(parse, "DATA_DIR", tmp_path)
-    assert [p.name for p in find_export_files()] == ["recipes-2026-11.json", "recipes.json"]
+    assert [p.name for p in find_export_files()] == ["recipes-2026-11.json", "wanna-cook-recipes.json"]

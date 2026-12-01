@@ -1,6 +1,6 @@
 # reel-recipes
 
-A searchable recipe app built from Instagram recipe reels saved by the owner. Meta's Muse AI exports the saved reels as JSON (`data/recipes*.json`). The app imports them into SQLite and serves them through FastAPI to a React frontend. Single user, runs locally.
+A searchable recipe app built from Instagram recipe reels saved by the owner. Meta's Muse AI exports the saved reels as JSON (`data/*.json`). The app imports them into SQLite and serves them through FastAPI to a React frontend. Single user, runs locally.
 
 A spinoff of reel-map (`D:\Projects\food-map`, GitHub `davyn1/reel-map`). Its import patterns are copied and adapted here, never imported from it.
 
@@ -26,7 +26,7 @@ Seen in the first real export: Muse also sends `source` (`"caption"` or `"mixed"
 - **Review** (`importer/flags.py`, `REVIEW_FLAGS`) only when the recipe has no ingredients, no steps, most ingredients (more than half) have neither a quantity nor a note like "to taste"/"for frying"/"for coating"/"to garnish"/"pinch", or servings or a time can't be read. Other flags (no title, ingredient without an item, unreadable list entries, quantities with no numeric value) are for information only.
 - One reel can hold several recipes: reels to recipes is one-to-many. Deduplicate on normalized reel URL plus normalized title (`Recipe.dedupe_key`). Importing the same export twice must not create duplicates.
 - Keep each record's original JSON exactly as Muse sent it, for the later accuracy check.
-- A file that isn't valid JSON stops the import with its line and column, and nothing is written. Exports are `data/recipes*.json`: a JSON list, or `{"recipes": [...]}`.
+- A file that isn't valid JSON stops the import with its line and column, and nothing is written. Exports are every `data/*.json` file: a JSON list, or `{"recipes": [...]}`.
 
 ## Personal data
 

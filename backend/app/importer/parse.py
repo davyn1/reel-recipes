@@ -1,4 +1,4 @@
-"""Load Muse export files: a JSON list of recipe records (or {"recipes": [...]}).
+"""Load Muse export files (every data/*.json): a JSON list of recipe records (or {"recipes": [...]}).
 
 A file that isn't valid JSON raises ExportParseError with the exact line and column; it is
 never repaired. Each record is validated by the schema: records that aren't objects or have
@@ -16,7 +16,7 @@ from pydantic import ValidationError
 from app.config import DATA_DIR
 from app.importer.schema import Recipe
 
-EXPORT_GLOB = "recipes*.json"
+EXPORT_GLOB = "*.json"  # data/ holds only Muse exports, named however they were saved
 
 
 class ExportParseError(Exception):
