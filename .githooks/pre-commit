@@ -1,0 +1,14 @@
+#!/bin/sh
+# Refuses a commit that stages personal data or secrets: anything under data/, .env files
+# (except .env.example) and SQLite databases. .gitignore already keeps these out; this catches
+# a `git add -f` or a renamed file. Turn it on once per clone:
+#   git config core.hooksPath .githooks
+
+blocked=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)data/|(^|/)\.env($|\.)|\.(db|db-journal|sqlite|sqlite3)$' | grep -v -E '(^|/)\.env\.example$')
+
+if [ -n "$blocked" ]; then
+  echo "pre-commit: refusing to commit personal data or secrets:" >&2
+  echo "$blocked" | sed 's/^/  /' >&2
+  echo "Unstage them with: git restore --staged <file>" >&2
+  exit 1
+fi
