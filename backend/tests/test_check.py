@@ -31,3 +31,15 @@ def test_check_can_list_one_flag(capsys):
 def test_check_reports_a_broken_file(write_export, capsys):
     assert main([str(write_export("[{"))]) == 1
     assert "PARSE ERROR" in capsys.readouterr().out
+
+
+def test_check_each_lists_every_record_in_order(capsys):
+    assert main([str(SAMPLE), "--each"]) == 0
+    out = capsys.readouterr().out
+    order = [out.index(f"sample_export.json#{i}") for i in range(7)]
+    assert order == sorted(order)
+    assert "sample_export.json#0  Fake Garlic Noodles\n    IMPORTED" in out
+    assert "DUPLICATE of #0 in sample_export.json: not imported" in out
+    assert "NEEDS REVIEW: no ingredients; no steps" in out
+    assert "sample_export.json#5  REJECTED: no reel_url" in out
+    assert "2 of 3 ingredients lack an excused quantity" in out
