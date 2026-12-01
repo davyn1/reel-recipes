@@ -26,7 +26,7 @@ Tests use fake fixture data only.
 
 ## CI
 
-Not set up yet.
+`.github/workflows/ci.yml` runs the backend tests (Python 3.12) on every push and pull request. It needs no secrets. The frontend typecheck will be added once the frontend exists.
 
 ## Safeguards for personal data
 
