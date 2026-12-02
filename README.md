@@ -4,13 +4,13 @@
 
 A searchable recipe app built from saved Instagram recipe reels. Meta's Muse AI exports the reels as JSON. The app checks every record, imports the good ones, and sends incomplete ones to a review queue instead of guessing at what's missing.
 
-Status: importing (command line) and the API work; the web app is next. See [docs/FEATURES.md](docs/FEATURES.md) for what works today.
+Status: version 1 works end to end on your own machine. See [docs/FEATURES.md](docs/FEATURES.md) for what works today.
 
 ## Version 1
 
 - [x] Import a Muse export (safe to re-run: no duplicates)
 - [x] API: browse, search by title or ingredient, view a recipe, review queue with approve/reject
-- [ ] Web app for all of the above
+- [x] Web app for all of the above
 
 With the server running, the API is described at http://localhost:8000/docs.
 
@@ -29,7 +29,14 @@ python -m venv .venv
 .venv/Scripts/python -m uvicorn app.main:app --reload --port 8000
 ```
 
-Then open http://localhost:8000/api/health.
+Then, in a second terminal, from `frontend/` (Node 20 or later):
+
+```
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. The web app talks to the backend on port 8000. Frontend checks: `npm run typecheck`, `npm test`, `npm run build`.
 
 ## Your data
 

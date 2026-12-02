@@ -2,12 +2,12 @@
 
 ## Summary
 
-A searchable recipe app built from saved Instagram recipe reels, exported as JSON by Meta's Muse AI. Version 1 is in progress.
+A searchable recipe app built from saved Instagram recipe reels, exported as JSON by Meta's Muse AI. Version 1 works end to end: import, browse, search, recipe view and review, from the command line, the API and the web app.
 
 ## Tech stack
 
 - **Backend:** Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, SQLite, Pydantic (`backend/requirements.txt`)
-- **Frontend:** not started yet (planned: React 18, TypeScript, Vite)
+- **Frontend:** React 18, TypeScript, Vite, Vitest with Testing Library; fonts self-hosted with Fontsource (`frontend/package.json`)
 - **CI:** GitHub Actions, no secrets needed
 
 ## Features
@@ -31,6 +31,17 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Import (`python -m app.importer.run [file] [--db PATH]`): validates every file before writing, then imports in one transaction; skips recipes already stored (same reel and title), keeping the first and any review decision, and says whether the skipped record was identical or different; stores each distinct rejected record once; so re-running an import changes nothing. Prints imported, flagged for review, rejected and skipped counts with a reason for each, plus database totals | `backend/app/importer/run.py` |
 | Review queue CLI (`python -m app.review [list --all \| approve \| reject \| pending ID ...]`): lists pending recipes with reasons; sets a decision, or nothing if any id is wrong or wasn't flagged | `backend/app/review.py` |
 | Check an export without importing (`python -m app.importer.check [file] [--flag FLAG] [--each]`): counts of ok / needs review / rejected / duplicates, each rejected record with its reason, duplicates (same reel and title), and the recipes under each flag; `--each` lists every record in file order as imported, needs review (with the reason), duplicate or rejected (with the reason), with how many ingredients lack an excused quantity | `backend/app/importer/check.py` |
+
+### Web app (`frontend/`)
+
+| Feature | Files |
+|---|---|
+| App shell: hash routes (`#/`, `#/?q=…&page=…`, `#/recipe/{id}`, `#/review?status=…`) so every view survives a reload; header with a Review link showing how many recipes are waiting; skip link; scrolls to the top on each new page | `frontend/src/App.tsx`, `frontend/src/routes.ts`, `frontend/src/main.tsx` |
+| Typed API client mirroring the backend schemas; an unreachable server and API errors become plain messages | `frontend/src/api.ts`, `frontend/src/useLoad.ts` |
+| Browse and search page: your recipes (imported and approved) with creator, ingredient count and tags, 20 per page; the search box searches titles and ingredients once typing pauses and keeps the query in the URL; empty results, an empty collection and server errors each say what to do next | `frontend/src/pages/BrowsePage.tsx` |
+| Recipe page: ingredients as Muse wrote them with amounts in an aligned column, numbered steps, tags, servings and stated times (never guessed), creator, link to the reel. "Show parsed values" reveals how each ingredient was read (range, normalized unit, search name). Pending and rejected recipes point to the review page | `frontend/src/pages/RecipePage.tsx`, `frontend/src/components/IngredientList.tsx`, `frontend/src/format.ts` |
+| Review page: waiting recipes with why each was held back, ingredients, steps and a link to check against the reel; Approve, Reject, Move back to waiting, with a confirmation and Undo; tabs for approved and rejected recipes | `frontend/src/pages/ReviewPage.tsx` |
+| Design: pale green page, basil links, saffron amounts; Bricolage Grotesque headings and Atkinson Hyperlegible body text; responsive to phone width, visible keyboard focus, reduced motion respected | `frontend/src/index.css` |
 
 ## Known limitations
 
@@ -57,11 +68,21 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Review CLI: listing, approve / reject / back to pending, bad ids change nothing | `backend/tests/test_review.py` |
 | Check CLI against a fake sample export (several recipes from one reel, a duplicate, review cases, rejections) | `backend/tests/test_check.py`, `backend/tests/fixtures/sample_export.json` |
 
+Frontend (Vitest, a fake backend answering `fetch` from made-up recipes, `frontend/src/test/fakeApi.ts`):
+
+| Area | Files |
+|---|---|
+| Formatting: ranges, stated times, facts left out when unknown | `frontend/src/format.test.ts` |
+| Routes: parsing and links round-trip | `frontend/src/routes.test.ts` |
+| Browse and search: only visible recipes, search after a typing pause with the query in the URL, search on load, no-match and empty states, paging, server down, waiting count | `frontend/src/pages/BrowsePage.test.tsx` |
+| Recipe page: every field with original text, parsed values, not-in-collection message, missing ingredients and steps | `frontend/src/pages/RecipePage.test.tsx` |
+| Review page: reasons, approve (request sent, removed, count updated), reject and undo, tabs, empty queue, failed decision | `frontend/src/pages/ReviewPage.test.tsx` |
+
 Tests use fake fixture data only.
 
 ## CI
 
-`.github/workflows/ci.yml` runs the backend tests (Python 3.12) on every push and pull request. It needs no secrets. The frontend typecheck will be added once the frontend exists.
+`.github/workflows/ci.yml` runs on every push and pull request, with no secrets: the backend tests (Python 3.12), and the frontend typecheck, tests and production build (Node 22, installed from the lockfile).
 
 ## Safeguards for personal data
 

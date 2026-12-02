@@ -9,7 +9,7 @@ After finishing a feature or changing tests, CI, or deployment, update docs/FEAT
 ## Stack
 
 - Backend: Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, SQLite, Pydantic (record validation), pytest
-- Frontend (from milestone M4): React 18, TypeScript, Vite
+- Frontend: React 18, TypeScript, Vite, Vitest + Testing Library (`frontend/`), hash routes as in reel-map, no router or state library
 
 ## Export format (Muse)
 
@@ -56,6 +56,11 @@ python -m venv .venv
 
 # tests (from backend/)
 .venv/Scripts/python -m pytest -q
+
+# frontend (from frontend/): dev server on 5173, proxies /api to 8000
+npm install
+npm run dev
+npm run typecheck && npm test && npm run build
 
 # import (from backend/): dry run, import into data/reel-recipes.db, review queue
 .venv/Scripts/python -m app.importer.check --each
