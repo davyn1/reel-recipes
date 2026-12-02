@@ -88,3 +88,8 @@ class RecipeDetail(BaseModel):
             tags=[TagOut(tag=t.tag, normalized=t.tag_normalized) for t in r.tags],
             flags=r.flags, review_status=r.review_status, review_reason=r.review_reason,
         )
+
+
+class ReviewQueue(BaseModel):
+    items: list[RecipeDetail]  # in full, so each can be checked against its reel before deciding
+    total: int

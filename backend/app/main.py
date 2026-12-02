@@ -1,9 +1,10 @@
 from fastapi import FastAPI
 
-from app.api import recipes
+from app.api import recipes, review
 
 app = FastAPI(title="reel-recipes")
 app.include_router(recipes.router)
+app.include_router(review.router)
 
 
 @app.get("/api/health")
