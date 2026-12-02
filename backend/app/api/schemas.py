@@ -1,5 +1,7 @@
 """API response shapes. Every normalized value is sent next to the original it came from."""
 
+from typing import Literal
+
 from pydantic import BaseModel
 
 from app import models
@@ -93,3 +95,7 @@ class RecipeDetail(BaseModel):
 class ReviewQueue(BaseModel):
     items: list[RecipeDetail]  # in full, so each can be checked against its reel before deciding
     total: int
+
+
+class ReviewDecision(BaseModel):
+    status: Literal["approved", "rejected", "pending"]  # "pending" puts it back in the queue

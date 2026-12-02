@@ -40,3 +40,50 @@ def test_recipes_that_never_needed_review_are_never_in_it(api):
 
 def test_unknown_status_is_refused(api):
     assert api.get("/api/review", params={"status": "maybe"}).status_code == 422
+
+
+def decide(api, title, status):
+    return api.post(f"/api/review/{api.recipe_id(title)}", json={"status": status})
+
+
+def test_approving_moves_a_recipe_into_browse(api):
+    response = decide(api, "Fake Mystery Stew", "approved")
+    assert response.status_code == 200
+    assert response.json()["review_status"] == "approved"
+    assert [r["title"] for r in queue(api)["items"]] == ["Fake Smoothie"]
+    titles = [r["title"] for r in api.get("/api/recipes").json()["items"]]
+    assert "Fake Mystery Stew" in titles
+    assert api.get(f"/api/recipes/{api.recipe_id('Fake Mystery Stew')}").status_code == 200
+
+
+def test_rejecting_keeps_a_recipe_out_of_browse_but_stored(api):
+    assert decide(api, "Fake Smoothie", "rejected").json()["review_status"] == "rejected"
+    assert "Fake Smoothie" not in [r["title"] for r in api.get("/api/recipes").json()["items"]]
+    assert [r["title"] for r in queue(api, status="rejected")["items"]] == ["Fake Smoothie"]
+
+
+def test_a_decision_can_be_undone(api):
+    decide(api, "Fake Smoothie", "rejected")
+    assert decide(api, "Fake Smoothie", "pending").json()["review_status"] == "pending"
+    assert queue(api)["total"] == 2
+
+
+def test_decision_is_stored_with_a_time(api):
+    from sqlalchemy.orm import Session
+
+    from app import models
+
+    decide(api, "Fake Smoothie", "approved")
+    with Session(api.engine) as session:
+        recipe = session.get(models.Recipe, api.recipe_id("Fake Smoothie"))
+        assert recipe.review_status == "approved" and recipe.reviewed_at is not None
+
+
+def test_unflagged_missing_and_bad_requests(api):
+    noodles = api.recipe_id("Fake Garlic Noodles")
+    assert api.post(f"/api/review/{noodles}", json={"status": "approved"}).status_code == 409
+    assert api.post("/api/review/9999", json={"status": "approved"}).status_code == 404
+    stew = api.recipe_id("Fake Mystery Stew")
+    assert api.post(f"/api/review/{stew}", json={"status": "maybe"}).status_code == 422
+    assert api.post(f"/api/review/{stew}", json={}).status_code == 422
+    assert queue(api)["total"] == 2  # nothing changed
