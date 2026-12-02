@@ -82,7 +82,8 @@ class Ingredient(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     recipe_id: Mapped[int] = mapped_column(ForeignKey("recipes.id"), index=True)
     position: Mapped[int]
-    item: Mapped[str | None]
+    item: Mapped[str | None]  # as Muse wrote it
+    item_normalized: Mapped[str | None] = mapped_column(index=True)  # for search: lowercase, no punctuation
     quantity_text: Mapped[str | None]  # as Muse gave it: "1 1/2", "6-7", "a pinch"
     quantity_min: Mapped[float | None]
     quantity_max: Mapped[float | None]

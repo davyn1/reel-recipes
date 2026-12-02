@@ -1,3 +1,4 @@
+from alembic import command
 from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
@@ -34,20 +35,28 @@ def test_migrations_match_the_models(tmp_path):
 
 def test_a_database_from_before_migrations_is_adopted_with_its_data(tmp_path):
     path = tmp_path / "old.db"
+    # Databases made before migrations had the baseline tables (create_all at the time) and no
+    # alembic_version: build exactly that.
     old = create_engine(f"sqlite:///{path}")
-    models.Base.metadata.create_all(old)  # how databases were made before migrations
-    with Session(old) as session, session.begin():
-        reel = models.Reel(url="https://www.instagram.com/reel/OLD/")
-        session.add(models.Recipe(
-            reel=reel, title="Old", title_normalized="old", flags=[], review_status="approved",
-            raw_json="{}", source_file="old.json", source_index=0,
+    config = alembic_config()
+    with old.begin() as connection:
+        config.attributes["connection"] = connection
+        command.upgrade(config, BASELINE_REVISION)
+        connection.execute(text("drop table alembic_version"))
+        connection.execute(text("insert into reels (id, url) values (1, 'https://www.instagram.com/reel/OLD/')"))
+        connection.execute(text(
+            "insert into recipes (id, reel_id, title, title_normalized, flags, review_status, raw_json,"
+            " source_file, source_index, imported_at)"
+            " values (1, 1, 'Old', 'old', '[]', 'approved', '{}', 'old.json', 0, '2026-01-01')"
         ))
+        connection.execute(text("insert into ingredients (recipe_id, position, item) values (1, 0, 'Basil')"))
     old.dispose()
 
     engine = make_engine(path)
     assert current_revision(engine) == head_revision()
     with Session(engine) as session:
         assert session.scalar(select(models.Recipe.review_status)) == "approved"
+        assert session.scalar(select(models.Ingredient.item_normalized)) == "basil"
     engine.dispose()
 
 
@@ -68,3 +77,28 @@ def test_in_memory_databases_are_migrated_too():
     engine = make_engine(":memory:")
     assert "recipes" in inspect(engine).get_table_names()
     engine.dispose()
+
+
+def test_0002_fills_in_normalized_ingredient_names_for_existing_rows(tmp_path):
+    """A database at 0001 with ingredients gets item_normalized filled in when upgraded."""
+    path = tmp_path / "at_0001.db"
+    engine = create_engine(f"sqlite:///{path}")
+    config = alembic_config()
+    with engine.begin() as connection:
+        config.attributes["connection"] = connection
+        command.upgrade(config, "0001")
+        connection.execute(text("insert into reels (id, url) values (1, 'u')"))
+        connection.execute(text(
+            "insert into recipes (id, reel_id, title_normalized, flags, raw_json, source_file, source_index, imported_at)"
+            " values (1, 1, '', '[]', '{}', 'f', 0, '2026-01-01')"
+        ))
+        connection.execute(text(
+            "insert into ingredients (recipe_id, position, item) values (1, 0, 'Cherry Tomatoes,'), (1, 1, NULL)"
+        ))
+    engine.dispose()
+
+    engine = make_engine(path)
+    with engine.connect() as connection:
+        rows = connection.execute(text("select item, item_normalized from ingredients order by position")).all()
+    engine.dispose()
+    assert rows == [("Cherry Tomatoes,", "cherry tomatoes"), (None, None)]

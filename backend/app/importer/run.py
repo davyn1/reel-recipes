@@ -105,6 +105,7 @@ def _add_recipe(session: Session, r: ParsedRecord) -> tuple[models.Recipe, str |
             models.Ingredient(
                 position=i,
                 item=ing.item,
+                item_normalized=ing.item_normalized,
                 quantity_text=ing.quantity.text,
                 quantity_min=ing.quantity.min,
                 quantity_max=ing.quantity.max,

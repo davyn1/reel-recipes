@@ -145,3 +145,9 @@ def test_times_are_never_derived_from_steps():
         steps=["Marinate for 1 hr.", "Bake for 25 minutes, then rest 10 mins."],
     ))
     assert r.prep_minutes == Amount() and r.cook_minutes == Amount()
+
+
+def test_ingredient_names_are_normalized_for_search():
+    r = Recipe.model_validate(recipe(ingredients=[{"item": " Cherry  Tomatoes, "}, {"item": "Jalapeño"}, {"item": "!"}, {}]))
+    assert [i.item_normalized for i in r.ingredients] == ["cherry tomatoes", "jalapeño", None, None]
+    assert r.ingredients[0].item == "Cherry  Tomatoes,"

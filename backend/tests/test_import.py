@@ -79,6 +79,7 @@ def test_original_and_normalized_values_are_both_stored(engine):
     run_import(engine, SAMPLE)
     r = stored(engine, "Fake Garlic Noodles")
     garlic = r.ingredients[1]
+    assert garlic.item_normalized == "garlic"
     assert (garlic.item, garlic.quantity_text, garlic.quantity_min, garlic.quantity_max) == ("garlic", "4", 4, 4)
     assert (garlic.unit, garlic.unit_normalized, garlic.notes) == ("cloves", "clove", "minced")
     assert [(t.tag, t.tag_normalized) for t in r.tags] == [("Noodles", "noodles"), ("quick", "quick")]

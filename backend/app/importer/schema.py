@@ -64,6 +64,16 @@ def to_amount(value: Any, parse: Callable[[str], tuple[float, float] | None]) ->
     return Amount(text=json.dumps(value, ensure_ascii=False))  # a list or object: kept, never read
 
 
+def normalize_text(text: str | None) -> str:
+    """For matching: case, Unicode forms, punctuation and spacing are ignored ("Grandma’s  Noodles!"
+    and "grandma s noodles" match). Used for recipe titles and ingredient names."""
+    folded = unicodedata.normalize("NFKC", text or "").casefold()
+    return " ".join(re.sub(r"[^\w]+", " ", folded).split())
+
+
+normalize_title = normalize_text  # dedup and search on titles
+
+
 class Ingredient(BaseModel):
     model_config = ConfigDict(frozen=True, extra="ignore")
 
@@ -78,6 +88,12 @@ class Ingredient(BaseModel):
         """"tbsp" for tbs/tbsp/tablespoons, "lb" for lb/lbs/pound, …; None if the unit isn't known."""
         return normalize_unit(self.unit)
 
+    @computed_field
+    @property
+    def item_normalized(self) -> str | None:
+        """For search: "Cherry Tomatoes," -> "cherry tomatoes"; None without an item."""
+        return normalize_text(self.item) or None
+
     @field_validator("item", "unit", "notes", mode="before")
     @classmethod
     def _text(cls, value: Any) -> str | None:
@@ -89,10 +105,6 @@ class Ingredient(BaseModel):
         return to_amount(value, number_range)
 
 
-def normalize_title(title: str | None) -> str:
-    """For dedup: case, accents' forms, punctuation and spacing don't make two recipes different."""
-    text = unicodedata.normalize("NFKC", title or "").casefold()
-    return " ".join(re.sub(r"[^\w]+", " ", text).split())
 
 
 class Recipe(BaseModel):
