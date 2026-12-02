@@ -31,6 +31,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Import (`python -m app.importer.run [file] [--db PATH]`): validates every file before writing, then imports in one transaction; skips recipes already stored (same reel and title), keeping the first and any review decision, and says whether the skipped record was identical or different; stores each distinct rejected record once; so re-running an import changes nothing. Prints imported, flagged for review, rejected and skipped counts with a reason for each, plus database totals | `backend/app/importer/run.py` |
 | Review queue CLI (`python -m app.review [list --all \| approve \| reject \| pending ID ...]`): lists pending recipes with reasons; sets a decision, or nothing if any id is wrong or wasn't flagged | `backend/app/review.py` |
 | Check an export without importing (`python -m app.importer.check [file] [--flag FLAG] [--each]`): counts of ok / needs review / rejected / duplicates, each rejected record with its reason, duplicates (same reel and title), and the recipes under each flag; `--each` lists every record in file order as imported, needs review (with the reason), duplicate or rejected (with the reason), with how many ingredients lack an excused quantity | `backend/app/importer/check.py` |
+| Accuracy check (`python -m app.accuracy init ID ... \| --all`, then `report`): `init` copies each stored recipe's original Muse record to `data/verified/` (gitignored; `REEL_RECIPES_VERIFIED_DIR` to override) with `"verified": false`, never overwriting a file. The owner corrects a copy against its reel and marks it verified. `report` runs both through the import schema and marks every ingredient (paired by normalized name), quantity (parsed min/max), unit (normalized), step (in order, similar text and the same numbers) and servings/prep/cook value as correct, wrong, missed or invented; values unknown on both sides aren't scored. It prints accuracy per category (correct share of scored values), a split by Muse's `source` when there's more than one, and what Muse got wrong in each recipe. Notes, title, creator and tags aren't scored | `backend/app/accuracy/score.py`, `backend/app/accuracy/__main__.py` |
 
 ### Web app (`frontend/`)
 
@@ -67,6 +68,8 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Migrations: a new database reaches the latest revision, migrations match the models, a pre-migration database is adopted with its data, 0002 fills in normalized ingredient names for existing rows | `backend/tests/test_migrations.py` |
 | Review CLI: listing, approve / reject / back to pending, bad ids change nothing | `backend/tests/test_review.py` |
 | Check CLI against a fake sample export (several recipes from one reel, a duplicate, review cases, rejections) | `backend/tests/test_check.py`, `backend/tests/fixtures/sample_export.json` |
+| Accuracy scoring: identical records all correct, ingredient pairing by normalized name and duplicates, quantities by parsed value, units by normalized name, steps in order with numbers checked, servings and times, both-unknown left out, totals | `backend/tests/test_accuracy_score.py` |
+| Accuracy CLI: init copies the record unverified, never overwrites (even a broken file), unknown ids write nothing; report with nothing verified, scores verified files and matches a corrected title, lists files it can't score | `backend/tests/test_accuracy_cli.py` |
 
 Frontend (Vitest, a fake backend answering `fetch` from made-up recipes, `frontend/src/test/fakeApi.ts`):
 
@@ -86,5 +89,5 @@ Tests use fake fixture data only.
 
 ## Safeguards for personal data
 
-- `data/` (exports and the database), `.env` and SQLite files are gitignored (`.gitignore`).
+- `data/` (exports, the database and hand-verified recipes), `.env` and SQLite files are gitignored (`.gitignore`).
 - A pre-commit hook refuses commits that stage any of them (`.githooks/pre-commit`; enable with `git config core.hooksPath .githooks`).

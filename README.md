@@ -47,7 +47,11 @@ Put real Muse exports in `data/` (gitignored), then from `backend/`:
 .venv/Scripts/python -m app.importer.run            # import into data/reel-recipes.db (safe to re-run)
 .venv/Scripts/python -m app.review                  # flagged recipes waiting for review
 .venv/Scripts/python -m app.review approve 3 7      # or: reject, pending
+.venv/Scripts/python -m app.accuracy init --all     # copies of Muse's records to check by hand
+.venv/Scripts/python -m app.accuracy report         # how accurate Muse was on the verified ones
 ```
+
+For the accuracy check, correct each copy in `data/verified/` against its reel and set `"verified": true`; `python -m app.accuracy -h` explains how.
 
 After cloning, turn on the hook that refuses commits of personal files:
 
