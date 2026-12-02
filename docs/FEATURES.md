@@ -15,6 +15,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Feature | Files |
 |---|---|
 | Health check endpoint (`GET /api/health`) | `backend/app/main.py` |
+| Browse (`GET /api/recipes?page=1&page_size=20`): imported and approved recipes only, by title, with total and page count; each item has id, title, creator, reel URL, tags (as written and normalized) and ingredient count. Pending and rejected recipes appear only in the review queue. `page_size` is 1–100 | `backend/app/api/recipes.py`, `backend/app/api/schemas.py`, `backend/app/api/deps.py` |
 | Reel URL normalization: `/p/`, `/reels/`, `/tv/`, a username prefix and query strings all map to `https://www.instagram.com/reel/<id>/` | `backend/app/importer/urls.py` |
 | Number parsing without guessing: quantities (2, 1.5, 1/2, 1 1/2, 1-1/2, ½, ranges like 2-3 or 2 to 3), servings ("4-6", "serves 4"), and times in minutes ("30", "1 hr", "1h 30m", "1.5 hours", "10-15 min"); anything else stays text only | `backend/app/importer/amounts.py` |
 | Recipe schema (Pydantic): rejects only records that aren't objects or have no reel_url; cleans the rest (null and "" mean unknown, strings stripped, tags kept as written for display plus a lowercase list without repeats for search; Muse's extra `source` field, "caption" or "mixed", is kept), keeps quantity/servings/time text as given with min/max when readable, notes fields in a shape it can't read, and never fills in missing data. A recipe is identified by its normalized reel URL plus its normalized title, since one reel can hold several recipes | `backend/app/importer/schema.py` |
@@ -32,6 +33,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Area | Files |
 |---|---|
 | API health check | `backend/tests/test_health.py` |
+| Browse: only imported and approved recipes, summary fields, pagination without gaps or repeats, bad paging refused | `backend/tests/test_api_browse.py`, API fixture in `backend/tests/conftest.py` (a fresh database holding the fake sample) |
 | Reel URL normalization | `backend/tests/test_urls.py` |
 | Quantity, servings and duration parsing | `backend/tests/test_amounts.py` |
 | Recipe schema: rejection reasons, cleaning, unreadable shapes, dedup key, repeated ingredients kept, times never taken from steps | `backend/tests/test_schema.py`, helpers in `backend/tests/conftest.py` |

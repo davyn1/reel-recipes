@@ -38,7 +38,8 @@ def make_engine(path: str | Path) -> Engine:
     else:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         url = f"sqlite:///{Path(path)}"
-    engine = create_engine(url)
+    # The API serves requests from a thread pool, so connections may move between threads.
+    engine = create_engine(url, connect_args={"check_same_thread": False})
 
     @event.listens_for(engine, "connect")
     def _enforce_foreign_keys(dbapi_connection, _record):
