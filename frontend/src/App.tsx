@@ -4,6 +4,7 @@ import { getReviewQueue } from "./api";
 import { ROUTE_CHANGED, browseHref, parseRoute, reviewHref, type Route } from "./routes";
 import BrowsePage from "./pages/BrowsePage";
 import RecipePage from "./pages/RecipePage";
+import ReviewPage from "./pages/ReviewPage";
 
 function useRoute(): Route {
   const [route, setRoute] = useState(() => parseRoute(window.location.hash));
@@ -72,6 +73,7 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         {route.name === "browse" && <BrowsePage q={route.q} page={route.page} />}
         {route.name === "recipe" && <RecipePage id={route.id} />}
+        {route.name === "review" && <ReviewPage status={route.status} onDecided={refreshWaiting} />}
         {route.name === "missing" && (
           <div className="notice">
             <h1>No page here</h1>
