@@ -4,15 +4,15 @@
 
 A searchable recipe app built from saved Instagram recipe reels. Meta's Muse AI exports the reels as JSON. The app checks every record, imports the good ones, and sends incomplete ones to a review queue instead of guessing at what's missing.
 
-Status: importing works (command line); the API and web app are next. See [docs/FEATURES.md](docs/FEATURES.md) for what works today.
+Status: importing (command line) and the API work; the web app is next. See [docs/FEATURES.md](docs/FEATURES.md) for what works today.
 
-## Planned for version 1
+## Version 1
 
-- Import a Muse export (safe to re-run: no duplicates)
-- Browse recipes
-- Search by title or ingredient
-- View a recipe
-- Review records with missing ingredients, quantities or steps
+- [x] Import a Muse export (safe to re-run: no duplicates)
+- [x] API: browse, search by title or ingredient, view a recipe, review queue with approve/reject
+- [ ] Web app for all of the above
+
+With the server running, the API is described at http://localhost:8000/docs.
 
 ## Stack
 

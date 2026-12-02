@@ -32,6 +32,11 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Review queue CLI (`python -m app.review [list --all \| approve \| reject \| pending ID ...]`): lists pending recipes with reasons; sets a decision, or nothing if any id is wrong or wasn't flagged | `backend/app/review.py` |
 | Check an export without importing (`python -m app.importer.check [file] [--flag FLAG] [--each]`): counts of ok / needs review / rejected / duplicates, each rejected record with its reason, duplicates (same reel and title), and the recipes under each flag; `--each` lists every record in file order as imported, needs review (with the reason), duplicate or rejected (with the reason), with how many ingredients lack an excused quantity | `backend/app/importer/check.py` |
 
+## Known limitations
+
+- **Re-exported recipes with changed content are skipped.** When a later export holds a recipe with the same reel and title as one already stored but different content (Muse re-read the reel, or fixed a quantity), the import keeps the stored version and only reports the new one as skipped ("different content; the first one is kept"). A later version should route these to the review queue as proposed updates, showing the stored and new versions side by side, so the owner can accept or decline the change.
+- Search has no plural matching: "tomatoes" doesn't find "tomato" (though "tomato" finds "tomatoes").
+
 ## Tests
 
 | Area | Files |
