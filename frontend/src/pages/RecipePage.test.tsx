@@ -1,0 +1,72 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+
+import App from "../App";
+import { fakeApi, fakeRecipe, goTo, ingredient } from "../test/fakeApi";
+
+const beef = () =>
+  fakeRecipe(9, "Shaking Beef", {
+    servings: { text: "4-6", min: 4, max: 6 },
+    prep_minutes: { text: "1 hr", min: 60, max: 60 },
+    cook_minutes: { text: null, min: null, max: null },
+    ingredients: [
+      ingredient("Cubed beef", "1-2", "lbs", { quantity: { text: "1-2", min: 1, max: 2 }, unit_normalized: "lb" }),
+      ingredient("Salt", null, null, { notes: "to taste" }),
+      ingredient("Butter", "a knob", "knob", { quantity: { text: "a knob", min: null, max: null }, unit_normalized: null }),
+    ],
+    steps: ["Marinate for 1 hr.", "Sear."],
+    tags: [{ tag: "Vietnamese", normalized: "vietnamese" }],
+  });
+
+const ingredientRows = () => [...document.querySelectorAll(".ingredients > li")].map((li) => li.textContent);
+
+test("shows the whole recipe with the original text", async () => {
+  goTo("#/recipe/9");
+  fakeApi([beef()]);
+  render(<App />);
+  expect(await screen.findByRole("heading", { level: 1, name: "Shaking Beef" })).toBeInTheDocument();
+  expect(screen.getByText("by fake_cook")).toBeInTheDocument();
+  expect(screen.getByText("Serves 4–6")).toBeInTheDocument();
+  expect(screen.getByText("Prep 1 hr")).toBeInTheDocument();
+  expect(screen.queryByText(/^Cook /)).not.toBeInTheDocument(); // not stated, so not shown
+  expect(screen.getByText("Vietnamese")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Watch the reel on Instagram" })).toHaveAttribute(
+    "href",
+    "https://www.instagram.com/reel/FAKE9/",
+  );
+  expect(ingredientRows()).toEqual(["1-2 lbsCubed beef", "–Saltto taste", "a knob knobButter"]);
+  expect([...document.querySelectorAll(".steps > li")].map((li) => li.textContent)).toEqual([
+    "Marinate for 1 hr.",
+    "Sear.",
+  ]);
+});
+
+test("parsed values show how each ingredient was read", async () => {
+  goTo("#/recipe/9");
+  fakeApi([beef()]);
+  render(<App />);
+  await screen.findByText("Cubed beef");
+  expect(screen.queryByText(/searched as/)).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("checkbox", { name: "Show parsed values" }));
+  expect(screen.getByText("quantity 1–2, unit lb, searched as “cubed beef”")).toBeInTheDocument();
+  expect(screen.getByText("searched as “salt”")).toBeInTheDocument();
+  expect(
+    screen.getByText("quantity not read as a number, unit not in the unit table, searched as “butter”"),
+  ).toBeInTheDocument();
+});
+
+test("a recipe that isn't in the collection points to review", async () => {
+  goTo("#/recipe/3");
+  fakeApi([fakeRecipe(3, "Mystery Stew", { review_status: "pending" })]);
+  render(<App />);
+  expect(await screen.findByRole("heading", { name: "This recipe isn't in your collection" })).toBeInTheDocument();
+  expect(screen.getAllByRole("link", { name: /Review/ }).map((a) => a.getAttribute("href"))).toContain("#/review");
+});
+
+test("missing ingredients and steps are said plainly", async () => {
+  goTo("#/recipe/7");
+  fakeApi([fakeRecipe(7, "Smoothie", { ingredients: [], steps: [], review_status: "approved" })]);
+  render(<App />);
+  expect(await screen.findByText("Muse found no ingredients for this recipe.")).toBeInTheDocument();
+  expect(screen.getByText("Muse found no steps for this recipe.")).toBeInTheDocument();
+});
