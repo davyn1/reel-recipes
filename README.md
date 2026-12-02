@@ -16,7 +16,7 @@ Status: importing works (command line); the API and web app are next. See [docs/
 
 ## Stack
 
-Python 3.12 · FastAPI · SQLAlchemy 2.0 · SQLite · Pydantic · pytest · React · TypeScript · Vite
+Python 3.12 · FastAPI · SQLAlchemy 2.0 · Alembic · SQLite · Pydantic · pytest · React · TypeScript · Vite
 
 ## Quick start
 

@@ -8,7 +8,7 @@ After finishing a feature or changing tests, CI, or deployment, update docs/FEAT
 
 ## Stack
 
-- Backend: Python 3.12, FastAPI, SQLAlchemy 2.0, SQLite, Pydantic (record validation), pytest
+- Backend: Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, SQLite, Pydantic (record validation), pytest
 - Frontend (from milestone M4): React 18, TypeScript, Vite
 
 ## Export format (Muse)
@@ -31,6 +31,7 @@ Seen in the first real export: Muse also sends `source` (`"caption"` or `"mixed"
 - Keep each record's original JSON exactly as Muse sent it, for the later accuracy check (`recipes.raw_json`, with `source_file` and `source_index`; rejected records too, in `rejected_records`).
 - Store every normalized value next to its original (quantity text plus min/max, unit plus `unit_normalized`, tag plus `tag_normalized`).
 - A recipe already stored (same reel and title) is skipped on import, keeping the first one and any review decision. Flagged recipes are stored with `review_status` pending, approved or rejected, plus `review_reason`.
+- Schema changes go through an Alembic migration (`backend/migrations/`), never by deleting the database: it holds review decisions. `tests/test_migrations.py` fails if `app/models.py` and the migrations disagree.
 - A file that isn't valid JSON stops the import with its line and column, and nothing is written. Exports are every `data/*.json` file: a JSON list, or `{"recipes": [...]}`.
 
 ## Personal data

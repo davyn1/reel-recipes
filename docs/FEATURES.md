@@ -6,7 +6,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 
 ## Tech stack
 
-- **Backend:** Python 3.12, FastAPI, SQLAlchemy 2.0, SQLite, Pydantic (`backend/requirements.txt`)
+- **Backend:** Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, SQLite, Pydantic (`backend/requirements.txt`)
 - **Frontend:** not started yet (planned: React 18, TypeScript, Vite)
 - **CI:** GitHub Actions, no secrets needed
 
@@ -22,6 +22,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Unit normalization: tbs/tbsp/tablespoon → tbsp, lb/lbs/pound → lb, cup/cups → cup, and so on, next to the unit as Muse wrote it; units not in the table (and ambiguous single letters like T/t) are left unnormalized and flagged for information | `backend/app/importer/units.py`, `backend/app/importer/schema.py` |
 | Flags and review classification: a recipe needs review only with no ingredients, no steps, most ingredients lacking a quantity without an excusing note (only "to taste", "optional", "to serve"/"for serving" or "garnish" excuse it), or unreadable servings/times; other flags are informational. The review reason lists every blocking problem | `backend/app/importer/flags.py` |
 | Database (SQLite, `data/reel-recipes.db` by default, `REEL_RECIPES_DB` to override): reels with one or more recipes each; ingredients, steps and tags in order; every normalized value next to its original (quantity text with min/max, unit as written with its normalized form, tag as written with lowercase); each recipe's record exactly as Muse sent it with its file and position; flagged recipes with a review status (pending, approved, rejected) and reason; rejected records with their reason and original JSON | `backend/app/models.py`, `backend/app/db.py`, `backend/app/config.py` |
+| Schema migrations (Alembic, `backend/migrations/`): the database is upgraded to the latest migration whenever it is opened, keeping its data; a database made before migrations existed is adopted at the first migration. After changing `app/models.py`, add a migration with `alembic revision --autogenerate -m "..."` from `backend/` | `backend/app/db.py`, `backend/alembic.ini`, `backend/migrations/` |
 | Import (`python -m app.importer.run [file] [--db PATH]`): validates every file before writing, then imports in one transaction; skips recipes already stored (same reel and title), keeping the first and any review decision, and says whether the skipped record was identical or different; stores each distinct rejected record once; so re-running an import changes nothing. Prints imported, flagged for review, rejected and skipped counts with a reason for each, plus database totals | `backend/app/importer/run.py` |
 | Review queue CLI (`python -m app.review [list --all \| approve \| reject \| pending ID ...]`): lists pending recipes with reasons; sets a decision, or nothing if any id is wrong or wasn't flagged | `backend/app/review.py` |
 | Check an export without importing (`python -m app.importer.check [file] [--flag FLAG] [--each]`): counts of ok / needs review / rejected / duplicates, each rejected record with its reason, duplicates (same reel and title), and the recipes under each flag; `--each` lists every record in file order as imported, needs review (with the reason), duplicate or rejected (with the reason), with how many ingredients lack an excused quantity | `backend/app/importer/check.py` |
@@ -38,6 +39,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Unit normalization | `backend/tests/test_units.py` |
 | Flags, "to taste" handling, the "most ingredients" boundary, review vs. information flags | `backend/tests/test_flags.py` |
 | Import: sorting the sample into imported / flagged / rejected / skipped, importing twice leaves every table's row count unchanged, review decisions survive a reimport, original and normalized values stored, raw JSON kept exactly (key order too), a broken file writes nothing, CLI summary | `backend/tests/test_import.py` |
+| Migrations: a new database reaches the latest revision, migrations match the models, a pre-migration database is adopted with its data | `backend/tests/test_migrations.py` |
 | Review CLI: listing, approve / reject / back to pending, bad ids change nothing | `backend/tests/test_review.py` |
 | Check CLI against a fake sample export (several recipes from one reel, a duplicate, review cases, rejections) | `backend/tests/test_check.py`, `backend/tests/fixtures/sample_export.json` |
 
