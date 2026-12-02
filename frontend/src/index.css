@@ -451,8 +451,8 @@ main:focus {
 .reason {
   margin: 0.9rem 0 1.25rem;
   padding: 0.6rem 0.9rem;
-  border-left: 4px solid var(--saffron);
-  background: var(--surface);
+  border-radius: 6px;
+  background: var(--saffron-wash);
   max-width: var(--measure);
 }
 
