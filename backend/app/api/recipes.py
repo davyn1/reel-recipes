@@ -1,24 +1,45 @@
-"""Browse recipes."""
+"""Browse and search recipes."""
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import func, select
+from sqlalchemy import exists, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app import models
 from app.api.deps import VISIBLE, get_session
 from app.api.schemas import Page, RecipeSummary
+from app.importer.schema import normalize_text
 
 router = APIRouter(prefix="/api/recipes", tags=["recipes"])
 
 
+def _contains(column, needle: str):
+    """Substring match. Normalized text holds only letters, digits, "_" and spaces, so "_" is the
+    only LIKE wildcard left to escape ("!" is never in it, which makes it a safe escape)."""
+    return column.like(f"%{needle.replace('_', '!_')}%", escape="!")
+
+
+def matches(q: str):
+    """Title or any ingredient name contains the query, compared in normalized form, so
+    "Tomato", "tomato" and "TOMATO!" all find "Cherry tomatoes". No plural handling yet."""
+    needle = normalize_text(q)
+    in_ingredients = exists().where(
+        models.Ingredient.recipe_id == models.Recipe.id, _contains(models.Ingredient.item_normalized, needle)
+    )
+    return or_(_contains(models.Recipe.title_normalized, needle), in_ingredients)
+
+
 @router.get("", response_model=Page)
 def list_recipes(
+    q: str | None = Query(None, max_length=200, description="search titles and ingredient names"),
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
     session: Session = Depends(get_session),
 ) -> Page:
-    """Imported and approved recipes, by title."""
+    """Imported and approved recipes, by title; with `q`, only those whose title or an
+    ingredient matches. A query with no letters or digits is ignored."""
     where = [VISIBLE]
+    if q and normalize_text(q):
+        where.append(matches(q))
     total = session.scalar(select(func.count()).select_from(models.Recipe).where(*where))
     recipes = session.scalars(
         select(models.Recipe)
