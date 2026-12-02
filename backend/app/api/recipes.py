@@ -1,12 +1,12 @@
-"""Browse and search recipes."""
+"""Browse, search and view recipes."""
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import exists, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app import models
 from app.api.deps import VISIBLE, get_session
-from app.api.schemas import Page, RecipeSummary
+from app.api.schemas import Page, RecipeDetail, RecipeSummary
 from app.importer.schema import normalize_text
 
 router = APIRouter(prefix="/api/recipes", tags=["recipes"])
@@ -53,3 +53,12 @@ def list_recipes(
         items=[RecipeSummary.of(r) for r in recipes],
         total=total, page=page, page_size=page_size, pages=(total + page_size - 1) // page_size,
     )
+
+
+@router.get("/{recipe_id}", response_model=RecipeDetail)
+def get_recipe(recipe_id: int, session: Session = Depends(get_session)) -> RecipeDetail:
+    """One recipe in full. Pending and rejected recipes are 404 here; see the review queue."""
+    recipe = session.scalar(select(models.Recipe).where(models.Recipe.id == recipe_id, VISIBLE))
+    if recipe is None:
+        raise HTTPException(status_code=404, detail=f"no recipe {recipe_id}")
+    return RecipeDetail.of(recipe)
