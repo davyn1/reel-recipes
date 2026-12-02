@@ -1,0 +1,84 @@
+import { useCallback, useEffect, useState } from "react";
+
+import { getReviewQueue } from "./api";
+import { ROUTE_CHANGED, browseHref, parseRoute, reviewHref, type Route } from "./routes";
+import BrowsePage from "./pages/BrowsePage";
+
+function useRoute(): Route {
+  const [route, setRoute] = useState(() => parseRoute(window.location.hash));
+  useEffect(() => {
+    const update = () => setRoute(parseRoute(window.location.hash));
+    window.addEventListener("hashchange", update);
+    window.addEventListener(ROUTE_CHANGED, update);
+    return () => {
+      window.removeEventListener("hashchange", update);
+      window.removeEventListener(ROUTE_CHANGED, update);
+    };
+  }, []);
+  return route;
+}
+
+export default function App() {
+  const route = useRoute();
+  const [waiting, setWaiting] = useState<number | null>(null);
+
+  const refreshWaiting = useCallback(() => {
+    getReviewQueue("pending")
+      .then((q) => setWaiting(q.total))
+      .catch(() => setWaiting(null)); // the page itself reports a server problem
+  }, []);
+  useEffect(() => {
+    refreshWaiting();
+  }, [refreshWaiting]);
+
+  // A new page starts at the top. Block body: an effect may only return a cleanup function.
+  const pageKey = route.name === "recipe" ? `recipe/${route.id}` : route.name;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pageKey]);
+
+  return (
+    <>
+      {/* Not href="#main": the hash holds the route, so focus the content directly. */}
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
+      <header className="site-header">
+        <a className="brand" href={browseHref("")}>
+          Reel Recipes
+        </a>
+        <nav aria-label="Main">
+          <a href={browseHref("")} aria-current={route.name === "browse" ? "page" : undefined}>
+            Recipes
+          </a>
+          <a href={reviewHref()} aria-current={route.name === "review" ? "page" : undefined}>
+            Review
+            {waiting ? (
+              <span className="count" aria-label={`, ${waiting} waiting`}>
+                {waiting}
+              </span>
+            ) : null}
+          </a>
+        </nav>
+      </header>
+      <main id="main" tabIndex={-1}>
+        {route.name === "browse" && <BrowsePage q={route.q} page={route.page} />}
+        {route.name === "missing" && (
+          <div className="notice">
+            <h1>No page here</h1>
+            <p>
+              <a href={browseHref("")}>Go to your recipes</a>
+            </p>
+          </div>
+        )}
+      </main>
+    </>
+  );
+}
