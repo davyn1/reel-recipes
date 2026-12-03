@@ -1,7 +1,7 @@
 """Shared API dependencies: a database session per request."""
 
+import threading
 from collections.abc import Iterator
-from functools import cache
 
 from sqlalchemy import Engine, or_
 from sqlalchemy.orm import Session
@@ -11,10 +11,21 @@ from app.config import DB_PATH
 from app.db import make_engine
 
 
-@cache
+_engine: Engine | None = None
+_engine_lock = threading.Lock()
+
+
 def get_engine() -> Engine:
-    """Opened (and migrated) on first use, not at import, so tests never touch the real database."""
-    return make_engine(DB_PATH)
+    """Opened (and migrated) on first use, not at import, so tests never touch the real database.
+
+    Once only, under a lock: a page's first requests arrive together, each in its own thread,
+    and two Alembic migrations at once in one process crash (its context is module-global).
+    """
+    global _engine
+    with _engine_lock:
+        if _engine is None:
+            _engine = make_engine(DB_PATH)
+        return _engine
 
 
 def get_session() -> Iterator[Session]:

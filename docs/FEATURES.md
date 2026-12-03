@@ -58,6 +58,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Search: title and ingredient matches regardless of case and punctuation, partial words, accents, pending and rejected recipes never found, LIKE wildcards treated literally, paging | `backend/tests/test_api_search.py` |
 | Recipe view: every field, ranges and unknown values as stored, pending/rejected recipes 404, approved recipes show their review, bad ids | `backend/tests/test_api_recipe.py` |
 | Review queue: pending recipes with reasons, complete items, decided recipes listed by status, unflagged recipes never included; approving moves a recipe into browse, rejecting keeps it out, undoing, decision time stored, 404/409/422 change nothing | `backend/tests/test_api_review.py` |
+| API database engine: simultaneous first requests share one engine, migrated once (they crashed Alembic before) | `backend/tests/test_api_engine.py` |
 | Reel URL normalization | `backend/tests/test_urls.py` |
 | Quantity, servings and duration parsing | `backend/tests/test_amounts.py` |
 | Recipe schema: rejection reasons, cleaning, unreadable shapes, dedup key, repeated ingredients kept, times never taken from steps | `backend/tests/test_schema.py`, helpers in `backend/tests/conftest.py` |
