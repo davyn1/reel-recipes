@@ -157,13 +157,6 @@
   }
 }
 
-.cook-count {
-  color: var(--on-cobalt-muted);
-  font-size: var(--step-0);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
 /* The step itself, at display size: scale alone carries rank here. */
 .cook-text {
   margin-top: 0.5rem;
@@ -323,14 +316,6 @@
 .cook-next:active,
 .cook-back:active:not(:disabled) {
   transform: translateY(1px);
-}
-
-.cook-done-actions {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 0.5rem;
-  margin-top: 2rem;
-  max-width: 30rem;
 }
 
 .cook-step > .cook-next {

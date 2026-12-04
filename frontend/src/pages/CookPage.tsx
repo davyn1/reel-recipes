@@ -118,10 +118,12 @@ function Cooking({ recipe, step }: { recipe: Recipe; step: number }) {
         {total === 0 ? (
           <NoSteps recipe={recipe} />
         ) : finished ? (
-          <Finished recipe={recipe} onRestart={() => go(1)} />
+          <div className="cook-step">
+            <p className="cook-text">All {total} steps done. Enjoy it.</p>
+          </div>
         ) : (
           <div className="cook-step" key={current}>
-            <p className="cook-count">
+            <p className="visually-hidden">
               Step {current} of {total}
             </p>
             <p className="cook-text">{text}</p>
@@ -143,6 +145,17 @@ function Cooking({ recipe, step }: { recipe: Recipe; step: number }) {
           </div>
         )}
       </main>
+
+      {finished && (
+        <footer className="cook-controls">
+          <button type="button" className="cook-back" onClick={() => go(1)}>
+            Start again
+          </button>
+          <a className="cook-next" href={recipeHref(recipe.id)}>
+            Back to the recipe
+          </a>
+        </footer>
+      )}
 
       {total > 0 && !finished && (
         <>
@@ -180,23 +193,6 @@ function AllIngredients({ recipe }: { recipe: Recipe }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-function Finished({ recipe, onRestart }: { recipe: Recipe; onRestart: () => void }) {
-  return (
-    <div className="cook-step cook-done">
-      <p className="cook-count">All {recipe.steps.length} steps done</p>
-      <p className="cook-text">Enjoy it.</p>
-      <div className="cook-done-actions">
-        <a className="cook-next" href={recipeHref(recipe.id)}>
-          Back to the recipe
-        </a>
-        <button type="button" className="cook-back" onClick={onRestart}>
-          Start again
-        </button>
-      </div>
-    </div>
   );
 }
 

@@ -72,7 +72,7 @@ test("finishing the last step says so and leads back to the recipe", async () =>
   fakeApi([noodles()]);
   render(<App />);
   await userEvent.click(await screen.findByRole("button", { name: "Finish" }));
-  expect(await screen.findByText("All 3 steps done")).toBeInTheDocument();
+  expect(await screen.findByText("All 3 steps done. Enjoy it.")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Back to the recipe" })).toHaveAttribute("href", "#/recipe/4");
   await userEvent.click(screen.getByRole("button", { name: "Start again" }));
   expect(await screen.findByText("Step 1 of 3")).toBeInTheDocument();
