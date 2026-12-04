@@ -141,7 +141,6 @@
 @media (max-width: 30rem) {
   .review-item {
     padding: 1rem;
-    margin-inline: calc(var(--gutter) * -0.5);
   }
 
   .actions .button {
