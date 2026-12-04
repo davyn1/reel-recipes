@@ -53,6 +53,12 @@ Put real Muse exports in `data/` (gitignored), then from `backend/`:
 
 For the accuracy check, correct each copy in `data/verified/` against its reel and set `"verified": true`; `python -m app.accuracy -h` explains how.
 
+To try the app without your own data, run the API on made-up recipes instead (from the repo root):
+
+```
+backend/.venv/Scripts/python demo/serve.py
+```
+
 After cloning, turn on the hook that refuses commits of personal files:
 
 ```
