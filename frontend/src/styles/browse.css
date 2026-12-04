@@ -53,14 +53,9 @@
 .recipe-tiles {
   list-style: none;
   margin: 0;
-  padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: 1px;
-  background: var(--grout);
-  border: 1px solid var(--grout);
-  border-radius: var(--radius);
-  overflow: hidden;
+  padding: 1px 0 0 1px; /* room for the collapsed grout edges */
 }
 
 .recipe-tile {
@@ -69,7 +64,9 @@
   grid-template-columns: 1fr auto;
   align-content: start;
   gap: 0.35rem 0.75rem;
+  margin: -1px 0 0 -1px; /* neighbours share one grout line */
   padding: 1rem 1rem 1.1rem;
+  border: 1px solid var(--grout);
   background: var(--tile);
   box-shadow: var(--glaze);
   transition: background-color 150ms var(--ease);
@@ -102,6 +99,7 @@
 }
 
 .recipe-tile:has(a:focus-visible) {
+  z-index: 1;
   outline: 3px solid var(--cobalt);
   outline-offset: -3px;
 }
