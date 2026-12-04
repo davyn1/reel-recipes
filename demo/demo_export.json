@@ -1,0 +1,268 @@
+[
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0001/",
+    "title": "Charred Scallion Noodles",
+    "creator": "demo_cook_ana",
+    "source": "caption",
+    "ingredients": [
+      {"item": "wheat noodles", "quantity": "200", "unit": "g", "notes": null},
+      {"item": "scallions", "quantity": "6", "unit": null, "notes": "cut into 5 cm lengths"},
+      {"item": "neutral oil", "quantity": "3", "unit": "tbsp", "notes": null},
+      {"item": "soy sauce", "quantity": "2", "unit": "tbsp", "notes": null},
+      {"item": "dark soy sauce", "quantity": "1", "unit": "tsp", "notes": "for colour"},
+      {"item": "sugar", "quantity": "1", "unit": "tsp", "notes": null},
+      {"item": "chili crisp", "quantity": null, "unit": null, "notes": "to serve"}
+    ],
+    "steps": [
+      "Bring a large pot of water to the boil and cook the wheat noodles until just tender, about 3 minutes. Drain and rinse under cold water.",
+      "Heat the neutral oil in a wok over medium heat. Add the scallions and fry slowly until the edges are deeply charred, 6 to 8 minutes.",
+      "Turn the heat to low. Stir in the soy sauce, dark soy sauce and sugar and let it bubble for 30 seconds.",
+      "Add the noodles and toss until every strand is glossy. Serve with chili crisp on top."
+    ],
+    "servings": "2",
+    "prep_minutes": 10,
+    "cook_minutes": "15 min",
+    "tags": ["Noodles", "Vegetarian", "quick"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0002/",
+    "title": "Sheet-Pan Gochujang Chicken",
+    "creator": "demo_weeknight_lee",
+    "source": "mixed",
+    "ingredients": [
+      {"item": "chicken thighs", "quantity": "6-8", "unit": null, "notes": "bone-in, skin-on"},
+      {"item": "baby potatoes", "quantity": "1 1/2", "unit": "lb", "notes": "halved"},
+      {"item": "red onion", "quantity": "1", "unit": null, "notes": "cut into wedges"},
+      {"item": "olive oil", "quantity": "2", "unit": "tbsp", "notes": null},
+      {"item": "salt", "quantity": null, "unit": null, "notes": "to taste"},
+      {"item": "sesame seeds", "quantity": null, "unit": null, "notes": "garnish"}
+    ],
+    "steps": [
+      "Heat the oven to 220C.",
+      "Toss the baby potatoes and red onion with the olive oil and a good pinch of salt, then spread them on a sheet pan.",
+      "Nestle the chicken thighs skin side up between the potatoes and roast for 25 minutes.",
+      "Brush the chicken all over with the gochujang glaze and roast another 10 to 15 minutes, until sticky and charred at the edges.",
+      "Finish with sesame seeds."
+    ],
+    "servings": "4-6",
+    "prep_minutes": "15",
+    "cook_minutes": "40 min",
+    "tags": ["Chicken", "Sheet pan", "Korean-inspired"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0002/",
+    "title": "Gochujang Glaze",
+    "creator": "demo_weeknight_lee",
+    "source": "mixed",
+    "ingredients": [
+      {"item": "gochujang", "quantity": "3", "unit": "tbsp", "notes": null},
+      {"item": "honey", "quantity": "2", "unit": "tbsp", "notes": null},
+      {"item": "soy sauce", "quantity": "1", "unit": "tbsp", "notes": null},
+      {"item": "garlic", "quantity": "2", "unit": "cloves", "notes": "grated"},
+      {"item": "rice vinegar", "quantity": "1", "unit": "tsp", "notes": null}
+    ],
+    "steps": ["Whisk everything together until smooth."],
+    "servings": null,
+    "prep_minutes": 5,
+    "cook_minutes": null,
+    "tags": ["Sauce"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0003/",
+    "title": "Lemon Ricotta Pancakes",
+    "creator": "demo_slow_sundays",
+    "source": "caption",
+    "ingredients": [
+      {"item": "flour", "quantity": "1 1/2", "unit": "cups", "notes": "190g"},
+      {"item": "baking powder", "quantity": "2", "unit": "tsp", "notes": null},
+      {"item": "ricotta", "quantity": "1", "unit": "cup", "notes": "250g"},
+      {"item": "milk", "quantity": "3/4", "unit": "cup", "notes": "180ml"},
+      {"item": "eggs", "quantity": "2", "unit": null, "notes": "separated"},
+      {"item": "lemon", "quantity": "1", "unit": null, "notes": "zest and juice"},
+      {"item": "sugar", "quantity": "2", "unit": "tbsp", "notes": null},
+      {"item": "butter", "quantity": null, "unit": null, "notes": "for the pan"}
+    ],
+    "steps": [
+      "Whisk the flour, baking powder and sugar in a large bowl.",
+      "In another bowl, beat the ricotta, milk, egg yolks, lemon zest and lemon juice until smooth.",
+      "Whip the egg whites to soft peaks.",
+      "Stir the ricotta mixture into the flour, then fold in the egg whites in two additions.",
+      "Melt a little butter in a pan over medium-low heat and cook the pancakes 2 to 3 minutes a side."
+    ],
+    "servings": "serves 4",
+    "prep_minutes": "15 min",
+    "cook_minutes": "20 min",
+    "tags": ["Breakfast", "Vegetarian"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0004/",
+    "title": "Midnight Fried Rice",
+    "creator": "demo_cook_ana",
+    "source": "mixed",
+    "ingredients": [
+      {"item": "cooked rice", "quantity": null, "unit": null, "notes": "day old"},
+      {"item": "eggs", "quantity": null, "unit": null, "notes": null},
+      {"item": "garlic", "quantity": null, "unit": null, "notes": "shown in video"},
+      {"item": "frozen peas", "quantity": null, "unit": null, "notes": null},
+      {"item": "soy sauce", "quantity": "1", "unit": "tbsp", "notes": null},
+      {"item": "white pepper", "quantity": null, "unit": null, "notes": "to taste"}
+    ],
+    "steps": [
+      "Fry the garlic in oil until golden.",
+      "Scramble the eggs in the same pan and push them to the side.",
+      "Add the rice and peas and fry hard until the rice crackles.",
+      "Season with soy sauce and white pepper."
+    ],
+    "servings": null,
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "tags": ["Rice", "Leftovers"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0005/",
+    "title": "Tomato Butter Beans",
+    "creator": "demo_slow_sundays",
+    "source": "caption",
+    "ingredients": [
+      {"item": "butter beans", "quantity": "2", "unit": "cans", "notes": "drained"},
+      {"item": "cherry tomatoes", "quantity": "300", "unit": "g", "notes": null},
+      {"item": "garlic", "quantity": "3", "unit": "cloves", "notes": "sliced"},
+      {"item": "olive oil", "quantity": "a glug", "unit": null, "notes": null},
+      {"item": "feta", "quantity": "100", "unit": "g", "notes": "optional"},
+      {"item": "basil", "quantity": null, "unit": null, "notes": "to serve"}
+    ],
+    "steps": [
+      "Warm the olive oil and garlic in a deep pan until the garlic just turns golden.",
+      "Add the cherry tomatoes and cook until they burst and collapse into a sauce.",
+      "Stir in the butter beans and simmer until thick and glossy.",
+      "Crumble over the feta and finish with basil. Eat with bread."
+    ],
+    "servings": null,
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "tags": ["Beans", "Vegetarian", "One pan"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0006/",
+    "title": "Smashed Cucumber Salad",
+    "creator": "demo_weeknight_lee",
+    "source": "caption",
+    "ingredients": [
+      {"item": "cucumbers", "quantity": "2", "unit": null, "notes": "Persian or mini"},
+      {"item": "salt", "quantity": "1", "unit": "tsp", "notes": null},
+      {"item": "black vinegar", "quantity": "1", "unit": "tbsp", "notes": null},
+      {"item": "soy sauce", "quantity": "1", "unit": "tbsp", "notes": null},
+      {"item": "garlic", "quantity": "2", "unit": "cloves", "notes": "minced"},
+      {"item": "chili oil", "quantity": "1-2", "unit": "tsp", "notes": null}
+    ],
+    "steps": [
+      "Smash the cucumbers with the flat of a knife and tear them into bite-size pieces.",
+      "Toss with the salt and leave to drain for 15 minutes.",
+      "Pour off the liquid, then toss with the black vinegar, soy sauce, garlic and chili oil."
+    ],
+    "servings": "2-3",
+    "prep_minutes": "20 min",
+    "cook_minutes": null,
+    "tags": ["Salad", "Vegan", "No cook"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0007/",
+    "title": "Brown Butter Miso Cookies",
+    "creator": "demo_bakes_jo",
+    "source": "caption",
+    "ingredients": [
+      {"item": "butter", "quantity": "115", "unit": "g", "notes": "browned and cooled"},
+      {"item": "white miso", "quantity": "2", "unit": "tbsp", "notes": null},
+      {"item": "brown sugar", "quantity": "150", "unit": "g", "notes": null},
+      {"item": "egg", "quantity": "1", "unit": null, "notes": null},
+      {"item": "flour", "quantity": "170", "unit": "g", "notes": null},
+      {"item": "baking soda", "quantity": "1/2", "unit": "tsp", "notes": null},
+      {"item": "dark chocolate", "quantity": "120", "unit": "g", "notes": "chopped"}
+    ],
+    "steps": [
+      "Beat the browned butter, white miso and brown sugar until smooth, then beat in the egg.",
+      "Stir in the flour and baking soda, then fold in the dark chocolate.",
+      "Chill the dough for at least 1 hour.",
+      "Bake at 180C for 10 to 12 minutes, until the edges are set and the middles still soft."
+    ],
+    "servings": "12 cookies",
+    "prep_minutes": "20 min",
+    "cook_minutes": "10-12 min",
+    "tags": ["Baking", "Dessert"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0008/",
+    "title": "Five-Minute Peanut Sauce",
+    "creator": "demo_cook_ana",
+    "source": "caption",
+    "ingredients": [
+      {"item": "peanut butter", "quantity": "3", "unit": "tbsp", "notes": null},
+      {"item": "lime", "quantity": "1", "unit": null, "notes": "juiced"},
+      {"item": "soy sauce", "quantity": "1", "unit": "tbsp", "notes": null},
+      {"item": "hot water", "quantity": null, "unit": null, "notes": "to loosen"}
+    ],
+    "steps": [],
+    "servings": null,
+    "prep_minutes": 5,
+    "cook_minutes": null,
+    "tags": ["Sauce"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0009/",
+    "title": "Crispy Chickpea Wraps",
+    "creator": "demo_bakes_jo",
+    "source": "mixed",
+    "ingredients": [
+      {"item": "chickpeas", "quantity": null, "unit": null, "notes": null},
+      {"item": "smoked paprika", "quantity": null, "unit": null, "notes": null},
+      {"item": "flatbreads", "quantity": "4", "unit": null, "notes": null},
+      {"item": "yogurt", "quantity": null, "unit": null, "notes": "for the sauce"},
+      {"item": "lettuce", "quantity": null, "unit": null, "notes": null}
+    ],
+    "steps": [
+      "Roast the chickpeas with smoked paprika until crisp.",
+      "Spread yogurt on the flatbreads, add lettuce and the chickpeas, and roll up."
+    ],
+    "servings": "4",
+    "prep_minutes": "10",
+    "cook_minutes": "25 min",
+    "tags": ["Vegetarian", "Lunch"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0010/",
+    "title": "Pink Smoothie",
+    "creator": "demo_weeknight_lee",
+    "source": "caption",
+    "ingredients": [],
+    "steps": [],
+    "servings": null,
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "tags": ["Drinks"]
+  },
+  {
+    "reel_url": "https://www.instagram.com/reel/DEMO0011/",
+    "title": "Slow-Roasted Tomato and Garlic Confit Pasta with Basil Breadcrumbs",
+    "creator": "demo_slow_sundays",
+    "source": "caption",
+    "ingredients": [
+      {"item": "cherry tomatoes", "quantity": "500", "unit": "g", "notes": null},
+      {"item": "garlic", "quantity": "1", "unit": "head", "notes": "cloves peeled"},
+      {"item": "olive oil", "quantity": "1/2", "unit": "cup", "notes": "120ml"},
+      {"item": "rigatoni", "quantity": "400", "unit": "g", "notes": null},
+      {"item": "breadcrumbs", "quantity": "1/2", "unit": "cup", "notes": null},
+      {"item": "basil", "quantity": "1", "unit": "bunch", "notes": null}
+    ],
+    "steps": [
+      "Heat the oven to 150C. Put the cherry tomatoes and garlic cloves in a small dish, pour over the olive oil and roast for 1 hour 30 minutes.",
+      "Toast the breadcrumbs in a spoonful of the confit oil until golden, then stir through chopped basil.",
+      "Cook the rigatoni, keeping a cup of pasta water.",
+      "Crush the tomatoes and garlic into the oil, add the rigatoni and enough pasta water to make it glossy.",
+      "Top with the basil breadcrumbs."
+    ],
+    "servings": "4",
+    "prep_minutes": 10,
+    "cook_minutes": "1h 45m",
+    "tags": ["Pasta", "Vegetarian", "Weekend"]
+  }
+]
