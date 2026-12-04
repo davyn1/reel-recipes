@@ -20,7 +20,8 @@ test("lists imported and approved recipes, never pending or rejected ones", asyn
   expect(await screen.findByText("3 recipes")).toBeInTheDocument();
   expect(titles()).toEqual(["Caprese Pasta", "Honey Chipotle Beef", "Pork Ragu"]);
   expect(screen.getByRole("link", { name: "Caprese Pasta" })).toHaveAttribute("href", "#/recipe/1");
-  expect(screen.getAllByText("by fake_cook, 1 ingredient")).toHaveLength(3);
+  expect(screen.getAllByText("by fake_cook")).toHaveLength(3);
+  expect(screen.getAllByLabelText("1 ingredient")).toHaveLength(3);
 });
 
 test("search waits for a pause in typing, then searches and puts the query in the URL", async () => {

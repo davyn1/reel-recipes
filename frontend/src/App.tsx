@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { getReviewQueue } from "./api";
+import SearchField from "./components/SearchField";
 import { ROUTE_CHANGED, browseHref, parseRoute, reviewHref, type Route } from "./routes";
 import BrowsePage from "./pages/BrowsePage";
 import RecipePage from "./pages/RecipePage";
@@ -52,23 +53,28 @@ export default function App() {
       >
         Skip to content
       </a>
-      <header className="site-header">
-        <a className="brand" href={browseHref("")}>
-          Reel Recipes
-        </a>
-        <nav aria-label="Main">
-          <a href={browseHref("")} aria-current={route.name === "browse" ? "page" : undefined}>
-            Recipes
-          </a>
-          <a href={reviewHref()} aria-current={route.name === "review" ? "page" : undefined}>
-            Review
-            {waiting ? (
-              <span className="count" aria-label={`, ${waiting} waiting`}>
-                {waiting}
-              </span>
-            ) : null}
-          </a>
-        </nav>
+      <header className="band">
+        <div className="band-inner">
+          <div className="band-top">
+            <a className="brand" href={browseHref("")}>
+              Reel Recipes
+            </a>
+            <nav aria-label="Main">
+              <a href={browseHref("")} aria-current={route.name === "browse" ? "page" : undefined}>
+                Recipes
+              </a>
+              <a href={reviewHref()} aria-current={route.name === "review" ? "page" : undefined}>
+                Review
+                {waiting ? (
+                  <span className="count" aria-label={`, ${waiting} waiting`}>
+                    {waiting}
+                  </span>
+                ) : null}
+              </a>
+            </nav>
+          </div>
+          {route.name === "browse" && <SearchField q={route.q} />}
+        </div>
       </header>
       <main id="main" tabIndex={-1}>
         {route.name === "browse" && <BrowsePage q={route.q} page={route.page} />}

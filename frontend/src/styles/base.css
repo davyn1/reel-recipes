@@ -1,0 +1,367 @@
+/* Reel Recipes: a glazed tile wall read from across the kitchen. Cobalt glaze carries the shell
+   and cook mode; content sits on white tiles over a grouted ground; a fact Muse never gave is an
+   empty, unglazed tile, never a blank or a guess. */
+
+:root {
+  --cobalt: #1d3c9e;
+  --cobalt-deep: #142d7a;
+  --cobalt-ink: #1a3487;
+  --cobalt-wash: #e3e9fb;
+  --cobalt-line: #7d93d6;
+
+  --ground: #eef1f5;
+  --tile: #ffffff;
+  --grout: #d6dce4;
+  --grout-strong: #a9b3c1;
+  --ink: #141a24;
+  --ink-muted: #4f5a6a;
+
+  --jade: #1c7356;
+  --jade-deep: #155a43;
+  --jade-wash: #def1e9;
+  --tomato: #b3361f;
+  --tomato-deep: #8f2a17;
+  --tomato-wash: #fbe5df;
+
+  --font: "Archivo Variable", system-ui, sans-serif;
+  --narrow: 72%; /* enamel lettering: titles, amounts, step numbers */
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+  --step-4: 2.75rem;
+
+  --radius: 3px;
+  --glaze: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);
+  --tile-size: 56px;
+  --measure: 66ch;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color: var(--ink);
+  font: 400 var(--step-0) / 1.5 var(--font);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  accent-color: var(--cobalt);
+  caret-color: var(--cobalt);
+  scrollbar-color: var(--grout-strong) var(--ground);
+}
+
+/* The grouted wall behind everything. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--ground);
+  background-image:
+    linear-gradient(to right, var(--grout) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grout) 1px, transparent 1px);
+  background-size: var(--tile-size) var(--tile-size);
+  background-position: -1px -1px;
+}
+
+::selection {
+  background: var(--cobalt);
+  color: #fff;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 750;
+  font-stretch: var(--narrow);
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--cobalt);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--cobalt-deep);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+code {
+  font: 600 0.9em/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: var(--cobalt-wash);
+  color: var(--cobalt-ink);
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: var(--gutter);
+  top: 0.5rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--tile);
+}
+
+/* Shell: the cobalt glaze band. */
+
+.band {
+  background: var(--cobalt);
+  color: #fff;
+  box-shadow: inset 0 -1px 0 var(--cobalt-deep);
+}
+
+.band-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0.75rem var(--gutter);
+}
+
+.band-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+}
+
+.brand {
+  color: #fff;
+  font-size: var(--step-2);
+  font-weight: 800;
+  font-stretch: var(--narrow);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.brand:hover {
+  color: #fff;
+}
+
+.band nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.band nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: var(--radius);
+  color: #dfe6fb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.band nav a:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.band nav a[aria-current="page"] {
+  color: var(--cobalt-ink);
+  background: var(--tile);
+  box-shadow: var(--glaze);
+}
+
+.band :focus-visible {
+  outline-color: #fff;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.35rem;
+  border-radius: var(--radius);
+  background: var(--tomato);
+  color: #fff;
+  font-size: var(--step--1);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem var(--gutter) 4rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Buttons: one vocabulary on every screen. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font: 650 var(--step-0) / 1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease),
+    border-color 150ms var(--ease),
+    color 150ms var(--ease);
+}
+
+.button svg {
+  flex: none;
+}
+
+.button.primary {
+  background: var(--cobalt);
+  color: #fff;
+  box-shadow: var(--glaze);
+}
+
+.button.primary:hover {
+  background: var(--cobalt-deep);
+  color: #fff;
+}
+
+.button.secondary {
+  background: var(--tile);
+  border-color: var(--grout-strong);
+  color: var(--ink);
+}
+
+.button.secondary:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt-ink);
+}
+
+.button.approve {
+  background: var(--jade);
+  color: #fff;
+  box-shadow: var(--glaze);
+}
+
+.button.approve:hover {
+  background: var(--jade-deep);
+}
+
+.button.reject {
+  background: var(--tile);
+  border-color: var(--tomato);
+  color: var(--tomato);
+}
+
+.button.reject:hover {
+  background: var(--tomato);
+  color: #fff;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+  transform: none;
+}
+
+.link-button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--cobalt);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Notices: errors, empty states, missing pages. */
+
+.notice {
+  max-width: var(--measure);
+  padding: 1.25rem;
+  background: var(--tile);
+  border: 1px solid var(--grout);
+  border-radius: var(--radius);
+}
+
+.notice h1 {
+  font-size: var(--step-3);
+  margin-bottom: 0.5rem;
+}
+
+.notice p + p,
+.notice p + .button,
+.notice .error + .button {
+  margin-top: 0.75rem;
+}
+
+.error {
+  color: var(--tomato);
+  font-weight: 600;
+}
+
+.loading {
+  color: var(--ink-muted);
+  padding: 1rem 0;
+}
+
+/* An empty, unglazed tile: something Muse didn't state. */
+.empty-tile {
+  border: 1.5px dashed var(--grout-strong);
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

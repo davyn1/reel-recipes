@@ -1,0 +1,152 @@
+/* Review queue: each held-back recipe on its own panel, the reason on a tomato-glazed tile,
+   the fact tiles showing what's missing, and the decision buttons together at the foot. */
+
+.review-intro {
+  max-width: var(--measure);
+  margin-bottom: 1.25rem;
+}
+
+.review-intro h1 {
+  font-size: var(--step-4);
+}
+
+.review-intro p {
+  margin-top: 0.5rem;
+  color: var(--ink-muted);
+}
+
+.status-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.status-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--grout-strong);
+  border-radius: var(--radius);
+  background: var(--tile);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.status-tabs a:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt-ink);
+}
+
+.status-tabs a[aria-current="page"] {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  color: #fff;
+  box-shadow: var(--glaze);
+}
+
+.status-note {
+  max-width: var(--measure);
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--jade-wash);
+  color: var(--ink);
+}
+
+.status-note.error {
+  background: var(--tomato-wash);
+  color: var(--tomato-deep);
+}
+
+.review-item {
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  background: var(--tile);
+  border: 1px solid var(--grout);
+  border-radius: var(--radius);
+}
+
+.review-head {
+  margin-bottom: 1.25rem;
+}
+
+.review-head h2 {
+  font-size: var(--step-3);
+  overflow-wrap: anywhere;
+}
+
+.reason {
+  margin-top: 0.85rem;
+  max-width: var(--measure);
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius);
+  background: var(--tomato-wash);
+  color: var(--tomato-deep);
+}
+
+.review-item.approved .reason {
+  background: var(--jade-wash);
+  color: var(--jade-deep);
+}
+
+.review-item.rejected .reason {
+  background: var(--ground);
+  color: var(--ink-muted);
+}
+
+.review-columns {
+  display: grid;
+  grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.review-columns h3 {
+  font-size: var(--step-1);
+}
+
+.review-columns section > h3 {
+  margin-bottom: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--grout);
+}
+
+.actions .button:last-child {
+  margin-left: auto;
+}
+
+@media (max-width: 52rem) {
+  .review-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .review-intro h1 {
+    font-size: var(--step-3);
+  }
+}
+
+@media (max-width: 30rem) {
+  .review-item {
+    padding: 1rem;
+    margin-inline: calc(var(--gutter) * -0.5);
+  }
+
+  .actions .button {
+    flex: 1 1 100%;
+  }
+
+  .actions .button:last-child {
+    margin-left: 0;
+  }
+}

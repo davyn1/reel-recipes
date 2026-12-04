@@ -22,17 +22,11 @@ export function formatMinutes(a: Amount): string | null {
   return a.max < 60 ? `${number(a.min)}–${number(a.max)} min` : `${minutes(a.min)} to ${minutes(a.max)}`;
 }
 
-/** Facts line for a recipe, leaving out what Muse didn't state. Times are never guessed. */
-export function recipeFacts(r: { servings: Amount; prep_minutes: Amount; cook_minutes: Amount }): string[] {
-  const facts: string[] = [];
-  if (r.servings.text) facts.push(`Serves ${r.servings.min === null ? r.servings.text : formatRange(r.servings)}`);
-  const prep = formatMinutes(r.prep_minutes);
-  if (prep) facts.push(`Prep ${prep}`);
-  const cook = formatMinutes(r.cook_minutes);
-  if (cook) facts.push(`Cook ${cook}`);
-  return facts;
-}
-
 export function plural(n: number, one: string, many = `${one}s`): string {
   return `${n} ${n === 1 ? one : many}`;
+}
+
+/** An ingredient's amount as Muse wrote it ("1 1/2 cups", "a glug"); empty when it gave none. */
+export function amountText(i: { quantity: Amount; unit: string | null }): string {
+  return [i.quantity.text, i.unit].filter(Boolean).join(" ");
 }

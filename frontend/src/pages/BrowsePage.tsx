@@ -1,63 +1,28 @@
-import { useEffect, useState } from "react";
-
-import { listRecipes } from "../api";
+import { listRecipes, type Page } from "../api";
 import { plural } from "../format";
-import { browseHref, recipeHref, replaceRoute } from "../routes";
+import { browseHref, recipeHref } from "../routes";
 import { useLoad } from "../useLoad";
 
 export const PAGE_SIZE = 20;
-const TYPING_PAUSE_MS = 250;
 
 export default function BrowsePage({ q, page }: { q: string; page: number }) {
-  const [text, setText] = useState(q);
-
-  // Keep the box in step when the route changes from outside (back button, a link).
-  useEffect(() => {
-    setText(q);
-  }, [q]);
-
-  // Search once typing pauses; the query lives in the URL, so a search can be reloaded or shared.
-  useEffect(() => {
-    if (text.trim() === q) return;
-    const timer = window.setTimeout(() => replaceRoute(browseHref(text.trim())), TYPING_PAUSE_MS);
-    return () => window.clearTimeout(timer);
-  }, [text, q]);
-
   const result = useLoad((signal) => listRecipes({ q, page, pageSize: PAGE_SIZE }, signal), [q, page]);
 
-  return (
-    <>
-      <form className="search" role="search" onSubmit={(e) => {
-        e.preventDefault();
-        replaceRoute(browseHref(text.trim()));
-      }}>
-        <label htmlFor="search">Find a recipe</label>
-        <input
-          id="search"
-          type="search"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="A dish or an ingredient, like burrata or chipotle"
-          autoComplete="off"
-          maxLength={200}
-        />
-      </form>
-
-      {result.state === "error" && (
-        <div className="notice" role="alert">
-          <p className="error">{result.error.message}</p>
-          <button type="button" className="secondary" onClick={result.reload}>
-            Try again
-          </button>
-        </div>
-      )}
-      {result.state === "loading" && <p className="muted">Loading recipes…</p>}
-      {result.state === "ready" && <Results q={q} page={page} data={result.data} />}
-    </>
-  );
+  if (result.state === "error") {
+    return (
+      <div className="notice" role="alert">
+        <p className="error">{result.error.message}</p>
+        <button type="button" className="button secondary" onClick={result.reload}>
+          Try again
+        </button>
+      </div>
+    );
+  }
+  if (result.state === "loading") return <p className="loading">Loading recipes…</p>;
+  return <Results q={q} page={page} data={result.data} />;
 }
 
-function Results({ q, page, data }: { q: string; page: number; data: Awaited<ReturnType<typeof listRecipes>> }) {
+function Results({ q, page, data }: { q: string; page: number; data: Page }) {
   if (data.total === 0) {
     return q ? (
       <div className="notice">
@@ -90,14 +55,19 @@ function Results({ q, page, data }: { q: string; page: number; data: Awaited<Ret
       <p className="result-count" aria-live="polite">
         {q ? `${plural(data.total, "recipe")} with “${q}”` : plural(data.total, "recipe")}
       </p>
-      <ul className="recipe-list">
+      <ul className="recipe-tiles">
         {data.items.map((r) => (
-          <li key={r.id}>
+          <li key={r.id} className="recipe-tile">
             <h2>
               <a href={recipeHref(r.id)}>{r.title ?? "Untitled recipe"}</a>
             </h2>
-            <p className="byline">
-              {[r.creator && `by ${r.creator}`, plural(r.ingredient_count, "ingredient")].filter(Boolean).join(", ")}
+            <p className="byline">{r.creator ? `by ${r.creator}` : "Creator not given"}</p>
+            <p
+              className={r.ingredient_count ? "ingredient-count" : "ingredient-count empty-tile"}
+              aria-label={plural(r.ingredient_count, "ingredient")}
+            >
+              <strong>{r.ingredient_count}</strong>
+              <span aria-hidden="true">{r.ingredient_count === 1 ? "item" : "items"}</span>
             </p>
             {r.tags.length > 0 && (
               <ul className="tags" aria-label="Tags">
@@ -114,8 +84,16 @@ function Results({ q, page, data }: { q: string; page: number; data: Awaited<Ret
           <span className="muted">
             Page {data.page} of {data.pages}
           </span>
-          {page > 1 && <a href={browseHref(q, page - 1)}>Previous page</a>}
-          {page < data.pages && <a href={browseHref(q, page + 1)}>Next page</a>}
+          {page > 1 && (
+            <a className="button secondary" href={browseHref(q, page - 1)}>
+              Previous page
+            </a>
+          )}
+          {page < data.pages && (
+            <a className="button secondary" href={browseHref(q, page + 1)}>
+              Next page
+            </a>
+          )}
         </nav>
       )}
     </>

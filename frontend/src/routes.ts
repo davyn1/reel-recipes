@@ -1,6 +1,7 @@
 // Hash routes (as in reel-map): no router dependency, and links work when the page is reloaded.
 //   #/             browse      #/?q=tomato&page=2   search
-//   #/recipe/9     one recipe  #/review             review queue (#/review?status=approved)
+//   #/recipe/9     one recipe
+//   #/review       review queue (#/review?status=approved)
 
 import type { ReviewStatus } from "./api";
 

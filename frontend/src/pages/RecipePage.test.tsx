@@ -26,15 +26,12 @@ test("shows the whole recipe with the original text", async () => {
   render(<App />);
   expect(await screen.findByRole("heading", { level: 1, name: "Shaking Beef" })).toBeInTheDocument();
   expect(screen.getByText("by fake_cook")).toBeInTheDocument();
-  expect(screen.getByText("Serves 4–6")).toBeInTheDocument();
-  expect(screen.getByText("Prep 1 hr")).toBeInTheDocument();
-  expect(screen.queryByText(/^Cook /)).not.toBeInTheDocument(); // not stated, so not shown
+  // Each fact on its own tile; what Muse didn't state says so instead of being left out or guessed.
+  const facts = [...document.querySelectorAll(".fact-tiles > div")].map((d) => d.textContent);
+  expect(facts).toEqual(["Serves4–6", "Prep1 hr", "CookNot stated"]);
   expect(screen.getByText("Vietnamese")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "Watch the reel on Instagram" })).toHaveAttribute(
-    "href",
-    "https://www.instagram.com/reel/FAKE9/",
-  );
-  expect(ingredientRows()).toEqual(["1-2 lbsCubed beef", "–Saltto taste", "a knob knobButter"]);
+  expect(screen.getByRole("link", { name: "Open the reel" })).toHaveAttribute("href", "https://www.instagram.com/reel/FAKE9/");
+  expect(ingredientRows()).toEqual(["1-2 lbsCubed beef", "No amount givenSaltto taste", "a knob knobButter"]);
   expect([...document.querySelectorAll(".steps > li")].map((li) => li.textContent)).toEqual([
     "Marinate for 1 hr.",
     "Sear.",

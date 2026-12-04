@@ -1,4 +1,4 @@
-import { formatMinutes, formatRange, plural, recipeFacts } from "./format";
+import { amountText, formatMinutes, formatRange, plural } from "./format";
 
 const a = (text: string | null, min: number | null = null, max = min) => ({ text, min, max });
 
@@ -18,15 +18,13 @@ test("minutes read as stated, never guessed", () => {
   expect(formatMinutes(a(null))).toBeNull();
 });
 
-test("recipe facts leave out what Muse didn't state", () => {
-  expect(recipeFacts({ servings: a("4-6", 4, 6), prep_minutes: a(null), cook_minutes: a("25", 25) })).toEqual([
-    "Serves 4–6",
-    "Cook 25 min",
-  ]);
-  expect(recipeFacts({ servings: a("a crowd"), prep_minutes: a(null), cook_minutes: a(null) })).toEqual(["Serves a crowd"]);
-});
-
 test("plural", () => {
   expect(plural(1, "recipe")).toBe("1 recipe");
   expect(plural(3, "recipe")).toBe("3 recipes");
+});
+
+test("amounts as Muse wrote them", () => {
+  expect(amountText({ quantity: a("1 1/2", 1.5), unit: "cups" })).toBe("1 1/2 cups");
+  expect(amountText({ quantity: a("a glug"), unit: null })).toBe("a glug");
+  expect(amountText({ quantity: a(null), unit: null })).toBe("");
 });

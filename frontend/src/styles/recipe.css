@@ -1,0 +1,257 @@
+/* Recipe view: title, fact tiles, the cook action in thumb reach, then ingredients and steps. */
+
+.recipe-head {
+  max-width: 44rem;
+  margin-bottom: 1.5rem;
+}
+
+.recipe-head h1 {
+  font-size: var(--step-4);
+  overflow-wrap: anywhere;
+}
+
+.byline {
+  margin-top: 0.4rem;
+  color: var(--ink-muted);
+}
+
+.fact-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  max-width: 30rem;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  min-height: 4.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius);
+  background: var(--tile);
+  border: 1px solid var(--grout);
+  box-shadow: var(--glaze);
+}
+
+.fact dt {
+  margin-top: 0.15rem;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.fact dd {
+  margin: 0;
+  font-size: var(--step-2);
+  font-weight: 800;
+  font-stretch: var(--narrow);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.fact.empty-tile {
+  box-shadow: none;
+}
+
+.fact.empty-tile dd {
+  font-size: var(--step--1);
+  white-space: nowrap;
+  font-weight: 600;
+  font-stretch: 100%;
+  color: var(--ink-muted);
+}
+
+.recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.recipe-actions .button.primary {
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  font-size: var(--step-1);
+}
+
+.recipe-actions .button.secondary {
+  min-height: 3.5rem;
+}
+
+.recipe-head .tags {
+  margin-top: 1rem;
+}
+
+.recipe-body {
+  display: grid;
+  grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.panel {
+  padding: 1.25rem;
+  background: var(--tile);
+  border: 1px solid var(--grout);
+  border-radius: var(--radius);
+}
+
+.panel h2 {
+  font-size: var(--step-3);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.panel > h2 {
+  margin-bottom: 0.75rem;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+}
+
+/* Amounts in a fixed column of tiles, so the eye runs straight down them. */
+.ingredients {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ingredients li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--grout);
+}
+
+.ingredients li:first-child {
+  border-top: 0;
+}
+
+.amount {
+  justify-self: stretch;
+  min-height: 2rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: var(--radius);
+  background: var(--cobalt-wash);
+  color: var(--cobalt-ink);
+  font-weight: 750;
+  font-stretch: 85%;
+  line-height: 1.2;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.amount.empty-tile {
+  background: transparent;
+}
+
+.what {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.25rem;
+  min-width: 0;
+}
+
+.item {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.notes {
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+.parsed {
+  margin-top: 0.15rem;
+  color: var(--cobalt-ink);
+  font-size: var(--step--1);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  max-width: var(--measure);
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0.85rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--grout);
+}
+
+.steps li:first-child {
+  border-top: 0;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  height: 2.25rem;
+  border-radius: var(--radius);
+  background: var(--cobalt);
+  color: #fff;
+  font-weight: 800;
+  font-stretch: var(--narrow);
+  font-size: var(--step-1);
+  box-shadow: var(--glaze);
+}
+
+.steps li {
+  align-items: start;
+  line-height: 1.55;
+}
+
+@media (max-width: 52rem) {
+  .recipe-body {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-head h1 {
+    font-size: var(--step-3);
+  }
+}
+
+@media (max-width: 30rem) {
+  .recipe-actions .button {
+    flex: 1 1 100%;
+  }
+
+  .panel {
+    padding: 1rem;
+    margin-inline: calc(var(--gutter) * -0.5);
+  }
+}

@@ -1,8 +1,9 @@
+import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 
-import { getRecipe, type Recipe } from "../api";
+import { getRecipe, type Amount, type Recipe } from "../api";
 import IngredientList from "../components/IngredientList";
-import { recipeFacts } from "../format";
+import { formatMinutes, formatRange } from "../format";
 import { browseHref, reviewHref } from "../routes";
 import { useLoad } from "../useLoad";
 
@@ -15,19 +16,35 @@ export function ParsedToggle({ checked, onChange }: { checked: boolean; onChange
   );
 }
 
+/** Serves, prep and cook, each on its own tile; an empty tile says what Muse didn't state. */
+export function FactTiles({ recipe }: { recipe: Recipe }) {
+  const facts: { label: string; value: string | null }[] = [
+    { label: "Serves", value: servings(recipe.servings) },
+    { label: "Prep", value: formatMinutes(recipe.prep_minutes) },
+    { label: "Cook", value: formatMinutes(recipe.cook_minutes) },
+  ];
+  return (
+    <dl className="fact-tiles">
+      {facts.map((f) => (
+        <div key={f.label} className={f.value ? "fact" : "fact empty-tile"}>
+          <dt>{f.label}</dt>
+          <dd>{f.value ?? "Not stated"}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function servings(a: Amount): string | null {
+  if (a.text === null) return null;
+  return a.min === null ? a.text : formatRange(a);
+}
+
 export function RecipeHeader({ recipe, as: Heading = "h1", headingId }: { recipe: Recipe; as?: "h1" | "h2"; headingId?: string }) {
-  const facts = recipeFacts(recipe);
   return (
     <>
       <Heading id={headingId}>{recipe.title ?? "Untitled recipe"}</Heading>
-      {recipe.creator && <p className="byline">by {recipe.creator}</p>}
-      {facts.length > 0 && (
-        <ul className="facts">
-          {facts.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
-      )}
+      <p className="byline">{recipe.creator ? `by ${recipe.creator}` : "Creator not given"}</p>
     </>
   );
 }
@@ -43,27 +60,38 @@ export function Steps({ steps }: { steps: string[] }) {
   );
 }
 
+export function ReelLink({ href, children = "Open the reel" }: { href: string; children?: string }) {
+  return (
+    <a className="button secondary" href={href} target="_blank" rel="noreferrer">
+      <ExternalLink size={18} strokeWidth={2.25} aria-hidden="true" />
+      {children}
+    </a>
+  );
+}
+
+export function NotInCollection() {
+  return (
+    <div className="notice">
+      <h1>This recipe isn't in your collection</h1>
+      <p>
+        It may be waiting in <a href={reviewHref()}>Review</a>, or it was rejected there.{" "}
+        <a href={browseHref("")}>Back to your recipes</a>
+      </p>
+    </div>
+  );
+}
+
 export default function RecipePage({ id }: { id: number }) {
   const result = useLoad((signal) => getRecipe(id, signal), [id]);
   const [showParsed, setShowParsed] = useState(false);
 
-  if (result.state === "loading") return <p className="muted">Loading recipe…</p>;
+  if (result.state === "loading") return <p className="loading">Loading recipe…</p>;
   if (result.state === "error") {
-    if (result.error.status === 404) {
-      return (
-        <div className="notice">
-          <h1>This recipe isn't in your collection</h1>
-          <p>
-            It may be waiting in <a href={reviewHref()}>Review</a>, or it was rejected there.{" "}
-            <a href={browseHref("")}>Back to your recipes</a>
-          </p>
-        </div>
-      );
-    }
+    if (result.error.status === 404) return <NotInCollection />;
     return (
       <div className="notice" role="alert">
         <p className="error">{result.error.message}</p>
-        <button type="button" className="secondary" onClick={result.reload}>
+        <button type="button" className="button secondary" onClick={result.reload}>
           Try again
         </button>
       </div>
@@ -72,9 +100,13 @@ export default function RecipePage({ id }: { id: number }) {
 
   const recipe = result.data;
   return (
-    <article>
+    <article className="recipe">
       <header className="recipe-head">
         <RecipeHeader recipe={recipe} />
+        <FactTiles recipe={recipe} />
+        <div className="recipe-actions">
+          <ReelLink href={recipe.reel_url} />
+        </div>
         {recipe.tags.length > 0 && (
           <ul className="tags" aria-label="Tags">
             {recipe.tags.map((t) => (
@@ -82,19 +114,16 @@ export default function RecipePage({ id }: { id: number }) {
             ))}
           </ul>
         )}
-        <a className="reel-link" href={recipe.reel_url} target="_blank" rel="noreferrer">
-          Watch the reel on Instagram
-        </a>
       </header>
       <div className="recipe-body">
-        <section aria-labelledby="ingredients-heading">
+        <section className="panel" aria-labelledby="ingredients-heading">
           <div className="section-head">
             <h2 id="ingredients-heading">Ingredients</h2>
             <ParsedToggle checked={showParsed} onChange={setShowParsed} />
           </div>
           <IngredientList ingredients={recipe.ingredients} showParsed={showParsed} />
         </section>
-        <section aria-labelledby="steps-heading">
+        <section className="panel" aria-labelledby="steps-heading">
           <h2 id="steps-heading">Steps</h2>
           <Steps steps={recipe.steps} />
         </section>
