@@ -7,7 +7,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 ## Tech stack
 
 - **Backend:** Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, SQLite, Pydantic (`backend/requirements.txt`)
-- **Frontend:** React 18, TypeScript, Vite, Vitest with Testing Library; Archivo (variable, with its width axis) self-hosted with Fontsource; lucide icons (`frontend/package.json`)
+- **Frontend:** React 18, TypeScript, Vite, Vitest with Testing Library; Playfair Display and Karla (variable) self-hosted with Fontsource; lucide icons (`frontend/package.json`)
 - **CI:** GitHub Actions, no secrets needed
 
 ## Features
@@ -37,13 +37,13 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 
 | Feature | Files |
 |---|---|
-| App shell: hash routes (`#/`, `#/?q=…&page=…`, `#/recipe/{id}`, `#/recipe/{id}/cook?step=…`, `#/review?status=…`) so every view survives a reload; a cobalt band with the Review link showing how many recipes are waiting, and the search box on the browse page; skip link; scrolls to the top on each new page | `frontend/src/App.tsx`, `frontend/src/routes.ts`, `frontend/src/main.tsx` |
+| App shell: hash routes (`#/`, `#/?q=…&page=…`, `#/recipe/{id}`, `#/recipe/{id}/cook?step=…`, `#/review?status=…`) so every view survives a reload; a sticky cream header with the Review link showing how many recipes are waiting, and the search box on the browse page; skip link; scrolls to the top on each new page | `frontend/src/App.tsx`, `frontend/src/routes.ts`, `frontend/src/main.tsx` |
 | Typed API client mirroring the backend schemas; an unreachable server and API errors become plain messages | `frontend/src/api.ts`, `frontend/src/useLoad.ts` |
 | Browse and search: your recipes (imported and approved) as tiles with creator, ingredient count and tags, 20 per page; the search box on the band searches titles and ingredients once typing pauses and keeps the query in the URL; empty results, an empty collection and server errors each say what to do next | `frontend/src/pages/BrowsePage.tsx`, `frontend/src/components/SearchField.tsx` |
 | Recipe page: serves, prep and cook on their own tiles, with an empty dashed tile saying "Not stated" where Muse gave nothing (never guessed); Start cooking and Open the reel; ingredients as Muse wrote them with amounts in an aligned column of tiles (a dashed tile saying "Not stated" when Muse gave no amount, left blank when a note like "to taste" or "garnish" explains it), numbered steps, tags, creator. "Show parsed values" reveals how each ingredient was read (range, normalized unit, search name). Pending and rejected recipes point to the review page | `frontend/src/pages/RecipePage.tsx`, `frontend/src/components/IngredientList.tsx`, `frontend/src/format.ts` |
 | Cook mode (`#/recipe/{id}/cook`): the whole screen, one step at a time at display size; a row of step tiles shows progress and jumps on tap; under each step, the ingredients it names with their amounts (whole names only, longer names first, so "dark soy sauce" never shows plain soy sauce's amount); Back and Next in thumb reach, plus arrow keys and a sideways swipe; all ingredients one tap away; a finished screen; keeps the screen on where the browser allows (Wake Lock API); steps replace the URL, so Back leaves cook mode; recipes without steps point to the reel | `frontend/src/pages/CookPage.tsx`, `frontend/src/useWakeLock.ts`, `frontend/src/format.ts` |
 | Review page: waiting recipes with why each was held back (on a dashed tile until decided, then jade or tomato), their fact tiles (showing what's missing), ingredients, steps and a link to check against the reel; Approve, Reject, Move back to waiting, with a confirmation and Undo; tabs for approved and rejected recipes | `frontend/src/pages/ReviewPage.tsx` |
-| Design: a glazed tile wall, phone first: cobalt shell and cook mode, white tiles on a grouted ground, empty dashed tiles for anything not stated; Archivo condensed for titles and amounts, normal width for reading; 44px+ touch targets, visible keyboard focus, themed selection and focus, reduced motion respected. Direction recorded in `.impeccable/surfaces/frontend-src.md`, the design system in `DESIGN.md` (tokens in `.impeccable/design.json`), product context in `PRODUCT.md` | `frontend/src/styles/` |
+| Design: Soft UI Evolution on warm food tones, chosen with the UI UX Pro Max library: cream ground, white cards with soft warm shadows, terracotta for actions and the current place, dashed empty cards saying "Not stated" for anything Muse didn't give; Playfair Display for dish names, Karla for reading; 44px+ touch targets, visible keyboard focus, reduced motion respected. The design system is in `DESIGN.md`, product context in `PRODUCT.md` | `frontend/src/styles/` |
 
 ## Known limitations
 
