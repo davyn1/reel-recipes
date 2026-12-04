@@ -1,4 +1,4 @@
-/* Review queue: each held-back recipe on its own panel, the reason on a tomato-glazed tile,
+/* Review queue: each held-back recipe on its own panel, the reason on a dashed tile (jade or tomato once decided),
    the fact tiles showing what's missing, and the decision buttons together at the foot. */
 
 .review-intro {
@@ -83,19 +83,21 @@
   margin-top: 0.85rem;
   max-width: var(--measure);
   padding: 0.6rem 0.85rem;
+  border: 1.5px dashed var(--grout-strong);
   border-radius: var(--radius);
-  background: var(--tomato-wash);
-  color: var(--tomato-deep);
+  color: var(--ink);
 }
 
 .review-item.approved .reason {
+  border: 0;
   background: var(--jade-wash);
   color: var(--jade-deep);
 }
 
 .review-item.rejected .reason {
-  background: var(--ground);
-  color: var(--ink-muted);
+  border: 0;
+  background: var(--tomato-wash);
+  color: var(--tomato-deep);
 }
 
 .review-columns {

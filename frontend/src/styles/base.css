@@ -202,6 +202,11 @@ code {
   box-shadow: var(--glaze);
 }
 
+.band nav a[aria-current="page"] .count {
+  background: var(--cobalt);
+  color: #fff;
+}
+
 .band :focus-visible {
   outline-color: #fff;
 }
@@ -213,8 +218,8 @@ code {
   height: 1.5rem;
   padding: 0 0.35rem;
   border-radius: var(--radius);
-  background: var(--tomato);
-  color: #fff;
+  background: var(--tile);
+  color: var(--cobalt-ink);
   font-size: var(--step--1);
   font-weight: 750;
   font-variant-numeric: tabular-nums;
