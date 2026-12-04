@@ -85,8 +85,8 @@ test("an amount Muse didn't give says so, unless a note like 'to taste' explains
   render(<App />);
   await screen.findByText("Cooked rice");
   expect(ingredientRows()).toEqual([
-    "not statedCooked riceday old",
-    "not statedEggs",
+    "Not statedCooked riceday old",
+    "Not statedEggs",
     "No amount givenWhite pepperto taste",
     "No amount givenScallionsto serve",
   ]);
