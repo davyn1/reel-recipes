@@ -88,7 +88,7 @@ Tests use fake fixture data only.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every push and pull request, with no secrets: the backend tests (Python 3.12), and the frontend typecheck, tests and production build (Node 22, installed from the lockfile).
+`.github/workflows/ci.yml` runs on every push and pull request, with no secrets: the backend tests (Python 3.12), and the frontend typecheck, tests and production build (Node 22, installed from the lockfile). It uses the v7 releases of `actions/checkout`, `setup-python` and `setup-node`, which run on Node 24.
 
 ## Safeguards for personal data
 
