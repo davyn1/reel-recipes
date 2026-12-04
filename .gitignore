@@ -28,3 +28,7 @@ frontend/dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Impeccable review captures and decision pages (local working files)
+.impeccable/review/
+.impeccable/questions/
