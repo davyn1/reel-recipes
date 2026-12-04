@@ -33,6 +33,7 @@
   background: var(--tile);
   border: 1px solid var(--grout);
   box-shadow: var(--glaze);
+  container-type: inline-size;
 }
 
 .fact dt {
@@ -44,12 +45,14 @@
 
 .fact dd {
   margin: 0;
-  font-size: var(--step-2);
+  /* Shrinks in a narrow tile so a value like "12 cookies" keeps its words whole. */
+  font-size: min(var(--step-2), 27cqi);
   font-weight: 800;
   font-stretch: var(--narrow);
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .fact.empty-tile {
