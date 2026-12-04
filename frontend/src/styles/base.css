@@ -162,7 +162,8 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  flex-wrap: wrap; /* on the narrowest phones the nav drops below the title, never off screen */
+  gap: 0.5rem 0.75rem;
   min-height: 2.75rem;
 }
 
@@ -223,6 +224,17 @@ code {
   font-size: 0.8125rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+/* Small phones: a slightly smaller title and tighter nav keep the header on one row at 375px. */
+@media (max-width: 26rem) {
+  .brand {
+    font-size: var(--step-1);
+  }
+
+  .band nav a {
+    padding: 0 0.7rem;
+  }
 }
 
 main {
