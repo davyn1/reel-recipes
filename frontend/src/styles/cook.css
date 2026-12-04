@@ -1,0 +1,336 @@
+/* Cook mode: the whole screen is cobalt glaze. One step at display size; the backsplash row of
+   step tiles shows where you are (hollow to do, glazed done, reversed current). */
+
+.cook {
+  --on-cobalt: #ffffff;
+  --on-cobalt-muted: #c9d4f6;
+  --cobalt-tile: rgb(255 255 255 / 0.1);
+  --cobalt-tile-line: rgb(255 255 255 / 0.35);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+}
+
+.cook ::selection {
+  background: #fff;
+  color: var(--cobalt-ink);
+}
+
+.cook :focus-visible {
+  outline-color: #fff;
+}
+
+.cook-loading {
+  margin: auto;
+  color: var(--on-cobalt-muted);
+}
+
+.cook-fallback {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem var(--gutter);
+}
+
+.cook-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem var(--gutter) 0;
+  max-width: 52rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.cook-title {
+  min-width: 0;
+  padding-top: 0.55rem;
+}
+
+.cook-title h1 {
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--on-cobalt);
+  overflow-wrap: anywhere;
+}
+
+.cook-awake {
+  margin-top: 0.2rem;
+  color: var(--on-cobalt-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.cook-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius);
+  color: var(--on-cobalt);
+  background: var(--cobalt-tile);
+}
+
+.cook-close:hover {
+  color: var(--on-cobalt);
+  background: rgb(255 255 255 / 0.2);
+}
+
+/* The backsplash: one tile per step. */
+.step-tiles {
+  max-width: 52rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.9rem var(--gutter) 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.step-tiles ol {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-tile {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1.5px solid var(--cobalt-tile-line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--on-cobalt-muted);
+  font: 750 var(--step-0) / 1 var(--font);
+  font-stretch: var(--narrow);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 220ms var(--ease),
+    border-color 220ms var(--ease),
+    color 220ms var(--ease);
+}
+
+.step-tile:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.step-tile.done {
+  background: var(--cobalt-tile-line);
+  border-color: transparent;
+  color: #fff;
+}
+
+.step-tile.current {
+  background: #fff;
+  border-color: #fff;
+  color: var(--cobalt-ink);
+  box-shadow: var(--glaze);
+}
+
+.cook-main {
+  flex: 1;
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.75rem var(--gutter) 1.5rem;
+  touch-action: pan-y;
+}
+
+.cook-step {
+  animation: step-in 240ms var(--ease);
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0.2;
+    transform: translateX(0.75rem);
+  }
+}
+
+.cook-count {
+  color: var(--on-cobalt-muted);
+  font-size: var(--step-0);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The step itself, at display size: scale alone carries rank here. */
+.cook-text {
+  margin-top: 0.5rem;
+  max-width: 34ch;
+  font-size: clamp(1.625rem, 1.2rem + 2vw, 2.5rem);
+  font-weight: 560;
+  line-height: 1.28;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.cook-hint {
+  margin-top: 0.75rem;
+  color: var(--on-cobalt-muted);
+}
+
+.cook-named {
+  margin-top: 1.75rem;
+}
+
+.cook-named ul,
+.cook-ingredients {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cook-named li,
+.cook-ingredients li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.4rem;
+  border-radius: var(--radius);
+  background: var(--cobalt-tile);
+}
+
+.cook .amount {
+  background: #fff;
+  color: var(--cobalt-ink);
+  font-size: var(--step-1);
+  text-align: center;
+}
+
+.cook .amount.empty-tile {
+  align-self: stretch;
+  background: transparent;
+  border-color: var(--cobalt-tile-line);
+}
+
+.cook-item {
+  font-size: var(--step-1);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.cook-item .notes {
+  color: var(--on-cobalt-muted);
+  font-size: var(--step-0);
+  font-weight: 500;
+}
+
+.cook-all {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 0.75rem;
+}
+
+.cook-all summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--on-cobalt);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.cook-all[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+.cook-ingredients .cook-item,
+.cook-ingredients .amount {
+  font-size: var(--step-0);
+}
+
+/* Back and Next in the thumb zone, held at the bottom while the step scrolls. */
+.cook-controls {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0.75rem var(--gutter) max(0.75rem, env(safe-area-inset-bottom));
+  background: var(--cobalt);
+  box-shadow: 0 -1px 0 var(--cobalt-tile-line);
+}
+
+.cook-back,
+.cook-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 4rem;
+  padding: 0 1rem;
+  border-radius: var(--radius);
+  font: 750 var(--step-1) / 1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease),
+    color 150ms var(--ease);
+}
+
+.cook-back {
+  border: 2px solid var(--cobalt-tile-line);
+  background: transparent;
+  color: #fff;
+}
+
+.cook-back:hover:not(:disabled) {
+  background: var(--cobalt-tile);
+}
+
+.cook-back:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cook-next {
+  border: 2px solid #fff;
+  background: #fff;
+  color: var(--cobalt-ink);
+  box-shadow: var(--glaze);
+}
+
+.cook-next:hover {
+  background: var(--cobalt-wash);
+  color: var(--cobalt-ink);
+}
+
+.cook-next:active,
+.cook-back:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.cook-done-actions {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  max-width: 30rem;
+}
+
+.cook-step > .cook-next {
+  margin: 1.5rem 0;
+  width: 100%;
+  max-width: 30rem;
+}

@@ -1,4 +1,4 @@
-import { amountText, formatMinutes, formatRange, plural } from "./format";
+import { amountText, formatMinutes, formatRange, ingredientsInStep, plural } from "./format";
 
 const a = (text: string | null, min: number | null = null, max = min) => ({ text, min, max });
 
@@ -27,4 +27,16 @@ test("amounts as Muse wrote them", () => {
   expect(amountText({ quantity: a("1 1/2", 1.5), unit: "cups" })).toBe("1 1/2 cups");
   expect(amountText({ quantity: a("a glug"), unit: null })).toBe("a glug");
   expect(amountText({ quantity: a(null), unit: null })).toBe("");
+});
+
+test("the ingredients a step names", () => {
+  const ing = (item_normalized: string) => ({ item_normalized });
+  const list = [ing("soy sauce"), ing("dark soy sauce"), ing("eggs"), ing("garlic"), ing("rice vinegar"), ing("soy sauce")];
+  const names = (step: string) => ingredientsInStep(step, list).map((i) => i.item_normalized);
+  expect(names("Stir in the soy sauce, dark soy sauce and sugar.")).toEqual(["soy sauce", "dark soy sauce", "soy sauce"]);
+  expect(names("Add the dark soy sauce.")).toEqual(["dark soy sauce"]); // not the plain soy sauce's amount
+  expect(names("Beat the egg yolks.")).toEqual(["eggs"]);
+  expect(names("Fry the GARLIC until golden.")).toEqual(["garlic"]);
+  expect(names("Season with vinegar.")).toEqual([]); // whole names only
+  expect(names("Toss with garlicky oil.")).toEqual([]);
 });

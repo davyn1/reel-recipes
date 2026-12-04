@@ -31,6 +31,7 @@ test("shows the whole recipe with the original text", async () => {
   expect(facts).toEqual(["Serves4–6", "Prep1 hr", "CookNot stated"]);
   expect(screen.getByText("Vietnamese")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Open the reel" })).toHaveAttribute("href", "https://www.instagram.com/reel/FAKE9/");
+  expect(screen.getByRole("link", { name: "Start cooking" })).toHaveAttribute("href", "#/recipe/9/cook");
   expect(ingredientRows()).toEqual(["1-2 lbsCubed beef", "No amount givenSaltto taste", "a knob knobButter"]);
   expect([...document.querySelectorAll(".steps > li")].map((li) => li.textContent)).toEqual([
     "Marinate for 1 hr.",
@@ -66,4 +67,5 @@ test("missing ingredients and steps are said plainly", async () => {
   render(<App />);
   expect(await screen.findByText("Muse found no ingredients for this recipe.")).toBeInTheDocument();
   expect(screen.getByText("Muse found no steps for this recipe.")).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Start cooking" })).not.toBeInTheDocument(); // nothing to follow
 });

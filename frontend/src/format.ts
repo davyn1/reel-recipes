@@ -30,3 +30,33 @@ export function plural(n: number, one: string, many = `${one}s`): string {
 export function amountText(i: { quantity: Amount; unit: string | null }): string {
   return [i.quantity.text, i.unit].filter(Boolean).join(" ");
 }
+
+const words = (text: string) => ` ${text.toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+
+/** The ingredients a step names, in list order: the whole normalized name, or its singular or
+ * plural ("eggs" in "beat the egg yolks"). Longer names claim their words first, so a step about
+ * "dark soy sauce" doesn't also show the plain soy sauce's amount: in front of the cook, a missed
+ * match beats a wrong amount. */
+export function ingredientsInStep<T extends { item_normalized: string | null }>(step: string, ingredients: T[]): T[] {
+  let text = words(step);
+  const found = new Set<T>();
+  const claimed = new Set<string>(); // an item listed twice (for different uses) shows both times
+  const byLength = [...ingredients].sort((a, b) => (b.item_normalized?.length ?? 0) - (a.item_normalized?.length ?? 0));
+  for (const i of byLength) {
+    const name = i.item_normalized?.trim();
+    if (!name) continue;
+    if (claimed.has(name)) {
+      found.add(i);
+      continue;
+    }
+    const forms = [name, name.endsWith("s") && name.length > 3 ? name.slice(0, -1) : `${name}s`];
+    for (const f of forms) {
+      if (text.includes(` ${f} `)) {
+        found.add(i);
+        claimed.add(name);
+        text = text.split(` ${f} `).join(" | "); // claimed: shorter names can't match inside it
+      }
+    }
+  }
+  return ingredients.filter((i) => found.has(i));
+}

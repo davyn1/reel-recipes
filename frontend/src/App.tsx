@@ -4,6 +4,7 @@ import { getReviewQueue } from "./api";
 import SearchField from "./components/SearchField";
 import { ROUTE_CHANGED, browseHref, parseRoute, reviewHref, type Route } from "./routes";
 import BrowsePage from "./pages/BrowsePage";
+import CookPage from "./pages/CookPage";
 import RecipePage from "./pages/RecipePage";
 import ReviewPage from "./pages/ReviewPage";
 
@@ -35,10 +36,13 @@ export default function App() {
   }, [refreshWaiting]);
 
   // A new page starts at the top. Block body: an effect may only return a cleanup function.
-  const pageKey = route.name === "recipe" ? `recipe/${route.id}` : route.name;
+  const pageKey = route.name === "recipe" || route.name === "cook" ? `${route.name}/${route.id}` : route.name;
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pageKey]);
+
+  // Cook mode owns the whole screen: no band, nothing to tap by accident.
+  if (route.name === "cook") return <CookPage id={route.id} step={route.step} />;
 
   return (
     <>

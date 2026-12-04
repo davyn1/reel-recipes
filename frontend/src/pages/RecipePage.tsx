@@ -1,10 +1,10 @@
-import { ExternalLink } from "lucide-react";
+import { CookingPot, ExternalLink } from "lucide-react";
 import { useState } from "react";
 
 import { getRecipe, type Amount, type Recipe } from "../api";
 import IngredientList from "../components/IngredientList";
 import { formatMinutes, formatRange } from "../format";
-import { browseHref, reviewHref } from "../routes";
+import { browseHref, cookHref, reviewHref } from "../routes";
 import { useLoad } from "../useLoad";
 
 export function ParsedToggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
@@ -105,6 +105,12 @@ export default function RecipePage({ id }: { id: number }) {
         <RecipeHeader recipe={recipe} />
         <FactTiles recipe={recipe} />
         <div className="recipe-actions">
+          {recipe.steps.length > 0 && (
+            <a className="button primary" href={cookHref(recipe.id)}>
+              <CookingPot size={20} strokeWidth={2.25} aria-hidden="true" />
+              Start cooking
+            </a>
+          )}
           <ReelLink href={recipe.reel_url} />
         </div>
         {recipe.tags.length > 0 && (
