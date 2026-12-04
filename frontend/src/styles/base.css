@@ -1,44 +1,51 @@
-/* Reel Recipes: a glazed tile wall read from across the kitchen. Cobalt glaze carries the shell
-   and cook mode; content sits on white tiles over a grouted ground; a fact Muse never gave is an
-   empty, unglazed tile, never a blank or a guess. */
+/* Reel Recipes: Soft UI Evolution on warm food tones (from the UI UX Pro Max library's recipe
+   palette). Cream ground, white cards with soft warm shadows, terracotta for action, Playfair
+   Display for dish names and Karla for everything you read while cooking. A fact Muse never
+   gave is a dashed, empty card: shown as missing, never guessed. */
 
 :root {
-  --cobalt: #1d3c9e;
-  --cobalt-deep: #142d7a;
-  --cobalt-ink: #1a3487;
-  --cobalt-wash: #e3e9fb;
-  --cobalt-line: #7d93d6;
+  --primary: #9a3412; /* terracotta: actions, links, the current place */
+  --primary-hover: #7c2d12;
+  --primary-wash: #fcebdc;
+  --secondary: #c2410c;
 
-  --ground: #eef1f5;
-  --tile: #ffffff;
-  --grout: #d6dce4;
-  --grout-strong: #a9b3c1;
-  --ink: #141a24;
-  --ink-muted: #4f5a6a;
+  --bg: #fffbeb; /* cream */
+  --card: #ffffff;
+  --muted: #f8f2f0;
+  --border: #f0e2da;
+  --border-strong: #d9c3b8;
+  --fg: #0f172a;
+  --fg-muted: #475569;
 
-  --jade: #1c7356;
-  --jade-deep: #155a43;
-  --jade-wash: #def1e9;
-  --tomato: #b3361f;
-  --tomato-deep: #8f2a17;
-  --tomato-wash: #fbe5df;
+  --approve: #047857; /* the library's #059669, deepened so white text passes 4.5:1 */
+  --approve-hover: #065f46;
+  --approve-wash: #e3f5ec;
+  --approve-ink: #065f46;
+  --destructive: #dc2626;
+  --destructive-hover: #b91c1c;
+  --destructive-wash: #fdecea;
+  --destructive-ink: #991b1b;
 
-  --font: "Archivo Variable", system-ui, sans-serif;
-  --narrow: 72%; /* enamel lettering: titles, amounts, step numbers */
+  --font-display: "Playfair Display Variable", Georgia, serif;
+  --font: "Karla Variable", system-ui, sans-serif;
 
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
   --step-1: 1.25rem;
   --step-2: 1.5rem;
   --step-3: 2rem;
-  --step-4: 2.75rem;
+  --step-4: 2.625rem;
 
-  --radius: 3px;
-  --glaze: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);
-  --tile-size: 56px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(124 45 18 / 0.05), 0 1px 3px rgb(124 45 18 / 0.07);
+  --shadow: 0 2px 4px rgb(124 45 18 / 0.05), 0 6px 16px rgb(124 45 18 / 0.08);
+  --shadow-lift: 0 4px 8px rgb(124 45 18 / 0.06), 0 12px 28px rgb(124 45 18 / 0.12);
   --measure: 66ch;
   --gutter: clamp(1rem, 4vw, 2rem);
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 *,
@@ -48,40 +55,33 @@
 }
 
 html {
-  color: var(--ink);
-  font: 400 var(--step-0) / 1.5 var(--font);
+  color: var(--fg);
+  font: 400 var(--step-0) / 1.55 var(--font);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  accent-color: var(--cobalt);
-  caret-color: var(--cobalt);
-  scrollbar-color: var(--grout-strong) var(--ground);
+  accent-color: var(--primary);
+  caret-color: var(--primary);
 }
 
-/* The grouted wall behind everything. */
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--ground);
-  background-image:
-    linear-gradient(to right, var(--grout) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grout) 1px, transparent 1px);
-  background-size: var(--tile-size) var(--tile-size);
-  background-position: -1px -1px;
+  background: var(--bg);
 }
 
 ::selection {
-  background: var(--cobalt);
-  color: #fff;
+  background: var(--primary-wash);
+  color: var(--primary-hover);
 }
 
 h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 750;
-  font-stretch: var(--narrow);
-  line-height: 1.05;
-  letter-spacing: -0.005em;
+  font-family: var(--font-display);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -90,27 +90,27 @@ p {
 }
 
 a {
-  color: var(--cobalt);
+  color: var(--primary);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--cobalt-deep);
+  color: var(--primary-hover);
   text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--cobalt);
+  outline: 3px solid var(--primary);
   outline-offset: 2px;
 }
 
 code {
   font: 600 0.9em/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
-  background: var(--cobalt-wash);
-  color: var(--cobalt-ink);
+  background: var(--muted);
+  color: var(--primary-hover);
   padding: 0.1em 0.3em;
-  border-radius: var(--radius);
+  border-radius: 4px;
 }
 
 .visually-hidden {
@@ -123,7 +123,7 @@ code {
 }
 
 .muted {
-  color: var(--ink-muted);
+  color: var(--fg-muted);
 }
 
 .skip-link {
@@ -136,92 +136,92 @@ code {
   top: 0.5rem;
   z-index: 10;
   padding: 0.5rem 0.75rem;
-  background: var(--tile);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  box-shadow: var(--shadow);
 }
 
-/* Shell: the cobalt glaze band. */
+/* Shell: a quiet cream header; the dish names carry the colour. */
 
 .band {
-  background: var(--cobalt);
-  color: #fff;
-  box-shadow: inset 0 -1px 0 var(--cobalt-deep);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgb(255 251 235 / 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
 }
 
 .band-inner {
   max-width: 64rem;
   margin: 0 auto;
-  padding: 0.75rem var(--gutter);
+  padding: 0.6rem var(--gutter);
 }
 
 .band-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
   min-height: 2.75rem;
 }
 
 .brand {
-  color: #fff;
-  font-size: var(--step-2);
-  font-weight: 800;
-  font-stretch: var(--narrow);
+  color: var(--primary);
+  font: 700 var(--step-2) / 1 var(--font-display);
+  letter-spacing: -0.015em;
   text-decoration: none;
-  line-height: 1;
+  white-space: nowrap;
 }
 
 .brand:hover {
-  color: #fff;
+  color: var(--primary-hover);
 }
 
 .band nav {
   display: flex;
-  gap: 0.25rem;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--pill);
+  background: var(--muted);
 }
 
 .band nav a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0 0.75rem;
-  border-radius: var(--radius);
-  color: #dfe6fb;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border-radius: var(--pill);
+  color: var(--fg-muted);
   font-weight: 600;
   text-decoration: none;
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease);
 }
 
 .band nav a:hover {
-  color: #fff;
-  background: rgb(255 255 255 / 0.1);
+  color: var(--fg);
 }
 
 .band nav a[aria-current="page"] {
-  color: var(--cobalt-ink);
-  background: var(--tile);
-  box-shadow: var(--glaze);
-}
-
-.band nav a[aria-current="page"] .count {
-  background: var(--cobalt);
-  color: #fff;
-}
-
-.band :focus-visible {
-  outline-color: #fff;
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
 }
 
 .count {
   display: inline-grid;
   place-items: center;
-  min-width: 1.5rem;
-  height: 1.5rem;
+  min-width: 1.4rem;
+  height: 1.4rem;
   padding: 0 0.35rem;
-  border-radius: var(--radius);
-  background: var(--tile);
-  color: var(--cobalt-ink);
-  font-size: var(--step--1);
-  font-weight: 750;
+  border-radius: var(--pill);
+  background: var(--primary-wash);
+  color: var(--primary-hover);
+  font-size: 0.8125rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
@@ -244,15 +244,16 @@ main:focus {
   gap: 0.5rem;
   min-height: 3rem;
   padding: 0 1.25rem;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   border-radius: var(--radius);
   font: 650 var(--step-0) / 1 var(--font);
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color 150ms var(--ease),
-    border-color 150ms var(--ease),
-    color 150ms var(--ease);
+    background-color 200ms var(--ease),
+    border-color 200ms var(--ease),
+    color 200ms var(--ease),
+    box-shadow 200ms var(--ease);
 }
 
 .button svg {
@@ -260,50 +261,51 @@ main:focus {
 }
 
 .button.primary {
-  background: var(--cobalt);
+  background: var(--primary);
   color: #fff;
-  box-shadow: var(--glaze);
+  box-shadow: var(--shadow-sm);
 }
 
 .button.primary:hover {
-  background: var(--cobalt-deep);
+  background: var(--primary-hover);
   color: #fff;
+  box-shadow: var(--shadow);
 }
 
 .button.secondary {
-  background: var(--tile);
-  border-color: var(--grout-strong);
-  color: var(--ink);
+  background: var(--card);
+  border-color: var(--border-strong);
+  color: var(--fg);
 }
 
 .button.secondary:hover {
-  border-color: var(--cobalt);
-  color: var(--cobalt-ink);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .button.approve {
-  background: var(--jade);
+  background: var(--approve);
   color: #fff;
-  box-shadow: var(--glaze);
+  box-shadow: var(--shadow-sm);
 }
 
 .button.approve:hover {
-  background: var(--jade-deep);
+  background: var(--approve-hover);
 }
 
 .button.reject {
-  background: var(--tile);
-  border-color: var(--tomato);
-  color: var(--tomato);
+  background: var(--card);
+  border-color: var(--destructive);
+  color: var(--destructive-ink);
 }
 
 .button.reject:hover {
-  background: var(--tomato);
+  background: var(--destructive);
   color: #fff;
 }
 
 .button:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .button:disabled {
@@ -316,8 +318,9 @@ main:focus {
   border: 0;
   padding: 0;
   background: none;
-  color: var(--cobalt);
+  color: var(--primary);
   font: inherit;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2em;
   cursor: pointer;
@@ -328,9 +331,9 @@ main:focus {
 .notice {
   max-width: var(--measure);
   padding: 1.25rem;
-  background: var(--tile);
-  border: 1px solid var(--grout);
+  background: var(--card);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .notice h1 {
@@ -345,20 +348,21 @@ main:focus {
 }
 
 .error {
-  color: var(--tomato);
+  color: var(--destructive-ink);
   font-weight: 600;
 }
 
 .loading {
-  color: var(--ink-muted);
+  color: var(--fg-muted);
   padding: 1rem 0;
 }
 
-/* An empty, unglazed tile: something Muse didn't state. */
+/* Something Muse didn't state: an empty, dashed card. */
 .empty-tile {
-  border: 1.5px dashed var(--grout-strong);
+  border: 1.5px dashed var(--border-strong);
   background: transparent;
-  color: var(--ink-muted);
+  box-shadow: none;
+  color: var(--fg-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
