@@ -269,6 +269,11 @@
   box-shadow: 0 -1px 0 var(--cobalt-tile-line);
 }
 
+/* The finished bar: "Start again" takes its own width, the way back takes the rest, each on one line. */
+.cook-controls.even {
+  grid-template-columns: auto 1fr;
+}
+
 .cook-back,
 .cook-next {
   display: inline-flex;

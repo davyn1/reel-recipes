@@ -147,12 +147,12 @@ function Cooking({ recipe, step }: { recipe: Recipe; step: number }) {
       </main>
 
       {finished && (
-        <footer className="cook-controls">
+        <footer className="cook-controls even">
           <button type="button" className="cook-back" onClick={() => go(1)}>
             Start again
           </button>
           <a className="cook-next" href={recipeHref(recipe.id)}>
-            Back to the recipe
+            Back to recipe
           </a>
         </footer>
       )}
