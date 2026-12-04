@@ -214,8 +214,12 @@
 
 .cook .amount.empty-tile {
   align-self: stretch;
+  display: grid;
+  place-items: center;
   background: transparent;
   border-color: var(--cobalt-tile-line);
+  color: var(--on-cobalt-muted);
+  font-size: var(--step--1);
 }
 
 .cook-item {

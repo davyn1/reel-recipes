@@ -69,3 +69,25 @@ test("missing ingredients and steps are said plainly", async () => {
   expect(screen.getByText("Muse found no steps for this recipe.")).toBeInTheDocument();
   expect(screen.queryByRole("link", { name: "Start cooking" })).not.toBeInTheDocument(); // nothing to follow
 });
+
+test("an amount Muse didn't give says so, unless a note like 'to taste' explains it", async () => {
+  goTo("#/recipe/8");
+  fakeApi([
+    fakeRecipe(8, "Fried Rice", {
+      ingredients: [
+        ingredient("Cooked rice", null, null, { notes: "day old" }),
+        ingredient("Eggs", null, null),
+        ingredient("White pepper", null, null, { notes: "to taste" }),
+        ingredient("Scallions", null, null, { notes: "to serve" }),
+      ],
+    }),
+  ]);
+  render(<App />);
+  await screen.findByText("Cooked rice");
+  expect(ingredientRows()).toEqual([
+    "not statedCooked riceday old",
+    "not statedEggs",
+    "No amount givenWhite pepperto taste",
+    "No amount givenScallionsto serve",
+  ]);
+});

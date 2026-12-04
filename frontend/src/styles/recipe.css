@@ -172,6 +172,14 @@
   background: transparent;
 }
 
+.amount.not-stated {
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+  font-stretch: 100%;
+  text-align: center;
+}
+
 .what {
   display: flex;
   flex-direction: column;
