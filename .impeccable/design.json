@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:20:12+00:00",
+  "title": "Design System: Reel Recipes",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt Glaze",
+        "canonical": "#1d3c9e",
+        "tonalRamp": [
+          "#171e36",
+          "#21305f",
+          "#273f8c",
+          "#284ec8",
+          "#5b79d7",
+          "#98a8dd",
+          "#c9d1e8",
+          "#eef0f6"
+        ]
+      },
+      "cobalt-deep": {
+        "role": "primary",
+        "displayName": "Fired Cobalt",
+        "canonical": "#142d7a",
+        "tonalRamp": [
+          "#161e36",
+          "#202f60",
+          "#253e8e",
+          "#254ecb",
+          "#5978d9",
+          "#96a8de",
+          "#c9d1e9",
+          "#eef0f6"
+        ]
+      },
+      "cobalt-ink": {
+        "role": "primary",
+        "displayName": "Cobalt Lettering",
+        "canonical": "#1a3487",
+        "tonalRamp": [
+          "#171e35",
+          "#22305e",
+          "#283f8b",
+          "#2a4fc6",
+          "#5c79d6",
+          "#98a9dc",
+          "#cad1e8",
+          "#eef0f6"
+        ]
+      },
+      "cobalt-wash": {
+        "role": "primary",
+        "displayName": "Cobalt Wash",
+        "canonical": "#e3e9fb",
+        "tonalRamp": [
+          "#161e37",
+          "#1e2f61",
+          "#223e90",
+          "#214dcf",
+          "#5677dc",
+          "#95a7e0",
+          "#c8d0e9",
+          "#eef0f7"
+        ]
+      },
+      "cobalt-line": {
+        "role": "primary",
+        "displayName": "Cobalt Rule",
+        "canonical": "#7d93d6",
+        "tonalRamp": [
+          "#1b2032",
+          "#293457",
+          "#33467f",
+          "#3c59b4",
+          "#6a81c8",
+          "#a0add4",
+          "#cdd3e4",
+          "#eff1f5"
+        ]
+      },
+      "on-cobalt-muted": {
+        "role": "primary",
+        "displayName": "Glaze Mist",
+        "canonical": "#c9d4f6",
+        "tonalRamp": [
+          "#161e37",
+          "#1e2f61",
+          "#223e90",
+          "#214dcf",
+          "#5677dc",
+          "#95a7e0",
+          "#c8d0e9",
+          "#eef0f7"
+        ]
+      },
+      "jade": {
+        "role": "secondary",
+        "displayName": "Jade Glaze",
+        "canonical": "#1c7356",
+        "tonalRamp": [
+          "#19342b",
+          "#255b49",
+          "#2d8668",
+          "#32be8f",
+          "#62d0ab",
+          "#9cd8c4",
+          "#cbe6dd",
+          "#eff6f3"
+        ]
+      },
+      "jade-deep": {
+        "role": "secondary",
+        "displayName": "Deep Jade",
+        "canonical": "#155a43",
+        "tonalRamp": [
+          "#18342b",
+          "#245b49",
+          "#2c8768",
+          "#30c090",
+          "#61d1ac",
+          "#9bd9c4",
+          "#cbe7dd",
+          "#eff6f3"
+        ]
+      },
+      "jade-wash": {
+        "role": "secondary",
+        "displayName": "Jade Wash",
+        "canonical": "#def1e9",
+        "tonalRamp": [
+          "#1d2f28",
+          "#2e5243",
+          "#3c775e",
+          "#49a77f",
+          "#75bd9f",
+          "#a6cebd",
+          "#d0e2da",
+          "#f0f5f3"
+        ]
+      },
+      "tomato": {
+        "role": "tertiary",
+        "displayName": "Tomato Glaze",
+        "canonical": "#b3361f",
+        "tonalRamp": [
+          "#361b17",
+          "#5f2a20",
+          "#8d3626",
+          "#c94026",
+          "#d86d5a",
+          "#dda297",
+          "#e8cec9",
+          "#f6efee"
+        ]
+      },
+      "tomato-deep": {
+        "role": "tertiary",
+        "displayName": "Deep Tomato",
+        "canonical": "#8f2a17",
+        "tonalRamp": [
+          "#361b16",
+          "#602a1f",
+          "#8e3524",
+          "#cb3f24",
+          "#da6d58",
+          "#dea296",
+          "#e9cec9",
+          "#f6efee"
+        ]
+      },
+      "tomato-wash": {
+        "role": "tertiary",
+        "displayName": "Tomato Wash",
+        "canonical": "#fbe5df",
+        "tonalRamp": [
+          "#381c15",
+          "#622c1d",
+          "#923920",
+          "#d2451e",
+          "#df7153",
+          "#e1a493",
+          "#eacfc7",
+          "#f7f0ee"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Porcelain Ground",
+        "canonical": "#eef1f5",
+        "tonalRamp": [
+          "#20252c",
+          "#343e4b",
+          "#46576c",
+          "#5a7496",
+          "#8296b0",
+          "#adb8c7",
+          "#d3d8df",
+          "#f1f2f4"
+        ]
+      },
+      "tile": {
+        "role": "neutral",
+        "displayName": "White Tile",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#787878",
+          "#999999",
+          "#bababa",
+          "#d9d9d9",
+          "#f2f2f2"
+        ]
+      },
+      "grout": {
+        "role": "neutral",
+        "displayName": "Grout",
+        "canonical": "#d6dce4",
+        "tonalRamp": [
+          "#22262b",
+          "#373e49",
+          "#4a5768",
+          "#607490",
+          "#8796ab",
+          "#b0b9c4",
+          "#d4d8dd",
+          "#f1f2f3"
+        ]
+      },
+      "grout-strong": {
+        "role": "neutral",
+        "displayName": "Dark Grout",
+        "canonical": "#a9b3c1",
+        "tonalRamp": [
+          "#23262a",
+          "#393f47",
+          "#4d5765",
+          "#65758b",
+          "#8a97a8",
+          "#b2b9c2",
+          "#d5d8dc",
+          "#f1f2f3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#141a24",
+        "tonalRamp": [
+          "#20252d",
+          "#333d4c",
+          "#44546e",
+          "#577099",
+          "#7f93b3",
+          "#acb7c8",
+          "#d2d7df",
+          "#f1f2f4"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4f5a6a",
+        "tonalRamp": [
+          "#232629",
+          "#393f46",
+          "#4f5764",
+          "#677589",
+          "#8c97a6",
+          "#b3b9c1",
+          "#d6d8dc",
+          "#f1f2f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Cook Step",
+        "purpose": "The current step in cook mode only; normal width."
+      },
+      "headline": {
+        "displayName": "Page Title",
+        "purpose": "Recipe name and review heading; condensed enamel lettering."
+      },
+      "title": {
+        "displayName": "Tile Title",
+        "purpose": "Recipe tile names, panel and review item headings, brand mark."
+      },
+      "numeral": {
+        "displayName": "Tile Numeral",
+        "purpose": "Fact values, ingredient counts, step numbers and step tiles."
+      },
+      "amount": {
+        "displayName": "Amount",
+        "purpose": "Ingredient amounts on chips, right-aligned in a fixed column."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Steps, ingredient names and all reading text; measure 66ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions, bylines, notes, toggles and 'not stated'."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glaze",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06)",
+        "purpose": "Glazed tiles and filled buttons; removed from empty tiles."
+      },
+      {
+        "name": "band-seam",
+        "value": "inset 0 -1px 0 #142d7a",
+        "purpose": "Bottom edge of the cobalt band."
+      },
+      {
+        "name": "cook-footer-rule",
+        "value": "0 -1px 0 rgb(255 255 255 / 0.35)",
+        "purpose": "Hairline above the sticky cook controls."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "state",
+        "value": "150ms",
+        "purpose": "Button, tile and link colour changes."
+      },
+      {
+        "name": "step-tile",
+        "value": "220ms",
+        "purpose": "Backsplash step tiles glazing in."
+      },
+      {
+        "name": "step-in",
+        "value": "240ms, from opacity 0.2 and translateX(0.75rem)",
+        "purpose": "Cook-mode step entering. Disabled under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "30rem"
+      },
+      {
+        "name": "two-column",
+        "value": "52rem"
+      },
+      {
+        "name": "cook-container",
+        "value": "52rem"
+      },
+      {
+        "name": "container",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Cobalt glazed button for the one main action on a screen (Start cooking).",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Start cooking</button>",
+      "css": ":host{--cobalt:#1d3c9e;--cobalt-deep:#142d7a;--cobalt-ink:#1a3487;--cobalt-wash:#e3e9fb;--cobalt-line:#7d93d6;--ground:#eef1f5;--tile:#fff;--grout:#d6dce4;--grout-strong:#a9b3c1;--ink:#141a24;--ink-muted:#4f5a6a;--jade:#1c7356;--jade-deep:#155a43;--tomato:#b3361f;--radius:3px;--narrow:72%;--glaze:inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);--ease:cubic-bezier(0.16, 1, 0.3, 1);font-family:'Archivo Variable',system-ui,sans-serif;color:var(--ink);} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:3rem;padding:0 1.25rem;border:2px solid transparent;border-radius:var(--radius);font:650 1.0625rem/1 'Archivo Variable',system-ui,sans-serif;cursor:pointer;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease);} .ds-btn:active{transform:translateY(1px);} .ds-btn:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px;} .ds-btn-primary{background:var(--cobalt);color:#fff;box-shadow:var(--glaze);} .ds-btn-primary:hover{background:var(--cobalt-deep);}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White tile with dark-grout outline; Open the reel, Retry, pager.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg>Open the reel</button>",
+      "css": ":host{--cobalt:#1d3c9e;--cobalt-deep:#142d7a;--cobalt-ink:#1a3487;--cobalt-wash:#e3e9fb;--cobalt-line:#7d93d6;--ground:#eef1f5;--tile:#fff;--grout:#d6dce4;--grout-strong:#a9b3c1;--ink:#141a24;--ink-muted:#4f5a6a;--jade:#1c7356;--jade-deep:#155a43;--tomato:#b3361f;--radius:3px;--narrow:72%;--glaze:inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);--ease:cubic-bezier(0.16, 1, 0.3, 1);font-family:'Archivo Variable',system-ui,sans-serif;color:var(--ink);} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:3rem;padding:0 1.25rem;border:2px solid transparent;border-radius:var(--radius);font:650 1.0625rem/1 'Archivo Variable',system-ui,sans-serif;cursor:pointer;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease);} .ds-btn:active{transform:translateY(1px);} .ds-btn:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px;} .ds-btn-secondary{background:var(--tile);border-color:var(--grout-strong);color:var(--ink);} .ds-btn-secondary:hover{border-color:var(--cobalt);color:var(--cobalt-ink);}"
+    },
+    {
+      "name": "Approve and Reject Buttons",
+      "kind": "button",
+      "refersTo": "button-approve",
+      "description": "Review decisions: solid jade approves, tomato outline rejects and floods on hover.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-btn ds-btn-approve\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Approve</button><button class=\"ds-btn ds-btn-reject\">Reject</button></div>",
+      "css": ":host{--cobalt:#1d3c9e;--cobalt-deep:#142d7a;--cobalt-ink:#1a3487;--cobalt-wash:#e3e9fb;--cobalt-line:#7d93d6;--ground:#eef1f5;--tile:#fff;--grout:#d6dce4;--grout-strong:#a9b3c1;--ink:#141a24;--ink-muted:#4f5a6a;--jade:#1c7356;--jade-deep:#155a43;--tomato:#b3361f;--radius:3px;--narrow:72%;--glaze:inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);--ease:cubic-bezier(0.16, 1, 0.3, 1);font-family:'Archivo Variable',system-ui,sans-serif;color:var(--ink);} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:3rem;padding:0 1.25rem;border:2px solid transparent;border-radius:var(--radius);font:650 1.0625rem/1 'Archivo Variable',system-ui,sans-serif;cursor:pointer;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease);} .ds-btn:active{transform:translateY(1px);} .ds-btn:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px;} .ds-row{display:flex;gap:0.5rem;} .ds-btn-approve{background:var(--jade);color:#fff;box-shadow:var(--glaze);} .ds-btn-approve:hover{background:var(--jade-deep);} .ds-btn-reject{background:var(--tile);border-color:var(--tomato);color:var(--tomato);} .ds-btn-reject:hover{background:var(--tomato);color:#fff;}"
+    },
+    {
+      "name": "Search Field on the Band",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "White glazed field sitting on the cobalt band, icon inset at left.",
+      "html": "<div class=\"ds-band\"><label class=\"ds-search\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" placeholder=\"Search by name or ingredient\"></label></div>",
+      "css": ":host{--cobalt:#1d3c9e;--cobalt-deep:#142d7a;--cobalt-ink:#1a3487;--cobalt-wash:#e3e9fb;--cobalt-line:#7d93d6;--ground:#eef1f5;--tile:#fff;--grout:#d6dce4;--grout-strong:#a9b3c1;--ink:#141a24;--ink-muted:#4f5a6a;--jade:#1c7356;--jade-deep:#155a43;--tomato:#b3361f;--radius:3px;--narrow:72%;--glaze:inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);--ease:cubic-bezier(0.16, 1, 0.3, 1);font-family:'Archivo Variable',system-ui,sans-serif;color:var(--ink);} .ds-band{background:var(--cobalt);padding:0.75rem 1rem;} .ds-search{position:relative;display:block;max-width:40rem;} .ds-search svg{position:absolute;left:0.9rem;top:50%;translate:0 -50%;color:var(--cobalt);pointer-events:none;} .ds-search input{width:100%;box-sizing:border-box;min-height:3.25rem;padding:0 1rem 0 2.9rem;border:2px solid var(--tile);border-radius:var(--radius);background:var(--tile);color:var(--ink);font:500 1.25rem/1.2 'Archivo Variable',system-ui,sans-serif;box-shadow:var(--glaze);} .ds-search input::placeholder{color:var(--ink-muted);} .ds-search input:focus-visible{outline:3px solid #fff;outline-offset:2px;border-color:var(--cobalt-line);}"
+    },
+    {
+      "name": "Band Navigation",
+      "kind": "nav",
+      "refersTo": "count-chip",
+      "description": "Cobalt shell band: condensed brand, links with a count chip; current page is a reversed white tile.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">Reel Recipes</a><nav><a href=\"#\">Recipes</a><a href=\"#\" aria-current=\"page\">Review <span class=\"ds-count\">3</span></a></nav></header>",
+      "css": ":host{--cobalt:#1d3c9e;--cobalt-deep:#142d7a;--cobalt-ink:#1a3487;--cobalt-wash:#e3e9fb;--cobalt-line:#7d93d6;--ground:#eef1f5;--tile:#fff;--grout:#d6dce4;--grout-strong:#a9b3c1;--ink:#141a24;--ink-muted:#4f5a6a;--jade:#1c7356;--jade-deep:#155a43;--tomato:#b3361f;--radius:3px;--narrow:72%;--glaze:inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);--ease:cubic-bezier(0.16, 1, 0.3, 1);font-family:'Archivo Variable',system-ui,sans-serif;color:var(--ink);} .ds-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--cobalt);padding:0.75rem 1rem;box-shadow:inset 0 -1px 0 var(--cobalt-deep);} .ds-brand{color:#fff;font-size:1.5rem;font-weight:800;font-stretch:var(--narrow);text-decoration:none;line-height:1;} .ds-nav nav{display:flex;gap:0.25rem;} .ds-nav nav a{display:inline-flex;align-items:center;gap:0.4rem;min-height:2.75rem;padding:0 0.75rem;border-radius:var(--radius);color:#dfe6fb;font-weight:600;text-decoration:none;} .ds-nav nav a:hover{color:#fff;background:rgb(255 255 255 / 0.1);} .ds-nav nav a:focus-visible{outline:3px solid #fff;outline-offset:2px;} .ds-nav nav a[aria-current=page]{color:var(--cobalt-ink);background:var(--tile);box-shadow:var(--glaze);} .ds-count{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;padding:0 0.35rem;border-radius:var(--radius);background:var(--tile);color:var(--cobalt-ink);font-size:0.875rem;font-weight:750;font-variant-numeric:tabular-nums;} .ds-nav nav a[aria-current=page] .ds-count{background:var(--cobalt);color:#fff;}"
+    },
+    {
+      "name": "Recipe Tile",
+      "kind": "card",
+      "refersTo": "recipe-tile",
+      "description": "Whole-tile link in the browse grid: condensed title, byline, ingredient count tile, tags.",
+      "html": "<article class=\"ds-tile\"><h2><a href=\"#\">Charred Scallion Noodles</a></h2><p class=\"ds-by\">by demo_creator</p><p class=\"ds-n\"><strong>7</strong><span>ingredients</span></p><ul class=\"ds-tags\"><li>Noodles</li><li>Quick</li></ul></article>",
+      "css": ":host{--cobalt:#1d3c9e;--cobalt-deep:#142d7a;--cobalt-ink:#1a3487;--cobalt-wash:#e3e9fb;--cobalt-line:#7d93d6;--ground:#eef1f5;--tile:#fff;--grout:#d6dce4;--grout-strong:#a9b3c1;--ink:#141a24;--ink-muted:#4f5a6a;--jade:#1c7356;--jade-deep:#155a43;--tomato:#b3361f;--radius:3px;--narrow:72%;--glaze:inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);--ease:cubic-bezier(0.16, 1, 0.3, 1);font-family:'Archivo Variable',system-ui,sans-serif;color:var(--ink);} .ds-tile{position:relative;display:grid;grid-template-columns:1fr auto;gap:0.35rem 0.75rem;max-width:20rem;padding:1rem 1rem 1.1rem;border:1px solid var(--grout);background:var(--tile);box-shadow:var(--glaze);transition:background-color 150ms var(--ease);} .ds-tile:hover{background:#f7f9fe;} .ds-tile:has(a:focus-visible){outline:3px solid var(--cobalt);outline-offset:-3px;} .ds-tile h2{grid-column:1;margin:0;font-size:1.5rem;font-weight:750;font-stretch:var(--narrow);line-height:1.05;} .ds-tile h2 a{color:var(--ink);text-decoration:none;outline:none;} .ds-tile h2 a::after{content:'';position:absolute;inset:0;} .ds-by{grid-column:1;margin:0;color:var(--ink-muted);font-size:0.875rem;} .ds-n{grid-column:2;grid-row:1 / span 2;margin:0;display:grid;justify-items:center;min-width:3.25rem;padding:0.3rem 0.4rem 0.35rem;border-radius:var(--radius);background:var(--cobalt-wash);color:var(--cobalt-ink);line-height:1;} .ds-n strong{font-size:1.5rem;font-weight:800;font-stretch:var(--narrow);} .ds-n span{font-size:0.6875rem;font-weight:600;margin-top:0.15rem;} .ds-tags{grid-column:1 / -1;display:flex;gap:0.3rem;list-style:none;margin:0.4rem 0 0;padding:0;} .ds-tags li{padding:0.1rem 0.45rem;border:1px solid var(--grout);border-radius:var(--radius);color:var(--ink-muted);font-size:0.8125rem;font-weight:550;}"
+    },
+    {
+      "name": "Fact Tiles",
+      "kind": "custom",
+      "refersTo": "fact-tile",
+      "description": "Serves, prep, cook: glazed tiles with condensed values; an unstated fact is a dashed, unglazed tile.",
+      "html": "<dl class=\"ds-facts\"><div class=\"ds-fact\"><dt>Serves</dt><dd>4-6</dd></div><div class=\"ds-fact\"><dt>Prep</dt><dd>15 min</dd></div><div class=\"ds-fact ds-empty\"><dt>Cook</dt><dd>not stated</dd></div></dl>",
+      "css": ":host{--cobalt:#1d3c9e;--cobalt-deep:#142d7a;--cobalt-ink:#1a3487;--cobalt-wash:#e3e9fb;--cobalt-line:#7d93d6;--ground:#eef1f5;--tile:#fff;--grout:#d6dce4;--grout-strong:#a9b3c1;--ink:#141a24;--ink-muted:#4f5a6a;--jade:#1c7356;--jade-deep:#155a43;--tomato:#b3361f;--radius:3px;--narrow:72%;--glaze:inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);--ease:cubic-bezier(0.16, 1, 0.3, 1);font-family:'Archivo Variable',system-ui,sans-serif;color:var(--ink);} .ds-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.5rem;max-width:30rem;margin:0;} .ds-fact{display:flex;flex-direction:column-reverse;justify-content:flex-end;min-height:4.5rem;padding:0.55rem 0.7rem;border-radius:var(--radius);background:var(--tile);border:1px solid var(--grout);box-shadow:var(--glaze);} .ds-fact dt{margin-top:0.15rem;color:var(--ink-muted);font-size:0.875rem;font-weight:600;} .ds-fact dd{margin:0;font-size:1.5rem;font-weight:800;font-stretch:var(--narrow);line-height:1.05;font-variant-numeric:tabular-nums;} .ds-empty{border:1.5px dashed var(--grout-strong);background:transparent;box-shadow:none;} .ds-empty dd{font-size:0.875rem;font-weight:600;font-stretch:100%;color:var(--ink-muted);white-space:nowrap;}"
+    },
+    {
+      "name": "Ingredient Row with Amount Chip",
+      "kind": "chip",
+      "refersTo": "amount-chip",
+      "description": "Amounts on pale cobalt chips in a fixed right-aligned column; a missing amount is a dashed tile.",
+      "html": "<ul class=\"ds-ing\"><li><span class=\"ds-amt\">1 1/2 lb</span><span class=\"ds-item\">baby potatoes<span class=\"ds-note\">halved</span></span></li><li><span class=\"ds-amt ds-none\">not stated</span><span class=\"ds-item\">salt<span class=\"ds-note\">to taste</span></span></li></ul>",
+      "css": ":host{--cobalt:#1d3c9e;--cobalt-deep:#142d7a;--cobalt-ink:#1a3487;--cobalt-wash:#e3e9fb;--cobalt-line:#7d93d6;--ground:#eef1f5;--tile:#fff;--grout:#d6dce4;--grout-strong:#a9b3c1;--ink:#141a24;--ink-muted:#4f5a6a;--jade:#1c7356;--jade-deep:#155a43;--tomato:#b3361f;--radius:3px;--narrow:72%;--glaze:inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);--ease:cubic-bezier(0.16, 1, 0.3, 1);font-family:'Archivo Variable',system-ui,sans-serif;color:var(--ink);} .ds-ing{list-style:none;margin:0;padding:0;max-width:25rem;} .ds-ing li{display:grid;grid-template-columns:6.5rem 1fr;gap:0.75rem;align-items:start;padding:0.55rem 0;border-top:1px solid var(--grout);} .ds-ing li:first-child{border-top:0;} .ds-amt{min-height:2rem;box-sizing:border-box;padding:0.3rem 0.45rem;border-radius:var(--radius);background:var(--cobalt-wash);color:var(--cobalt-ink);font-weight:750;font-stretch:85%;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums;} .ds-none{border:1.5px dashed var(--grout-strong);background:transparent;color:var(--ink-muted);font-size:0.875rem;font-weight:600;font-stretch:100%;text-align:center;} .ds-item{display:flex;flex-direction:column;padding-top:0.25rem;font-weight:650;} .ds-note{color:var(--ink-muted);font-size:0.875rem;font-weight:400;}"
+    },
+    {
+      "name": "Backsplash Progress Row",
+      "kind": "custom",
+      "refersTo": "step-tile-current",
+      "description": "Cook-mode step tiles on cobalt: filled with a check when done, reversed when current, hollow when pending.",
+      "html": "<nav class=\"ds-cook\" aria-label=\"Steps\"><ol><li><button class=\"ds-st done\" aria-label=\"Step 1, done\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></button></li><li><button class=\"ds-st current\" aria-current=\"step\">2</button></li><li><button class=\"ds-st\">3</button></li><li><button class=\"ds-st\">4</button></li></ol></nav>",
+      "css": ":host{--cobalt:#1d3c9e;--cobalt-deep:#142d7a;--cobalt-ink:#1a3487;--cobalt-wash:#e3e9fb;--cobalt-line:#7d93d6;--ground:#eef1f5;--tile:#fff;--grout:#d6dce4;--grout-strong:#a9b3c1;--ink:#141a24;--ink-muted:#4f5a6a;--jade:#1c7356;--jade-deep:#155a43;--tomato:#b3361f;--radius:3px;--narrow:72%;--glaze:inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);--ease:cubic-bezier(0.16, 1, 0.3, 1);font-family:'Archivo Variable',system-ui,sans-serif;color:var(--ink);} .ds-cook{background:var(--cobalt);padding:1rem;} .ds-cook ol{display:flex;gap:4px;margin:0;padding:0;list-style:none;} .ds-st{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1.5px solid rgb(255 255 255 / 0.35);border-radius:var(--radius);background:transparent;color:#c9d4f6;font:750 1.0625rem/1 'Archivo Variable',system-ui,sans-serif;font-stretch:var(--narrow);font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color 220ms var(--ease),border-color 220ms var(--ease),color 220ms var(--ease);} .ds-st:hover{border-color:#fff;color:#fff;} .ds-st:focus-visible{outline:3px solid #fff;outline-offset:2px;} .ds-st.done{background:rgb(255 255 255 / 0.35);border-color:transparent;color:#fff;} .ds-st.current{background:#fff;border-color:#fff;color:var(--cobalt-ink);box-shadow:var(--glaze);}"
+    },
+    {
+      "name": "Cook Controls",
+      "kind": "button",
+      "refersTo": "cook-next",
+      "description": "Sticky thumb-zone footer on cobalt: hollow Back, reversed white Next at twice the width.",
+      "html": "<footer class=\"ds-ctl\"><button class=\"ds-back\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg>Back</button><button class=\"ds-next\">Next step<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></button></footer>",
+      "css": ":host{--cobalt:#1d3c9e;--cobalt-deep:#142d7a;--cobalt-ink:#1a3487;--cobalt-wash:#e3e9fb;--cobalt-line:#7d93d6;--ground:#eef1f5;--tile:#fff;--grout:#d6dce4;--grout-strong:#a9b3c1;--ink:#141a24;--ink-muted:#4f5a6a;--jade:#1c7356;--jade-deep:#155a43;--tomato:#b3361f;--radius:3px;--narrow:72%;--glaze:inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(20 26 36 / 0.06);--ease:cubic-bezier(0.16, 1, 0.3, 1);font-family:'Archivo Variable',system-ui,sans-serif;color:var(--ink);} .ds-ctl{display:grid;grid-template-columns:1fr 2fr;gap:0.5rem;padding:0.75rem 1rem;background:var(--cobalt);box-shadow:0 -1px 0 rgb(255 255 255 / 0.35);} .ds-back,.ds-next{display:inline-flex;align-items:center;justify-content:center;gap:0.35rem;min-height:4rem;padding:0 1rem;border-radius:var(--radius);font:750 1.25rem/1 'Archivo Variable',system-ui,sans-serif;cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease);} .ds-back{border:2px solid rgb(255 255 255 / 0.35);background:transparent;color:#fff;} .ds-back:hover{background:rgb(255 255 255 / 0.1);} .ds-next{border:2px solid #fff;background:#fff;color:var(--cobalt-ink);box-shadow:var(--glaze);} .ds-next:hover{background:var(--cobalt-wash);} .ds-back:focus-visible,.ds-next:focus-visible{outline:3px solid #fff;outline-offset:2px;} .ds-back:active,.ds-next:active{transform:translateY(1px);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Glazed Backsplash",
+    "overview": "The recipe is a kitchen tile wall read from arm's length. A cool white ground is ruled by 1px grout lines on a 56px grid; every fact sits on a white glazed tile; cobalt glaze is the committed shell colour, carrying the header band, the primary action and the entire cook-mode field. Lettering behaves like enamel tile lettering: Archivo condensed and heavy for titles, numbers and step marks, normal width for anything you read as a sentence.\n\nHonesty about gaps is a visual rule, not just copy. A value the extraction never gave (a serving count, a time, an amount) is an empty, unglazed tile: dashed grout-coloured border, no fill, \"not stated\" in small muted text. It is never left blank and never filled with a guess. States are marks in a fixed cell used the same way on every screen: hollow is to-do or unknown, glazed is done or stated, reversed (white on cobalt or cobalt on white) is current, dashed is missing.\n\nThe system is dense but calm: a quiet tool, not a magazine. There are no photographs, no drop shadows on content and no decorative colour beyond cobalt, jade and tomato. It deliberately rejects the photo-card food feed and the cream food-magazine page.",
+    "keyCharacteristics": [
+      "Grouted tile ground (1px grout lines on a 56px grid) behind every screen except cook mode.",
+      "Cobalt glaze for the shell band, primary action and the whole cook-mode field.",
+      "White tiles with a faint inset glaze highlight; 3px corners everywhere.",
+      "Dashed, unglazed tiles for anything not stated.",
+      "Archivo variable, width axis at 72% for titles and numbers, 100% for reading.",
+      "Jade approves, tomato rejects; nothing else carries semantic colour.",
+      "Line icons from one family (lucide), stroke 2.25 to 3, always beside a text label or an accessible name."
+    ],
+    "rules": [
+      {
+        "name": "The One Glaze Rule",
+        "body": "Cobalt is the only brand colour. Jade and tomato appear only where a review decision or an error is being shown; never as decoration, tags or categories.",
+        "section": "colors"
+      },
+      {
+        "name": "The Unglazed Tile Rule",
+        "body": "A missing fact is a dashed grout-strong border on a transparent tile with \"not stated\" in muted label type. It never collapses, never shows a dash or zero, and never borrows a fill colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Enamel Lettering Rule",
+        "body": "Width 72% is for names and numbers only: titles, counts, fact values, step numbers. Sentences, labels and the cook-mode step text stay at normal width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Scale Carries Rank Rule",
+        "body": "In cook mode the step text is the only large element; everything else (recipe title, ingredients, controls) is set small or at body size. Rank comes from size, not from extra labels above the step.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glaze, Not Shadow Rule",
+        "body": "Surfaces never cast drop shadows. A tile reads as glazed through the inset highlight; an unglazed (empty) tile has none.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every fact on a tile, and show a missing fact as a dashed, unglazed tile reading \"not stated\".",
+      "Do use cobalt for the shell, the primary action and cook mode, and keep jade and tomato for review decisions and errors.",
+      "Do set titles and numbers in Archivo at width 72% and weight 750 to 800; keep sentences at normal width.",
+      "Do keep amounts, counts and times in a fixed, right-aligned column with tabular numerals.",
+      "Do use the same state marks everywhere: hollow for to-do, filled for done, reversed for current, dashed for missing.",
+      "Do keep 3px corners, 1px grout borders and the inset glaze as the only depth.",
+      "Do keep kitchen actions at least 3.5rem tall and in thumb reach on phones."
+    ],
+    "donts": [
+      "Don't cast drop shadows on tiles, panels or buttons; the inset glaze is the only shadow-like device.",
+      "Don't add photographs, photo cards or a cream magazine-page treatment.",
+      "Don't use platform branding, logos or colours from the source social network.",
+      "Don't fill a missing quantity, serving count or time with a placeholder value, dash or zero.",
+      "Don't add small uppercase labels above titles or the cook-mode step; size carries rank.",
+      "Don't introduce a second display face or condense body text."
+    ]
+  }
+}
