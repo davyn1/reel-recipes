@@ -28,7 +28,7 @@ test("shows the whole recipe with the original text", async () => {
   expect(screen.getByText("by fake_cook")).toBeInTheDocument();
   // Each fact on its own tile; what Muse didn't state says so instead of being left out or guessed.
   const facts = [...document.querySelectorAll(".fact-tiles > div")].map((d) => d.textContent);
-  expect(facts).toEqual(["Serves4–6", "Prep1 hr", "CookNot stated"]);
+  expect(facts).toEqual(["Serves4–6", "Prep1\u00a0hr", "CookNot stated"]);
   expect(screen.getByText("Vietnamese")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Open the reel" })).toHaveAttribute("href", "https://www.instagram.com/reel/FAKE9/");
   expect(screen.getByRole("link", { name: "Start cooking" })).toHaveAttribute("href", "#/recipe/9/cook");

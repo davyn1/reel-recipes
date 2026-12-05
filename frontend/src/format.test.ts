@@ -10,10 +10,10 @@ test("ranges", () => {
 });
 
 test("minutes read as stated, never guessed", () => {
-  expect(formatMinutes(a("1 hr", 60))).toBe("1 hr");
-  expect(formatMinutes(a("1h 30m", 90))).toBe("1 hr 30 min");
-  expect(formatMinutes(a("10-15 min", 10, 15))).toBe("10–15 min");
-  expect(formatMinutes(a("1-2 hours", 60, 120))).toBe("1 hr to 2 hr");
+  expect(formatMinutes(a("1 hr", 60))).toBe("1\u00a0hr");
+  expect(formatMinutes(a("1h 30m", 90))).toBe("1\u00a0hr 30\u00a0min");
+  expect(formatMinutes(a("10-15 min", 10, 15))).toBe("10–15\u00a0min");
+  expect(formatMinutes(a("1-2 hours", 60, 120))).toBe("1\u00a0hr to 2\u00a0hr");
   expect(formatMinutes(a("overnight"))).toBe("overnight"); // unreadable: its text
   expect(formatMinutes(a(null))).toBeNull();
 });

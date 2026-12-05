@@ -8,18 +8,19 @@ export function formatRange(a: Amount): string {
   return a.max === null || a.max === a.min ? number(a.min) : `${number(a.min)}–${number(a.max)}`;
 }
 
+// A number never leaves its unit: "45" on one line and "min" on the next misreads at the stove.
 function minutes(m: number): string {
-  if (m < 60) return `${number(m)} min`;
+  if (m < 60) return `${number(m)}\u00a0min`;
   const h = Math.floor(m / 60);
   const rest = m - h * 60;
-  return rest ? `${h} hr ${number(rest)} min` : `${h} hr`;
+  return rest ? `${h}\u00a0hr ${number(rest)}\u00a0min` : `${h}\u00a0hr`;
 }
 
 /** A time Muse stated: read minutes when they parsed ("1 hr 30 min", "10–15 min"), else its text. */
 export function formatMinutes(a: Amount): string | null {
   if (a.min === null) return a.text;
   if (a.max === null || a.max === a.min) return minutes(a.min);
-  return a.max < 60 ? `${number(a.min)}–${number(a.max)} min` : `${minutes(a.min)} to ${minutes(a.max)}`;
+  return a.max < 60 ? `${number(a.min)}–${number(a.max)}\u00a0min` : `${minutes(a.min)} to ${minutes(a.max)}`;
 }
 
 export function plural(n: number, one: string, many = `${one}s`): string {
