@@ -50,7 +50,7 @@ Picked with the UI UX Pro Max library. Its "Recipe & Cooking App" row recommends
 - **Steps:** terracotta numbered circles.
 - **Buttons:** primary terracotta, secondary white outlined, approve green, reject red outline that fills on hover; 12px corners, 200ms transitions, slight press scale.
 - **Cook mode:** cream full screen, title in Playfair terracotta, numbered round step markers that wrap onto a second row on long recipes (outlined to do, terracotta wash when done, filled terracotta for the current step), the step in large Karla, the step's ingredients on white cards; "All ingredients" docked with Back/Next so it is always in reach; the finished screen stacks Start again over Back to recipe.
-- **Review:** each held-back recipe on a large card; the reason in a dashed muted box until decided, then green or red wash; status tabs as a pill segmented control.
+- **Review:** each held-back recipe on a large card; "Check it against the reel" comes first, then the decision as its own group (Approve and Reject share a row on phones); a decided recipe turns into a tinted row with Undo in its place; the reason in a dashed muted box until decided, then green or red wash; status tabs as a pill segmented control.
 
 ## Accessibility floor
 
