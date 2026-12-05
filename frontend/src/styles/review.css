@@ -149,7 +149,9 @@
     flex: 1 1 100%;
   }
 
+  /* Stacked on a phone, the reel check comes first: check it, then decide. */
   .actions .button:last-child {
     margin-left: 0;
+    order: -1;
   }
 }
