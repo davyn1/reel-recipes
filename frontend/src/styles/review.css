@@ -188,7 +188,11 @@
   border-top: 1px solid var(--border);
 }
 
-.actions .button:last-child {
+/* The decision group sits apart from the check: on the right on wide screens, below it on phones. */
+.decision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
   margin-left: auto;
 }
 
@@ -207,13 +211,25 @@
     padding: 1.1rem;
   }
 
-  .actions .button {
-    flex: 1 1 100%;
+  /* Phone: the check on its own row, then the decision as a separate group below it. Approve and
+     Reject share a row with a clear gap rather than stacking full width a thumb-slip apart. */
+  /* A grid, not a column flexbox: Chrome sizes a wrapping row inside a column flexbox as if its
+     buttons were stacked, which stretched Approve and Reject to over 100px tall. */
+  .actions {
+    display: grid;
+    gap: 1.25rem;
   }
 
-  /* Stacked on a phone, the reel check comes first: check it, then decide. */
-  .actions .button:last-child {
+  .decision {
+    gap: 0.75rem;
     margin-left: 0;
-    order: -1;
+  }
+
+  .decision .button {
+    flex: 1 1 8rem;
+  }
+
+  .decision .button.secondary {
+    flex-basis: 100%;
   }
 }

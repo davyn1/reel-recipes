@@ -171,41 +171,44 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
                   {error}
                 </p>
               )}
+              {/* Check first, then decide: the reel link leads in reading and tab order alike. */}
               <div className="actions">
-                {status !== "approved" && (
-                  <button
-                    type="button"
-                    className="button approve"
-                    disabled={busy !== null}
-                    onClick={() => apply(recipe, "approved", status)}
-                  >
-                    <Check size={20} strokeWidth={2.5} aria-hidden="true" />
-                    Approve
-                  </button>
-                )}
-                {status !== "rejected" && (
-                  <button
-                    type="button"
-                    className="button reject"
-                    disabled={busy !== null}
-                    onClick={() => apply(recipe, "rejected", status)}
-                  >
-                    <Ban size={20} strokeWidth={2.25} aria-hidden="true" />
-                    Reject
-                  </button>
-                )}
-                {status !== "pending" && (
-                  <button
-                    type="button"
-                    className="button secondary"
-                    disabled={busy !== null}
-                    onClick={() => apply(recipe, "pending", status)}
-                  >
-                    <Undo2 size={20} strokeWidth={2.25} aria-hidden="true" />
-                    Move back to waiting
-                  </button>
-                )}
                 <ReelLink href={recipe.reel_url}>Check it against the reel</ReelLink>
+                <div className="decision">
+                  {status !== "approved" && (
+                    <button
+                      type="button"
+                      className="button approve"
+                      disabled={busy !== null}
+                      onClick={() => apply(recipe, "approved", status)}
+                    >
+                      <Check size={20} strokeWidth={2.5} aria-hidden="true" />
+                      Approve
+                    </button>
+                  )}
+                  {status !== "rejected" && (
+                    <button
+                      type="button"
+                      className="button reject"
+                      disabled={busy !== null}
+                      onClick={() => apply(recipe, "rejected", status)}
+                    >
+                      <Ban size={20} strokeWidth={2.25} aria-hidden="true" />
+                      Reject
+                    </button>
+                  )}
+                  {status !== "pending" && (
+                    <button
+                      type="button"
+                      className="button secondary"
+                      disabled={busy !== null}
+                      onClick={() => apply(recipe, "pending", status)}
+                    >
+                      <Undo2 size={20} strokeWidth={2.25} aria-hidden="true" />
+                      Move back to waiting
+                    </button>
+                  )}
+                </div>
               </div>
             </article>
           );

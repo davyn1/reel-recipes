@@ -27,6 +27,11 @@ test("lists waiting recipes with the reason they were held back", async () => {
     "https://www.instagram.com/reel/FAKE1/",
   );
   expect(screen.queryByRole("heading", { name: "Noodles" })).not.toBeInTheDocument();
+  // Check, then decide: the reel link comes before the decision in reading and tab order
+  const order = within(item("Pork Ragu"))
+    .getAllByRole("link", { name: "Check it against the reel" })
+    .concat(within(item("Pork Ragu")).getAllByRole("button", { name: /Approve|Reject/ }));
+  expect(order[0].compareDocumentPosition(order[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 
 test("approving sends the decision, leaves a confirmation in its place and updates the count", async () => {
