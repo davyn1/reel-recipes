@@ -63,6 +63,68 @@
   color: var(--destructive-ink);
 }
 
+/* A recipe decided on this visit, left in its place: what happened, and the way back. */
+.decided {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+  color: var(--fg);
+}
+
+.decided.approved {
+  background: var(--approve-wash);
+  color: var(--approve-ink);
+}
+
+.decided.rejected {
+  background: var(--destructive-wash);
+  color: var(--destructive-ink);
+}
+
+.decided:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.decided > p:first-child {
+  flex: 1 1 14rem;
+  font-weight: 600;
+}
+
+.decided-actions {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.decided-actions a,
+.decided-actions .link-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  font-weight: 700;
+}
+
+.decided .error {
+  flex-basis: 100%;
+  padding-bottom: 0.4rem;
+}
+
+/* Focus lands on these after a decision; keep them clear of the sticky header. */
+.decided,
+.review-item {
+  scroll-margin-top: 5.5rem;
+}
+
+.review-item .status-note {
+  margin: 1.25rem 0 0;
+}
+
 .review-item {
   padding: 1.35rem;
   margin-bottom: 1rem;

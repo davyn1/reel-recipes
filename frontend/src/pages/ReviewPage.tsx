@@ -1,5 +1,5 @@
 import { Ban, Check, Undo2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { ApiError, decide, getReviewQueue, type Recipe, type ReviewStatus } from "../api";
 import IngredientList from "../components/IngredientList";
@@ -19,23 +19,49 @@ const DONE: Record<ReviewStatus, string> = {
   pending: "Moved back to waiting",
 };
 
-type Note = { recipe: Recipe; status: ReviewStatus } | { error: string };
+/** A recipe decided on this visit: what it became, and what Undo puts it back to. */
+type Decided = { status: ReviewStatus; was: ReviewStatus };
+
+const without = <T,>(map: Record<number, T>, id: number) => {
+  const next = { ...map };
+  delete next[id];
+  return next;
+};
 
 export default function ReviewPage({ status, onDecided }: { status: ReviewStatus; onDecided: () => void }) {
   const result = useLoad((signal) => getReviewQueue(status, signal), [status]);
-  const [note, setNote] = useState<Note | null>(null);
-  const [busy, setBusy] = useState<number | null>(null);
+  // A decided recipe stays where it was, as a short row with Undo, until you change tabs: the
+  // confirmation is where you acted, not at the top of a long page.
+  const [decided, setDecided] = useState<Record<number, Decided>>({});
+  const [errors, setErrors] = useState<Record<number, string>>({});
   const [showParsed, setShowParsed] = useState(false);
+  const [busy, setBusy] = useState<number | null>(null);
+  const [focus, setFocus] = useState<string | null>(null);
 
-  async function apply(recipe: Recipe, next: ReviewStatus) {
+  useEffect(() => {
+    setDecided({});
+    setErrors({});
+  }, [status]);
+
+  // The button you pressed is gone once the card changes, so focus follows the card.
+  useEffect(() => {
+    if (focus === null) return;
+    document.getElementById(focus)?.focus();
+    setFocus(null);
+  }, [focus]);
+
+  async function apply(recipe: Recipe, next: ReviewStatus, was: ReviewStatus) {
     setBusy(recipe.id);
+    setErrors((e) => without(e, recipe.id));
     try {
       await decide(recipe.id, next);
-      setNote({ recipe, status: next });
       onDecided();
-      result.reload();
+      const back = next === status; // undone: the full card returns to this tab
+      setDecided((d) => (back ? without(d, recipe.id) : { ...d, [recipe.id]: { status: next, was } }));
+      setFocus(back ? `card-${recipe.id}` : `decided-${recipe.id}`);
     } catch (e) {
-      setNote({ error: e instanceof ApiError ? e.message : String(e) });
+      const why = e instanceof ApiError ? e.message : String(e);
+      setErrors((errs) => ({ ...errs, [recipe.id]: `Couldn't save that: ${why}. Nothing changed, so you can try again.` }));
     } finally {
       setBusy(null);
     }
@@ -61,27 +87,10 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
         ))}
       </ul>
 
-      {note && "error" in note && (
-        <p className="status-note error" role="alert">
-          {note.error}
-        </p>
-      )}
-      {note && "recipe" in note && (
-        <p className="status-note" role="status">
-          {DONE[note.status]} “{note.recipe.title ?? "Untitled recipe"}”.{" "}
-          {note.status === "approved" && <a href={recipeHref(note.recipe.id)}>Open it</a>}{" "}
-          {note.status !== "pending" && (
-            <button type="button" className="link-button" onClick={() => apply(note.recipe, "pending")}>
-              Undo
-            </button>
-          )}
-        </p>
-      )}
-
       {result.state === "loading" && <p className="loading">Loading the review queue…</p>}
       {result.state === "error" && (
         <div className="notice" role="alert">
-          <p className="error">{result.error.message}</p>
+          <p className="error">Couldn't load the review queue: {result.error.message}</p>
           <button type="button" className="button secondary" onClick={result.reload}>
             Try again
           </button>
@@ -95,52 +104,108 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
         </p>
       )}
       {result.state === "ready" &&
-        result.data.items.map((recipe) => (
-          <article className={`review-item ${recipe.review_status ?? ""}`} key={recipe.id} aria-labelledby={`review-${recipe.id}`}>
-            <header className="review-head">
-              <RecipeHeader recipe={recipe} as="h2" headingId={`review-${recipe.id}`} />
-              <p className="reason">
-                <strong>Held back because </strong>
-                {recipe.review_reason}.
-              </p>
-              <FactTiles recipe={recipe} />
-            </header>
-            <div className="review-columns">
-              <section>
-                <div className="section-head">
-                  <h3>Ingredients</h3>
-                  <ParsedToggle checked={showParsed} onChange={setShowParsed} />
+        result.data.items.map((recipe) => {
+          const d = decided[recipe.id];
+          const error = errors[recipe.id];
+          const title = recipe.title ?? "Untitled recipe";
+          if (d) {
+            return (
+              <div className={`decided ${d.status}`} id={`decided-${recipe.id}`} tabIndex={-1} role="status" key={recipe.id}>
+                <p>
+                  {DONE[d.status]} “{title}”.
+                </p>
+                <div className="decided-actions">
+                  {d.status === "approved" && <a href={recipeHref(recipe.id)}>Open it</a>}
+                  <button
+                    type="button"
+                    className="link-button"
+                    disabled={busy !== null}
+                    onClick={() => apply(recipe, d.was, d.status)}
+                  >
+                    Undo
+                  </button>
                 </div>
-                <IngredientList ingredients={recipe.ingredients} showParsed={showParsed} />
-              </section>
-              <section>
-                <h3>Steps</h3>
-                <Steps steps={recipe.steps} />
-              </section>
-            </div>
-            <div className="actions">
-              {recipe.review_status !== "approved" && (
-                <button type="button" className="button approve" disabled={busy !== null} onClick={() => apply(recipe, "approved")}>
-                  <Check size={20} strokeWidth={2.5} aria-hidden="true" />
-                  Approve
-                </button>
+                {error && (
+                  <p className="error" role="alert">
+                    {error}
+                  </p>
+                )}
+              </div>
+            );
+          }
+          return (
+            <article
+              className={`review-item ${status}`}
+              id={`card-${recipe.id}`}
+              tabIndex={-1}
+              key={recipe.id}
+              aria-labelledby={`review-${recipe.id}`}
+            >
+              <header className="review-head">
+                <RecipeHeader recipe={recipe} as="h2" headingId={`review-${recipe.id}`} />
+                <p className="reason">
+                  <strong>Held back because </strong>
+                  {recipe.review_reason}.
+                </p>
+                <FactTiles recipe={recipe} />
+              </header>
+              <div className="review-columns">
+                <section>
+                  <div className="section-head">
+                    <h3>Ingredients</h3>
+                    <ParsedToggle checked={showParsed} onChange={setShowParsed} />
+                  </div>
+                  <IngredientList ingredients={recipe.ingredients} showParsed={showParsed} />
+                </section>
+                <section>
+                  <h3>Steps</h3>
+                  <Steps steps={recipe.steps} />
+                </section>
+              </div>
+              {error && (
+                <p className="status-note error" role="alert">
+                  {error}
+                </p>
               )}
-              {recipe.review_status !== "rejected" && (
-                <button type="button" className="button reject" disabled={busy !== null} onClick={() => apply(recipe, "rejected")}>
-                  <Ban size={20} strokeWidth={2.25} aria-hidden="true" />
-                  Reject
-                </button>
-              )}
-              {recipe.review_status !== "pending" && (
-                <button type="button" className="button secondary" disabled={busy !== null} onClick={() => apply(recipe, "pending")}>
-                  <Undo2 size={20} strokeWidth={2.25} aria-hidden="true" />
-                  Move back to waiting
-                </button>
-              )}
-              <ReelLink href={recipe.reel_url}>Check it against the reel</ReelLink>
-            </div>
-          </article>
-        ))}
+              <div className="actions">
+                {status !== "approved" && (
+                  <button
+                    type="button"
+                    className="button approve"
+                    disabled={busy !== null}
+                    onClick={() => apply(recipe, "approved", status)}
+                  >
+                    <Check size={20} strokeWidth={2.5} aria-hidden="true" />
+                    Approve
+                  </button>
+                )}
+                {status !== "rejected" && (
+                  <button
+                    type="button"
+                    className="button reject"
+                    disabled={busy !== null}
+                    onClick={() => apply(recipe, "rejected", status)}
+                  >
+                    <Ban size={20} strokeWidth={2.25} aria-hidden="true" />
+                    Reject
+                  </button>
+                )}
+                {status !== "pending" && (
+                  <button
+                    type="button"
+                    className="button secondary"
+                    disabled={busy !== null}
+                    onClick={() => apply(recipe, "pending", status)}
+                  >
+                    <Undo2 size={20} strokeWidth={2.25} aria-hidden="true" />
+                    Move back to waiting
+                  </button>
+                )}
+                <ReelLink href={recipe.reel_url}>Check it against the reel</ReelLink>
+              </div>
+            </article>
+          );
+        })}
     </>
   );
 }

@@ -29,7 +29,7 @@ test("lists waiting recipes with the reason they were held back", async () => {
   expect(screen.queryByRole("heading", { name: "Noodles" })).not.toBeInTheDocument();
 });
 
-test("approving sends the decision, removes it from the queue and updates the count", async () => {
+test("approving sends the decision, leaves a confirmation in its place and updates the count", async () => {
   goTo("#/review");
   const fetchMock = fakeApi(queue());
   render(<App />);
@@ -44,6 +44,9 @@ test("approving sends the decision, removes it from the queue and updates the co
   expect([String(post[0]), post[1]!.body]).toEqual(["/api/review/1", JSON.stringify({ status: "approved" })]);
   expect(await screen.findByLabelText(", 1 waiting")).toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: "Pork Ragu" })).not.toBeInTheDocument();
+  // The confirmation takes the card's place, and focus moves to it
+  expect(screen.getByRole("status")).toHaveFocus();
+  expect(screen.getByRole("article", { name: "Smoothie" })).toBeInTheDocument();
 });
 
 test("a decision can be undone", async () => {
@@ -54,8 +57,25 @@ test("a decision can be undone", async () => {
   await userEvent.click(within(item("Smoothie")).getByRole("button", { name: "Reject" }));
   expect(await screen.findByRole("status")).toHaveTextContent("Rejected “Smoothie”.");
   await userEvent.click(screen.getByRole("button", { name: "Undo" }));
-  expect(await screen.findByText(/Moved back to waiting “Smoothie”/)).toBeInTheDocument();
-  expect(await screen.findByRole("heading", { name: "Smoothie" })).toBeInTheDocument();
+  // Back to waiting on the waiting tab: the full card returns where it was, with focus
+  const smoothie = await screen.findByRole("article", { name: "Smoothie" });
+  expect(smoothie).toHaveFocus();
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
+});
+
+test("moving a decided recipe back can be undone", async () => {
+  const recipes = queue();
+  recipes[0].review_status = "approved";
+  goTo("#/review?status=approved");
+  const fetchMock = fakeApi(recipes);
+  render(<App />);
+  const ragu = await screen.findByRole("article", { name: "Pork Ragu" });
+  await userEvent.click(within(ragu).getByRole("button", { name: "Move back to waiting" }));
+  expect(await screen.findByRole("status")).toHaveTextContent("Moved back to waiting “Pork Ragu”.");
+  await userEvent.click(screen.getByRole("button", { name: "Undo" }));
+  expect(await screen.findByRole("article", { name: "Pork Ragu" })).toHaveFocus();
+  const posts = fetchMock.mock.calls.filter(([, init]) => init?.method === "POST").map(([, init]) => init!.body);
+  expect(posts).toEqual([JSON.stringify({ status: "pending" }), JSON.stringify({ status: "approved" })]);
 });
 
 test("decided recipes are listed by tab and can be moved back", async () => {
@@ -90,6 +110,7 @@ test("a failed decision is reported and nothing is removed", async () => {
       : real(input, init),
   );
   await userEvent.click(within(item("Pork Ragu")).getByRole("button", { name: "Approve" }));
-  expect(await screen.findByRole("alert")).toHaveTextContent("recipe 1 wasn't flagged");
+  // Reported on the card itself, not at the top of the page
+  expect(await within(item("Pork Ragu")).findByRole("alert")).toHaveTextContent("recipe 1 wasn't flagged");
   expect(screen.getByRole("heading", { name: "Pork Ragu" })).toBeInTheDocument();
 });
