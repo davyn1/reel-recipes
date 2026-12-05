@@ -158,7 +158,7 @@ function Cooking({ recipe, step }: { recipe: Recipe; step: number }) {
       )}
 
       {total > 0 && !finished && (
-        <>
+        <div className="cook-dock">
           <details className="cook-all">
             <summary>All ingredients ({recipe.ingredients.length})</summary>
             <AllIngredients recipe={recipe} />
@@ -173,7 +173,7 @@ function Cooking({ recipe, step }: { recipe: Recipe; step: number }) {
               <ChevronRight size={24} strokeWidth={2.5} aria-hidden="true" />
             </button>
           </footer>
-        </>
+        </div>
       )}
     </div>
   );

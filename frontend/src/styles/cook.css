@@ -205,11 +205,31 @@
   font-weight: 400;
 }
 
+/* The dock: "All ingredients" rides with Back/Next at the bottom, so on a phone it is always in
+   reach instead of sitting behind the sticky bar. */
+.cook-dock {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.cook-dock .cook-controls {
+  position: static;
+  border-top: 0;
+}
+
 .cook-all {
   width: 100%;
   max-width: 52rem;
   margin: 0 auto;
-  padding: 0 var(--gutter) 0.75rem;
+  padding: 0.25rem var(--gutter) 0;
+}
+
+.cook-all[open] .cook-ingredients {
+  max-height: 45dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .cook-all summary {
