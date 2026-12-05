@@ -36,7 +36,7 @@ Picked with the UI UX Pro Max library. Its "Recipe & Cooking App" row recommends
 
 - **Warm and quiet.** Cream ground, white cards, terracotta only where something can be done or where you are (buttons, links, the current tab, the current cook step).
 - **Soft depth, not borders.** Cards lift on soft warm shadows (`--shadow-sm`, `--shadow`, `--shadow-lift` on hover); dividers inside cards are 1px `--border`.
-- **Missing is visible.** Anything Muse didn't state is a dashed, empty card or chip saying "Not stated". An amount stays blank only when a note like "to taste" or "garnish" explains it.
+- **Missing is visible.** Anything Muse didn't state is a dashed, empty card or chip saying "Not stated". An amount stays a blank cell, with no dashed frame, only when a note like "to taste" or "garnish" explains it, so a real gap always stands out. Times keep each number with its unit ("1 hr" / "45 min", never "45" / "min").
 - **Readable at arm's length.** Body 17px, cook steps up to 38px, 44px+ touch targets, Back/Next in a sticky bottom bar.
 - **Decisions have their own colours.** Green only for Approve or an approved reason, red only for Reject, a rejected reason and errors.
 
@@ -49,7 +49,7 @@ Picked with the UI UX Pro Max library. Its "Recipe & Cooking App" row recommends
 - **Ingredient list:** amounts in a fixed column of terracotta-wash chips, item and note beside them.
 - **Steps:** terracotta numbered circles.
 - **Buttons:** primary terracotta, secondary white outlined, approve green, reject red outline that fills on hover; 12px corners, 200ms transitions, slight press scale.
-- **Cook mode:** cream full screen, title in Playfair terracotta, round step markers (outlined to do, wash with a check when done, filled terracotta for the current step), the step in large Karla, the step's ingredients on white cards.
+- **Cook mode:** cream full screen, title in Playfair terracotta, numbered round step markers that wrap onto a second row on long recipes (outlined to do, terracotta wash when done, filled terracotta for the current step), the step in large Karla, the step's ingredients on white cards; "All ingredients" docked with Back/Next so it is always in reach; the finished screen stacks Start again over Back to recipe.
 - **Review:** each held-back recipe on a large card; the reason in a dashed muted box until decided, then green or red wash; status tabs as a pill segmented control.
 
 ## Accessibility floor
