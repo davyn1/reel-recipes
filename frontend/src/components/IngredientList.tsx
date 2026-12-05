@@ -14,7 +14,7 @@ function Parsed({ ingredient: i }: { ingredient: Ingredient }) {
 }
 
 // Notes that make a missing amount expected (the importer's excusing notes): "to taste" salt has
-// no amount to state, so its tile stays quietly empty instead of saying "Not stated".
+// no amount to state, so its cell stays blank (no dashed frame) instead of saying "Not stated".
 const EXCUSED = /\b(to taste|optional|to serve|for serving|garnish)\b/i;
 
 /** The amount tile: Muse's amount as written, or an empty, unglazed tile when it gave none. */
@@ -23,7 +23,7 @@ export function AmountTile({ ingredient }: { ingredient: Ingredient }) {
   if (amount) return <span className="amount">{amount}</span>;
   if (ingredient.notes && EXCUSED.test(ingredient.notes)) {
     return (
-      <span className="amount empty-tile">
+      <span className="amount excused">
         <span className="visually-hidden">No amount given</span>
       </span>
     );

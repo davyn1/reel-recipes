@@ -166,6 +166,12 @@
   background: transparent;
 }
 
+/* Excused ("to taste", "garnish"): a blank cell, not the dashed "missing" frame, so a real gap
+   still stands out. The cell keeps the amount column lined up. */
+.amount.excused {
+  background: transparent;
+}
+
 .amount.not-stated {
   display: grid;
   place-items: center;
