@@ -78,6 +78,16 @@ test("moving a decided recipe back can be undone", async () => {
   expect(posts).toEqual([JSON.stringify({ status: "pending" }), JSON.stringify({ status: "approved" })]);
 });
 
+test("show parsed values applies to one recipe at a time", async () => {
+  goTo("#/review");
+  fakeApi(queue());
+  render(<App />);
+  const ragu = await screen.findByRole("article", { name: "Pork Ragu" });
+  await userEvent.click(within(ragu).getByRole("checkbox", { name: "Show parsed values" }));
+  expect(within(ragu).getByRole("checkbox", { name: "Show parsed values" })).toBeChecked();
+  expect(within(item("Smoothie")).getByRole("checkbox", { name: "Show parsed values" })).not.toBeChecked();
+});
+
 test("decided recipes are listed by tab and can be moved back", async () => {
   const recipes = queue();
   recipes[0].review_status = "approved";

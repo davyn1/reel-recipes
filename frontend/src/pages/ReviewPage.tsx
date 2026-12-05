@@ -34,13 +34,14 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
   // confirmation is where you acted, not at the top of a long page.
   const [decided, setDecided] = useState<Record<number, Decided>>({});
   const [errors, setErrors] = useState<Record<number, string>>({});
-  const [showParsed, setShowParsed] = useState(false);
+  const [parsed, setParsed] = useState<Record<number, boolean>>({});
   const [busy, setBusy] = useState<number | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
 
   useEffect(() => {
     setDecided({});
     setErrors({});
+    setParsed({});
   }, [status]);
 
   // The button you pressed is gone once the card changes, so focus follows the card.
@@ -153,9 +154,12 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
                 <section>
                   <div className="section-head">
                     <h3>Ingredients</h3>
-                    <ParsedToggle checked={showParsed} onChange={setShowParsed} />
+                    <ParsedToggle
+                      checked={parsed[recipe.id] ?? false}
+                      onChange={(v) => setParsed((p) => ({ ...p, [recipe.id]: v }))}
+                    />
                   </div>
-                  <IngredientList ingredients={recipe.ingredients} showParsed={showParsed} />
+                  <IngredientList ingredients={recipe.ingredients} showParsed={parsed[recipe.id] ?? false} />
                 </section>
                 <section>
                   <h3>Steps</h3>
