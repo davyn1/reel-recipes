@@ -1,4 +1,4 @@
-import { Check, ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import { useEffect, useRef, type PointerEvent } from "react";
 
 import { getRecipe, type Recipe } from "../api";
@@ -105,7 +105,7 @@ function Cooking({ recipe, step }: { recipe: Recipe; step: number }) {
                     aria-label={`Step ${n}${state === "done" ? ", done" : ""}`}
                     onClick={() => go(n)}
                   >
-                    {state === "done" ? <Check size={16} strokeWidth={3} aria-hidden="true" /> : n}
+                    {n}
                   </button>
                 </li>
               );
