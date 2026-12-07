@@ -143,22 +143,22 @@
   color: var(--fg-muted);
 }
 
+/* Tags as Muse wrote them, as a quiet line of text. Not chips: a pill shape reads as something to
+   tap, and search covers titles and ingredients, not tags, so there is nothing for a tap to do. */
 .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  list-style: none;
   margin: 0.45rem 0 0;
   padding: 0;
+  list-style: none;
+  color: var(--fg-muted);
+  font-size: var(--step--1);
 }
 
 .tags li {
-  padding: 0.15rem 0.6rem;
-  border-radius: var(--pill);
-  background: var(--muted);
-  color: var(--fg-muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
+  display: inline;
+}
+
+.tags li:not(:last-child)::after {
+  content: ", ";
 }
 
 .pager {

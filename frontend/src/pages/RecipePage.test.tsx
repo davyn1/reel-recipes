@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import App from "../App";
@@ -29,7 +29,9 @@ test("shows the whole recipe with the original text", async () => {
   // Each fact on its own tile; what Muse didn't state says so instead of being left out or guessed.
   const facts = [...document.querySelectorAll(".fact-tiles > div")].map((d) => d.textContent);
   expect(facts).toEqual(["Serves4–6", "Prep1\u00a0hr", "CookNot stated"]);
-  expect(screen.getByText("Vietnamese")).toBeInTheDocument();
+  expect(within(screen.getByRole("list", { name: "Tags" })).getByText("Vietnamese")).toBeInTheDocument();
+  // Search doesn't cover tags, so a tag is text, not something to tap
+  expect(screen.queryByRole("link", { name: "Vietnamese" })).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Open the reel" })).toHaveAttribute("href", "https://www.instagram.com/reel/FAKE9/");
   expect(screen.getByRole("link", { name: "Start cooking" })).toHaveAttribute("href", "#/recipe/9/cook");
   expect(ingredientRows()).toEqual(["1-2 lbsCubed beef", "No amount givenSaltto taste", "a knob knobButter"]);

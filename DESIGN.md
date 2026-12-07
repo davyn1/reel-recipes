@@ -44,7 +44,7 @@ Picked with the UI UX Pro Max library. Its "Recipe & Cooking App" row recommends
 
 - **Header:** sticky cream bar, brand in Playfair terracotta, nav as a pill segmented control (the current item is a white pill with a soft shadow); the review count is a small terracotta-wash pill.
 - **Search:** white rounded field with a soft shadow; focus turns the border terracotta with a 4px wash ring.
-- **Recipe card:** white, 12px corners, soft shadow, lifts 2px on hover; dish name in Playfair, byline, an ingredient-count pill, tag pills.
+- **Recipe card:** white, 12px corners, soft shadow, lifts 2px on hover; dish name in Playfair, byline, an ingredient-count pill, then the tags as one small muted line of text ("Noodles, Vegetarian"). Never tag pills: a pill reads as tappable, and search doesn't cover tags.
 - **Fact cards:** serves, prep, cook; value in Karla bold, scaled to the card so words never split.
 - **Ingredient list:** amounts in a fixed column of terracotta-wash chips, item and note beside them.
 - **Steps:** terracotta numbered circles.
