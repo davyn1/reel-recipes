@@ -4,6 +4,7 @@ import { useState } from "react";
 import { getRecipe, type Amount, type Recipe } from "../api";
 import IngredientList from "../components/IngredientList";
 import { formatMinutes, formatRange } from "../format";
+import { type ReviewField } from "../reviewFields";
 import { browseHref, cookHref, reviewHref } from "../routes";
 import { useLoad } from "../useLoad";
 
@@ -16,21 +17,37 @@ export function ParsedToggle({ checked, onChange }: { checked: boolean; onChange
   );
 }
 
-/** Serves, prep and cook, each on its own tile; an empty tile says what Muse didn't state. */
-export function FactTiles({ recipe }: { recipe: Recipe }) {
-  const facts: { label: string; value: string | null }[] = [
-    { label: "Serves", value: servings(recipe.servings) },
-    { label: "Prep", value: formatMinutes(recipe.prep_minutes) },
-    { label: "Cook", value: formatMinutes(recipe.cook_minutes) },
+/** What a review card points at: the reason it was held back is about this. */
+export function CheckThis() {
+  return (
+    <span className="check-this">
+      Check<span className="check-this-rest"> this</span>
+    </span>
+  );
+}
+
+/** Serves, prep and cook, each on its own tile; an empty tile says what Muse didn't state. On a
+    review card, a tile the reason is about says "Check this". */
+export function FactTiles({ recipe, flagged }: { recipe: Recipe; flagged?: Set<ReviewField> }) {
+  const facts: { field: ReviewField; label: string; value: string | null }[] = [
+    { field: "servings", label: "Serves", value: servings(recipe.servings) },
+    { field: "prep", label: "Prep", value: formatMinutes(recipe.prep_minutes) },
+    { field: "cook", label: "Cook", value: formatMinutes(recipe.cook_minutes) },
   ];
   return (
     <dl className="fact-tiles">
-      {facts.map((f) => (
-        <div key={f.label} className={f.value ? "fact" : "fact empty-tile"}>
-          <dt>{f.label}</dt>
-          <dd>{f.value ?? "Not stated"}</dd>
-        </div>
-      ))}
+      {facts.map((f) => {
+        const flag = flagged?.has(f.field);
+        return (
+          <div key={f.label} className={["fact", !f.value && "empty-tile", flag && "flagged"].filter(Boolean).join(" ")}>
+            <dt>{f.label}</dt>
+            <dd>
+              {f.value ?? "Not stated"}
+              {flag && <CheckThis />}
+            </dd>
+          </div>
+        );
+      })}
     </dl>
   );
 }

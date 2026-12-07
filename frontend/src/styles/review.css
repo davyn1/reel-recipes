@@ -164,6 +164,63 @@
   color: var(--destructive-ink);
 }
 
+/* "Check this": the part of the card the reason is about. A terracotta pill beside a section's
+   heading; on a fact tile, the tile takes the wash and an inset terracotta edge and the words sit
+   above the value. Text as well as colour, so it never relies on colour alone. */
+.check-this {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--pill);
+  background: var(--primary-wash);
+  color: var(--primary-hover);
+  font: 700 var(--step--1) / 1.4 var(--font);
+  white-space: nowrap;
+}
+
+.section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.review-columns section > .section-title {
+  margin-bottom: 0.75rem;
+}
+
+.fact.flagged {
+  background: var(--primary-wash);
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.fact.flagged dd {
+  display: flex;
+  flex-direction: column;
+}
+
+.fact.flagged .check-this {
+  order: -1;
+  margin-bottom: 0.2rem;
+  padding: 0;
+  background: none;
+  white-space: normal;
+}
+
+/* A tile too narrow for both words (a 320px phone) shows "Check"; screen readers still hear
+   "Check this". */
+@container (max-width: 5rem) {
+  .fact.flagged .check-this-rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 .review-columns {
   display: grid;
   grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);

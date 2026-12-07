@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 
 import { ApiError, decide, getReviewQueue, type Recipe, type ReviewStatus } from "../api";
 import IngredientList from "../components/IngredientList";
+import { reviewFields } from "../reviewFields";
 import { recipeHref, reviewHref } from "../routes";
 import { useLoad } from "../useLoad";
-import { FactTiles, ParsedToggle, ReelLink, RecipeHeader, Steps } from "./RecipePage";
+import { CheckThis, FactTiles, ParsedToggle, ReelLink, RecipeHeader, Steps } from "./RecipePage";
 
 const TABS: { status: ReviewStatus; label: string }[] = [
   { status: "pending", label: "Waiting" },
@@ -108,6 +109,7 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
         result.data.items.map((recipe) => {
           const d = decided[recipe.id];
           const error = errors[recipe.id];
+          const flagged = reviewFields(recipe.review_reason);
           const title = recipe.title ?? "Untitled recipe";
           if (d) {
             return (
@@ -148,12 +150,15 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
                   <strong>Held back because </strong>
                   {recipe.review_reason}.
                 </p>
-                <FactTiles recipe={recipe} />
+                <FactTiles recipe={recipe} flagged={flagged} />
               </header>
               <div className="review-columns">
-                <section>
+                <section className={flagged.has("ingredients") ? "flagged" : undefined}>
                   <div className="section-head">
-                    <h3>Ingredients</h3>
+                    <div className="section-title">
+                      <h3>Ingredients</h3>
+                      {flagged.has("ingredients") && <CheckThis />}
+                    </div>
                     <ParsedToggle
                       checked={parsed[recipe.id] ?? false}
                       onChange={(v) => setParsed((p) => ({ ...p, [recipe.id]: v }))}
@@ -161,8 +166,11 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
                   </div>
                   <IngredientList ingredients={recipe.ingredients} showParsed={parsed[recipe.id] ?? false} />
                 </section>
-                <section>
-                  <h3>Steps</h3>
+                <section className={flagged.has("steps") ? "flagged" : undefined}>
+                  <div className="section-title">
+                    <h3>Steps</h3>
+                    {flagged.has("steps") && <CheckThis />}
+                  </div>
                   <Steps steps={recipe.steps} />
                 </section>
               </div>

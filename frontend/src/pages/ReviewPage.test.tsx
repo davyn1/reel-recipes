@@ -34,6 +34,30 @@ test("lists waiting recipes with the reason they were held back", async () => {
   expect(order[0].compareDocumentPosition(order[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 
+test("the part of the card a reason is about says Check this", async () => {
+  const recipes = queue();
+  recipes.push(
+    fakeRecipe(4, "Stew", {
+      review_status: "pending",
+      review_reason: "servings couldn't be read as a number or range",
+      servings: { text: "a crowd", min: null, max: null },
+    }),
+  );
+  goTo("#/review");
+  fakeApi(recipes);
+  render(<App />);
+  await screen.findByRole("heading", { name: "Stew" });
+  // Each marker reads "Check this" in full (in a narrow tile, " this" is only visually hidden)
+  const marks = (title: string) =>
+    [...item(title).querySelectorAll(".check-this")].map((m) => {
+      expect(m).toHaveTextContent(/^Check this$/);
+      return m.closest(".section-title, .fact")!.textContent!.replace("Check this", "");
+    });
+  expect(marks("Pork Ragu")).toEqual(["Ingredients"]);
+  expect(marks("Smoothie")).toEqual(["Ingredients", "Steps"]);
+  expect(marks("Stew")).toEqual(["Servesa crowd"]);
+});
+
 test("each decision button names the recipe it applies to", async () => {
   goTo("#/review");
   fakeApi(queue());
