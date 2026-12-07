@@ -335,28 +335,28 @@
   }
 }
 
-/* Small phones (narrow or short): the step's own ingredients must stay above the docked bar,
-   since they are there so a floury hand needn't scroll. Slightly smaller step text, and compact
-   ingredient rows. */
-@media (max-width: 22rem), (max-height: 42rem) {
-  .cook-main {
-    padding-top: 1.1rem;
-  }
-
-  .cook-text {
-    font-size: 1.375rem;
-    line-height: 1.3;
-  }
-
+/* Phones: the step's own ingredients must stay above the docked bar, since they are there so a
+   floury hand needn't scroll. One-line ingredient rows (amount and item; notes stay in "All
+   ingredients") and a slimmer bar. */
+@media (max-width: 30rem) {
   .cook-named {
     margin-top: 1rem;
   }
 
+  .cook-named ul {
+    gap: 4px;
+  }
+
+  /* Wide enough that "1 1/2 lb" and "Not stated" stay on one line; the item has room to spare. */
   .cook-named li {
-    grid-template-columns: 5.5rem 1fr;
+    grid-template-columns: 6.5rem 1fr;
     gap: 0.6rem;
-    min-height: 2.75rem;
-    padding: 0.3rem;
+    min-height: 2.5rem;
+    padding: 0.2rem;
+  }
+
+  .cook-named .amount {
+    padding-inline: 0.35rem;
   }
 
   .cook-named .amount,
@@ -365,7 +365,50 @@
   }
 
   .cook-named .cook-item .notes {
-    font-size: var(--step--1);
+    display: none;
+  }
+
+  .cook-all {
+    padding-top: 0;
+  }
+
+  .cook-controls {
+    padding-top: 0.5rem;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .cook-back,
+  .cook-next {
+    min-height: 3.25rem;
+  }
+}
+
+/* Small or short phones: on top of that, slightly smaller step text and tighter spacing. */
+@media (max-width: 22rem), (max-width: 30rem) and (max-height: 48rem), (max-height: 42rem) {
+  /* A long dish name keeps two lines here; the recipe page shows it whole. */
+  .cook-title h1 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .step-tiles {
+    padding-top: 0.6rem;
+  }
+
+  .cook-main {
+    padding-top: 0.85rem;
+  }
+
+  .cook-text {
+    font-size: 1.375rem;
+    line-height: 1.3;
+  }
+
+  .cook-named {
+    margin-top: 0.85rem;
   }
 }
 
