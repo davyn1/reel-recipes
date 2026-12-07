@@ -53,9 +53,16 @@
   hyphens: auto;
 }
 
+/* A fact Muse never gave: the dashed outline alone, no card, so it reads as a gap, not a value.
+   (".fact" sets a card background and shadow, so this has to restate the empty tile's.) */
+.fact.empty-tile {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* "Not stated" wraps onto two lines in the narrowest tiles rather than spilling out. */
 .fact.empty-tile dd {
   font-size: var(--step--1);
-  white-space: nowrap;
   font-weight: 600;
   color: var(--fg-muted);
 }

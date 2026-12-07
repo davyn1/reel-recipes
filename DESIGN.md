@@ -36,7 +36,7 @@ Picked with the UI UX Pro Max library. Its "Recipe & Cooking App" row recommends
 
 - **Warm and quiet.** Cream ground, white cards, terracotta only where something can be done or where you are (buttons, links, the current tab, the current cook step).
 - **Soft depth, not borders.** Cards lift on soft warm shadows (`--shadow-sm`, `--shadow`, `--shadow-lift` on hover); dividers inside cards are 1px `--border`.
-- **Missing is visible.** Anything Muse didn't state is a dashed, empty card or chip saying "Not stated". An amount stays a blank cell, with no dashed frame, only when a note like "to taste" or "garnish" explains it, so a real gap always stands out. Times keep each number with its unit ("1 hr" / "45 min", never "45" / "min").
+- **Missing is visible.** Anything Muse didn't state is a dashed, empty card or chip saying "Not stated": the outline only, no white fill or shadow, so it never reads as a value. An amount stays a blank cell, with no dashed frame, only when a note like "to taste" or "garnish" explains it, so a real gap always stands out. Times keep each number with its unit ("1 hr" / "45 min", never "45" / "min").
 - **Readable at arm's length.** Body 17px, cook steps up to 38px, 44px+ touch targets, Back/Next in a sticky bottom bar.
 - **Decisions have their own colours.** Green only for Approve or an approved reason, red only for Reject, a rejected reason and errors.
 
