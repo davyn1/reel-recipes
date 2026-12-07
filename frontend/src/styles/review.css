@@ -206,6 +206,13 @@
   }
 }
 
+/* The narrowest phones: the three status tabs still fit across the screen. */
+@media (max-width: 22rem) {
+  .status-tabs a {
+    padding: 0 0.6rem;
+  }
+}
+
 @media (max-width: 30rem) {
   .review-item {
     padding: 1.1rem;
