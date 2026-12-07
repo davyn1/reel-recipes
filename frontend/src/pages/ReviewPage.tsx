@@ -171,7 +171,9 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
                   {error}
                 </p>
               )}
-              {/* Check first, then decide: the reel link leads in reading and tab order alike. */}
+              {/* Check first, then decide: the reel link leads in reading and tab order alike. Each
+                  decision button is described by the dish name, so "Approve" never stands alone
+                  in a list of buttons. */}
               <div className="actions">
                 <ReelLink href={recipe.reel_url}>Check it against the reel</ReelLink>
                 <div className="decision">
@@ -179,6 +181,7 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
                     <button
                       type="button"
                       className="button approve"
+                      aria-describedby={`review-${recipe.id}`}
                       disabled={busy !== null}
                       onClick={() => apply(recipe, "approved", status)}
                     >
@@ -190,6 +193,7 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
                     <button
                       type="button"
                       className="button reject"
+                      aria-describedby={`review-${recipe.id}`}
                       disabled={busy !== null}
                       onClick={() => apply(recipe, "rejected", status)}
                     >
@@ -201,6 +205,7 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
                     <button
                       type="button"
                       className="button secondary"
+                      aria-describedby={`review-${recipe.id}`}
                       disabled={busy !== null}
                       onClick={() => apply(recipe, "pending", status)}
                     >

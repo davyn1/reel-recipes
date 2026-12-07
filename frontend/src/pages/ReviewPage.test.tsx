@@ -34,6 +34,17 @@ test("lists waiting recipes with the reason they were held back", async () => {
   expect(order[0].compareDocumentPosition(order[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 
+test("each decision button names the recipe it applies to", async () => {
+  goTo("#/review");
+  fakeApi(queue());
+  render(<App />);
+  await screen.findByRole("heading", { name: "Pork Ragu" });
+  for (const name of ["Approve", "Reject"]) {
+    expect(within(item("Pork Ragu")).getByRole("button", { name })).toHaveAccessibleDescription("Pork Ragu");
+    expect(within(item("Smoothie")).getByRole("button", { name })).toHaveAccessibleDescription("Smoothie");
+  }
+});
+
 test("approving sends the decision, leaves a confirmation in its place and updates the count", async () => {
   goTo("#/review");
   const fetchMock = fakeApi(queue());
