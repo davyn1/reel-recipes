@@ -35,6 +35,13 @@
   container-type: inline-size;
 }
 
+/* The narrowest phones: a little more room inside each of the three tiles. */
+@media (max-width: 22rem) {
+  .fact {
+    padding-inline: 0.6rem;
+  }
+}
+
 .fact dt {
   margin-top: 0.1rem;
   color: var(--fg-muted);
@@ -44,8 +51,9 @@
 
 .fact dd {
   margin: 0;
-  /* Shrinks in a narrow card so a value like "12 cookies" keeps its words whole. */
-  font-size: min(var(--step-1), 22cqi);
+  /* Shrinks in a narrow card so a value like "12 cookies" keeps its words whole, but never below
+     the small text size: at 320px it wraps onto a second line instead. */
+  font-size: clamp(var(--step--1), 22cqi, var(--step-1));
   font-weight: 700;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
