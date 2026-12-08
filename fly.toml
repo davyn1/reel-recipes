@@ -2,7 +2,7 @@
 # Data lives on the "recipes_data" volume, mounted at /data, so it survives deploys and restarts.
 # Password (set once, never committed): fly secrets set REEL_RECIPES_PASSWORD=...
 
-app = "reel-recipes"
+app = "yums-recipes"
 primary_region = "sjc"
 
 [build]

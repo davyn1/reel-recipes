@@ -45,7 +45,7 @@ To use the app on your phone anywhere, with your PC off, it runs on Fly.io (`fly
 Once, from the repo root (`fly auth login` first, if needed):
 
 ```
-fly apps create reel-recipes
+fly apps create yums-recipes
 fly volumes create recipes_data --region sjc --size 1
 fly secrets set REEL_RECIPES_PASSWORD="<a long password, 12+ characters>"
 fly deploy
@@ -56,7 +56,7 @@ Your database never goes into the image (`.dockerignore` leaves out `data/` and 
 ```
 fly ssh sftp put data/reel-recipes.db /data/upload.db
 fly ssh console -C "mv /data/upload.db /data/reel-recipes.db"
-fly apps restart reel-recipes
+fly apps restart yums-recipes
 ```
 
 After that, the hosted copy holds your review decisions. To import a new export, fetch it first (`fly ssh sftp get /data/reel-recipes.db data/reel-recipes.db`), import locally, then upload it again as above, so decisions made on your phone aren't overwritten. Deploy code changes with `fly deploy`.
