@@ -1,0 +1,86 @@
+"""The hosted app (Fly.io): the API and the built frontend on one port, behind a password.
+
+    uvicorn app.hosted:app --host 0.0.0.0 --port 8080
+
+The API in app.main has no login, so this wraps it instead of changing it. Every request needs
+HTTP Basic auth with the password in REEL_RECIPES_PASSWORD (any username). The browser asks
+once and remembers it. Only /api/health stays open, for Fly's health checks. Without a password
+of at least MIN_PASSWORD_LENGTH characters the server refuses to start, so it never runs open.
+"""
+
+import base64
+import binascii
+import os
+import secrets
+from pathlib import Path
+
+from starlette.responses import PlainTextResponse
+from starlette.staticfiles import StaticFiles
+from starlette.types import ASGIApp, Receive, Scope, Send
+
+from app.config import PROJECT_DIR
+from app.main import app as api_app
+
+MIN_PASSWORD_LENGTH = 12
+OPEN_PATHS = {"/api/health"}
+
+
+def _password_from(headers: list[tuple[bytes, bytes]]) -> str | None:
+    for name, value in headers:
+        if name.lower() == b"authorization":
+            scheme, _, encoded = value.decode("latin-1").partition(" ")
+            if scheme.lower() != "basic":
+                return None
+            try:
+                decoded = base64.b64decode(encoded.strip(), validate=True).decode("utf-8")
+            except (binascii.Error, UnicodeDecodeError):
+                return None
+            return decoded.partition(":")[2]
+    return None
+
+
+def create_app(password: str | None, dist_dir: Path) -> ASGIApp:
+    if not password or len(password) < MIN_PASSWORD_LENGTH:
+        raise RuntimeError(
+            f"Set REEL_RECIPES_PASSWORD to at least {MIN_PASSWORD_LENGTH} characters: "
+            "the hosted app has no other protection."
+        )
+    if not (dist_dir / "index.html").is_file():
+        raise RuntimeError(f"No built frontend in {dist_dir}: run `npm run build` in frontend/.")
+
+    expected = password.encode("utf-8")
+    frontend = StaticFiles(directory=dist_dir, html=True)
+    refused = PlainTextResponse(
+        "Password needed.",
+        status_code=401,
+        headers={"WWW-Authenticate": 'Basic realm="reel-recipes", charset="UTF-8"'},
+    )
+
+    async def hosted(scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "lifespan":
+            await api_app(scope, receive, send)
+            return
+        path = scope.get("path", "")
+        if path not in OPEN_PATHS:
+            given = _password_from(scope.get("headers", []))
+            if given is None or not secrets.compare_digest(given.encode("utf-8"), expected):
+                await refused(scope, receive, send)
+                return
+        if path == "/api" or path.startswith("/api/"):
+            await api_app(scope, receive, send)
+        else:
+            await frontend(scope, receive, send)
+
+    return hosted
+
+
+def _app_from_env() -> ASGIApp:
+    dist = Path(os.getenv("REEL_RECIPES_FRONTEND_DIST", PROJECT_DIR / "frontend" / "dist"))
+    return create_app(os.getenv("REEL_RECIPES_PASSWORD"), dist)
+
+
+def __getattr__(name: str) -> ASGIApp:
+    # Built on first use (by uvicorn), so importing this module in tests needs no environment.
+    if name == "app":
+        return _app_from_env()
+    raise AttributeError(name)

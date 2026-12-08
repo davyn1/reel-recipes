@@ -67,6 +67,9 @@ npm run typecheck && npm test && npm run build
 .venv/Scripts/python -m app.importer.run
 .venv/Scripts/python -m app.review [approve|reject|pending ID ...]
 
+# hosted on Fly.io (from the repo root): password in the REEL_RECIPES_PASSWORD secret; setup in README
+fly deploy
+
 # accuracy check (from backend/): copies to verify in data/verified/, then the score
 .venv/Scripts/python -m app.accuracy init --all
 .venv/Scripts/python -m app.accuracy report

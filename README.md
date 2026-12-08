@@ -38,6 +38,29 @@ npm run dev
 
 Open http://localhost:5173. The web app talks to the backend on port 8000. Frontend checks: `npm run typecheck`, `npm test`, `npm run build`.
 
+## Hosting it (Fly.io)
+
+To use the app on your phone anywhere, with your PC off, it runs on Fly.io (`fly.toml`, `Dockerfile`). FastAPI serves the API and the built frontend on one port (`backend/app/hosted.py`), behind a password: the browser asks once and remembers it. The API itself has no login, so the hosted app refuses to start without one. It sleeps when idle and wakes on the next visit in a second or two.
+
+Once, from the repo root (`fly auth login` first, if needed):
+
+```
+fly apps create reel-recipes
+fly volumes create recipes_data --region sjc --size 1
+fly secrets set REEL_RECIPES_PASSWORD="<a long password, 12+ characters>"
+fly deploy
+```
+
+Your database never goes into the image (`.dockerignore` leaves out `data/` and every `.db`); upload it to the volume separately, then restart so the app opens the new file:
+
+```
+fly ssh sftp put data/reel-recipes.db /data/upload.db
+fly ssh console -C "mv /data/upload.db /data/reel-recipes.db"
+fly apps restart reel-recipes
+```
+
+After that, the hosted copy holds your review decisions. To import a new export, fetch it first (`fly ssh sftp get /data/reel-recipes.db data/reel-recipes.db`), import locally, then upload it again as above, so decisions made on your phone aren't overwritten. Deploy code changes with `fly deploy`.
+
 ## Your data
 
 Put real Muse exports in `data/` (gitignored), then from `backend/`:

@@ -9,6 +9,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 - **Backend:** Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, SQLite, Pydantic (`backend/requirements.txt`)
 - **Frontend:** React 18, TypeScript, Vite, Vitest with Testing Library; Playfair Display and Karla (variable) self-hosted with Fontsource; lucide icons (`frontend/package.json`)
 - **CI:** GitHub Actions, no secrets needed
+- **Hosting:** Fly.io, one machine that sleeps when idle, SQLite on a volume (`fly.toml`, `Dockerfile`)
 
 ## Features
 
@@ -55,6 +56,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 | Area | Files |
 |---|---|
 | API health check | `backend/tests/test_health.py` |
+| Hosted app: every path but the health check refused without the right password (malformed and wrong credentials too), the password opens the API and frontend, refuses to start without a 12+ character password or a built frontend | `backend/tests/test_hosted.py` |
 | Browse: only imported and approved recipes, summary fields, pagination without gaps or repeats, bad paging refused | `backend/tests/test_api_browse.py`, API fixture in `backend/tests/conftest.py` (a fresh database holding the fake sample) |
 | Search: title and ingredient matches regardless of case and punctuation, partial words, accents, pending and rejected recipes never found, LIKE wildcards treated literally, paging | `backend/tests/test_api_search.py` |
 | Recipe view: every field, ranges and unknown values as stored, pending/rejected recipes 404, approved recipes show their review, bad ids | `backend/tests/test_api_recipe.py` |
@@ -90,8 +92,13 @@ Tests use fake fixture data only.
 
 `.github/workflows/ci.yml` runs on every push and pull request, with no secrets: the backend tests (Python 3.12), and the frontend typecheck, tests and production build (Node 22, installed from the lockfile). It uses the v7 releases of `actions/checkout`, `setup-python` and `setup-node`, which run on Node 24.
 
+## Hosting
+
+The app runs on Fly.io so it works on a phone anywhere (setup in the README). `backend/app/hosted.py` serves the API (`app.main`, unchanged) and the built frontend on one port, and asks for HTTP Basic auth with the password in the `REEL_RECIPES_PASSWORD` secret (any username) on every request except `/api/health`, which Fly's health checks use. It refuses to start without a password of at least 12 characters, or without a built frontend. The `Dockerfile` builds the frontend (Node 22) and the server (Python 3.12) remotely; the database lives on the `recipes_data` volume at `/data`, uploaded separately, so it survives deploys. Tests: `backend/tests/test_hosted.py` (everything but the health check refused without the right password, malformed credentials refused, the password opens the API and frontend, refusing to start without a password or build).
+
 ## Safeguards for personal data
 
 - `data/` (exports, the database and hand-verified recipes), `.env` and SQLite files are gitignored (`.gitignore`).
+- They are also kept out of the Fly build (`.dockerignore`); the hosted database is uploaded straight to its volume and sits behind the password.
 - A pre-commit hook refuses commits that stage any of them (`.githooks/pre-commit`; enable with `git config core.hooksPath .githooks`).
 - Demos and screenshots run on made-up recipes with fake creators: `backend/.venv/Scripts/python demo/serve.py` rebuilds a gitignored `demo/demo.db` from `demo/demo_export.json` and serves the API on port 8000, with held-back recipes in every review state.

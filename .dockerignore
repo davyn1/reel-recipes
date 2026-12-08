@@ -1,0 +1,19 @@
+# Nothing personal goes to Fly's builder: the real database is uploaded to the volume separately.
+.git
+.claude
+.githooks
+.impeccable
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+backend/tests
+data
+demo
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+.env
+.env.*
