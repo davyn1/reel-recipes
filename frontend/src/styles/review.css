@@ -167,9 +167,9 @@
 /* "Check this": the part of the card the reason is about. A terracotta pill beside a section's
    heading; on a fact tile, the tile takes the wash and an inset terracotta edge and the words sit
    above the value. Text as well as colour, so it never relies on colour alone. */
+/* Inline-block, not inline-flex: as a flex item, the " this" span would lose its leading space. */
 .check-this {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
   padding: 0.1rem 0.6rem;
   border-radius: var(--pill);
   background: var(--primary-wash);
