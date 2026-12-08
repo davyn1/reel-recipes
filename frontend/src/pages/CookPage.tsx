@@ -119,7 +119,7 @@ function Cooking({ recipe, step }: { recipe: Recipe; step: number }) {
           <NoSteps recipe={recipe} />
         ) : finished ? (
           <div className="cook-step">
-            <p className="cook-text">All {total} steps done. Enjoy it.</p>
+            <p className="cook-text">{total === 1 ? "That was the only step." : `All ${total} steps done.`} Enjoy it.</p>
           </div>
         ) : (
           <div className="cook-step" key={current}>

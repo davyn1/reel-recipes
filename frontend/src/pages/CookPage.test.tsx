@@ -67,6 +67,14 @@ test("arrow keys step through", async () => {
   expect(await screen.findByText("Step 1 of 3")).toBeInTheDocument();
 });
 
+test("a one-step recipe finishes without counting steps", async () => {
+  goTo("#/recipe/4/cook");
+  fakeApi([fakeRecipe(4, "Peanut Sauce", { steps: ["Whisk everything together."] })]);
+  render(<App />);
+  await userEvent.click(await screen.findByRole("button", { name: "Finish" }));
+  expect(await screen.findByText("That was the only step. Enjoy it.")).toBeInTheDocument();
+});
+
 test("finishing the last step says so and leads back to the recipe", async () => {
   goTo("#/recipe/4/cook?step=3");
   fakeApi([noodles()]);
