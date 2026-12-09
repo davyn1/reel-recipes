@@ -8,7 +8,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 
 - **Backend:** Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, SQLite, Pydantic (`backend/requirements.txt`)
 - **Frontend:** React 18, TypeScript, Vite, Vitest with Testing Library; Playfair Display and Karla (variable) self-hosted with Fontsource; lucide icons (`frontend/package.json`)
-- **CI:** GitHub Actions, no secrets needed
+- **CI:** GitHub Actions; tests need no secrets, the deploy uses a Fly deploy token
 - **Hosting:** Fly.io, one machine that sleeps when idle, SQLite on a volume (`fly.toml`, `Dockerfile`)
 
 ## Features
@@ -90,11 +90,11 @@ Tests use fake fixture data only.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every push and pull request, with no secrets: the backend tests (Python 3.12), and the frontend typecheck, tests and production build (Node 22, installed from the lockfile). It uses the v7 releases of `actions/checkout`, `setup-python` and `setup-node`, which run on Node 24.
+`.github/workflows/ci.yml` runs on every push and pull request, with no secrets: the backend tests (Python 3.12), and the frontend typecheck, tests and production build (Node 22, installed from the lockfile). On a push to `main`, once both pass, a deploy job runs `flyctl deploy --remote-only` (the `superfly/flyctl-actions/setup-flyctl` action, pinned by commit) with the `FLY_API_TOKEN` repository secret, a deploy token for `yums-recipes` only. Pull requests never reach it. Deploys are never cancelled halfway: runs on `main` aren't cancelled by newer pushes, and deploys queue one at a time. It uses the v7 releases of `actions/checkout`, `setup-python` and `setup-node`, which run on Node 24.
 
 ## Hosting
 
-The app runs on Fly.io so it works on a phone anywhere (setup in the README). `backend/app/hosted.py` serves the API (`app.main`, unchanged) and the built frontend on one port, and asks for HTTP Basic auth with the password in the `REEL_RECIPES_PASSWORD` secret (any username) on every request except `/api/health`, which Fly's health checks use. It refuses to start without a password of at least 12 characters, or without a built frontend. The `Dockerfile` builds the frontend (Node 22) and the server (Python 3.12) remotely; the database lives on the `recipes_data` volume at `/data`, uploaded separately, so it survives deploys. Tests: `backend/tests/test_hosted.py` (everything but the health check refused without the right password, malformed credentials refused, the password opens the API and frontend, refusing to start without a password or build).
+The app runs on Fly.io as `yums-recipes` (https://yums-recipes.fly.dev) so it works on a phone anywhere (setup in the README). CI deploys every push to `main` that passes its checks; deploys run on GitHub's and Fly's servers because Avast's HTTPS scanning on the owner's PC breaks `fly deploy` from there. `backend/app/hosted.py` serves the API (`app.main`, unchanged) and the built frontend on one port, and asks for HTTP Basic auth with the password in the `REEL_RECIPES_PASSWORD` secret (any username) on every request except `/api/health`, which Fly's health checks use. It refuses to start without a password of at least 12 characters, or without a built frontend. The `Dockerfile` builds the frontend (Node 22) and the server (Python 3.12) remotely; the database lives on the `recipes_data` volume at `/data`, uploaded separately, so it survives deploys. Tests: `backend/tests/test_hosted.py` (everything but the health check refused without the right password, malformed credentials refused, the password opens the API and frontend, refusing to start without a password or build).
 
 ## Safeguards for personal data
 

@@ -1,5 +1,5 @@
 # Runs the backend tests and the frontend typecheck, tests and build on every push and pull
-# request. Needs no secrets.
+# request, then deploys main to Fly.io once both pass. Only the deploy job uses a secret.
 name: CI
 
 on:
@@ -9,10 +9,11 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same branch makes an older, still-running check pointless.
+# A newer push to the same branch makes an older, still-running check pointless, except on
+# main, where cancelling could stop a deploy halfway.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   backend:
@@ -48,3 +49,22 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # Builds and deploys on Fly's servers, never from a PC (antivirus HTTPS scanning breaks it).
+  # FLY_API_TOKEN is a deploy token for yums-recipes only, set as a repository secret; pull
+  # requests (and forks of this public repo) never reach this job, so they never see it.
+  deploy:
+    name: Deploy to Fly.io
+    needs: [backend, frontend]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Never cancel a deploy halfway; a newer push waits for it, then deploys itself.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1  # v1.6
+      - run: flyctl deploy --remote-only --ha=false
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

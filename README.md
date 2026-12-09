@@ -47,9 +47,11 @@ Once, from the repo root (`fly auth login` first, if needed):
 ```
 fly apps create yums-recipes
 fly volumes create recipes_data --region sjc --size 1
-fly secrets set REEL_RECIPES_PASSWORD="<a long password, 12+ characters>"
-fly deploy
+fly secrets set REEL_RECIPES_PASSWORD="<a long password, 12+ characters>" --stage
+fly tokens create deploy --app yums-recipes --expiry 8760h | gh secret set FLY_API_TOKEN
 ```
+
+From then on, every push to `main` deploys itself once CI passes (`.github/workflows/ci.yml`). The deploy token lasts a year; renew it with the last command. `fly deploy` from your own PC also works, unless antivirus HTTPS scanning gets in the way.
 
 Your database never goes into the image (`.dockerignore` leaves out `data/` and every `.db`); upload it to the volume separately, then restart so the app opens the new file:
 
@@ -59,7 +61,7 @@ fly ssh console -C "mv /data/upload.db /data/reel-recipes.db"
 fly apps restart yums-recipes
 ```
 
-After that, the hosted copy holds your review decisions. To import a new export, fetch it first (`fly ssh sftp get /data/reel-recipes.db data/reel-recipes.db`), import locally, then upload it again as above, so decisions made on your phone aren't overwritten. Deploy code changes with `fly deploy`.
+After that, the hosted copy holds your review decisions. To import a new export, fetch it first (`fly ssh sftp get /data/reel-recipes.db data/reel-recipes.db`), import locally, then upload it again as above, so decisions made on your phone aren't overwritten.
 
 ## Your data
 
