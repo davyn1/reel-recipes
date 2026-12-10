@@ -1,8 +1,8 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import App from "../App";
-import { fakeApi, fakeRecipe, goTo, ingredient } from "../test/fakeApi";
+import { fakeApi, fakeRecipe, goTo, ingredient, requestedUrls } from "../test/fakeApi";
 
 const beef = () =>
   fakeRecipe(9, "Shaking Beef", {
@@ -92,4 +92,54 @@ test("an amount Muse didn't give says so, unless a note like 'to taste' explains
     "No amount givenWhite pepperto taste",
     "No amount givenScallionsto serve",
   ]);
+});
+
+const REEL = "https://www.instagram.com/reel/FAKESHARED/";
+
+test("links the other recipes from the same reel, and only those", async () => {
+  goTo("#/recipe/2");
+  // Past the first page of 100, so the lookup has to page through everything
+  const filler = Array.from({ length: 120 }, (_, i) => fakeRecipe(100 + i, `Filler ${i}`));
+  const requests = fakeApi([
+    fakeRecipe(2, "Sheet-Pan Chicken", { reel_url: REEL }),
+    fakeRecipe(3, "Sticky Glaze", { reel_url: REEL }),
+    fakeRecipe(4, "Pickled Onions", { reel_url: REEL }),
+    fakeRecipe(5, "Held-Back Slaw", { reel_url: REEL, review_status: "pending" }), // not in the collection
+    ...filler,
+    fakeRecipe(300, "Last Page Crumble", { reel_url: REEL }),
+  ]);
+  render(<App />);
+  const line = await screen.findByText(/Also in this reel/);
+  expect(within(line).getAllByRole("link").map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+    ["Sticky Glaze", "#/recipe/3"],
+    ["Pickled Onions", "#/recipe/4"],
+    ["Last Page Crumble", "#/recipe/300"],
+  ]);
+  expect(line).toHaveTextContent("Also in this reel: Sticky Glaze, Pickled Onions, Last Page Crumble");
+  expect(requestedUrls(requests)).toContain("/api/recipes?page=2&page_size=100");
+});
+
+test("a recipe alone in its reel shows no same-reel line", async () => {
+  goTo("#/recipe/9");
+  fakeApi([beef(), fakeRecipe(10, "Other Dish")]);
+  render(<App />);
+  await screen.findByRole("heading", { level: 1, name: "Shaking Beef" });
+  await waitFor(() => expect(screen.queryByText("Loading recipe…")).not.toBeInTheDocument());
+  expect(screen.queryByText(/Also in this reel/)).not.toBeInTheDocument();
+});
+
+test("a failed same-reel lookup leaves the recipe as it is", async () => {
+  goTo("#/recipe/2");
+  const fetchMock = fakeApi([fakeRecipe(2, "Sheet-Pan Chicken", { reel_url: REEL }), fakeRecipe(3, "Sticky Glaze", { reel_url: REEL })]);
+  const real = fetchMock.getMockImplementation()!;
+  fetchMock.mockImplementation((input, init) =>
+    String(input).startsWith("/api/recipes?")
+      ? Promise.resolve(new Response("{}", { status: 500 }))
+      : real(input, init),
+  );
+  render(<App />);
+  expect(await screen.findByRole("heading", { level: 1, name: "Sheet-Pan Chicken" })).toBeInTheDocument();
+  await waitFor(() => expect(fetchMock.mock.calls.some(([u]) => String(u).startsWith("/api/recipes?"))).toBe(true));
+  expect(screen.queryByText(/Also in this reel/)).not.toBeInTheDocument();
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });

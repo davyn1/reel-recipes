@@ -91,6 +91,18 @@
   font-size: var(--step-1);
 }
 
+/* Other recipes from the same reel: a sentence of links, each tall enough to tap while cooking. */
+.same-reel {
+  margin: 0.5rem 0 0;
+  text-wrap: pretty;
+}
+
+.same-reel a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-weight: 700;
+}
+
 .recipe-head .tags {
   margin-top: 0.75rem;
 }

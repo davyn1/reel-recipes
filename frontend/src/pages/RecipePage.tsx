@@ -1,11 +1,11 @@
 import { CookingPot, ExternalLink } from "lucide-react";
 import { useState } from "react";
 
-import { getRecipe, type Amount, type Recipe } from "../api";
+import { getRecipe, recipesFromReel, type Amount, type Recipe } from "../api";
 import IngredientList from "../components/IngredientList";
 import { formatMinutes, formatRange } from "../format";
 import { type ReviewField } from "../reviewFields";
-import { browseHref, cookHref, reviewHref } from "../routes";
+import { browseHref, cookHref, recipeHref, reviewHref } from "../routes";
 import { useLoad } from "../useLoad";
 
 export function ParsedToggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
@@ -86,6 +86,24 @@ export function ReelLink({ href, children = "Open the reel" }: { href: string; c
   );
 }
 
+/** Links to the other recipes from this reel, which often belong together (a dish and its glaze).
+    Shows nothing while loading, when there are none, or if the lookup fails: it's extra. */
+function SameReel({ recipe }: { recipe: Recipe }) {
+  const others = useLoad((signal) => recipesFromReel(recipe.reel_url, recipe.id, signal), [recipe.reel_url, recipe.id]);
+  if (others.state !== "ready" || others.data.length === 0) return null;
+  return (
+    <p className="same-reel">
+      Also in this reel:{" "}
+      {others.data.map((r, i) => (
+        <span key={r.id}>
+          {i > 0 && ", "}
+          <a href={recipeHref(r.id)}>{r.title ?? "Untitled recipe"}</a>
+        </span>
+      ))}
+    </p>
+  );
+}
+
 export function NotInCollection() {
   return (
     <div className="notice">
@@ -130,6 +148,7 @@ export default function RecipePage({ id }: { id: number }) {
           )}
           <ReelLink href={recipe.reel_url} />
         </div>
+        <SameReel recipe={recipe} />
         {recipe.tags.length > 0 && (
           <ul className="tags" aria-label="Tags">
             {recipe.tags.map((t) => (

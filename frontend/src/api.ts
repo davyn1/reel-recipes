@@ -102,6 +102,18 @@ export function listRecipes(params: { q?: string; page?: number; pageSize?: numb
   return request<Page>(`/api/recipes${qs ? `?${qs}` : ""}`, { signal });
 }
 
+/** The other recipes from the same reel (a dish and its sauce, say), by title. The API has no
+    filter for this, so it pages through the whole collection and matches on the reel URL. */
+export async function recipesFromReel(reelUrl: string, exceptId: number, signal?: AbortSignal) {
+  const found: RecipeSummary[] = [];
+  for (let page = 1, pages = 1; page <= pages; page++) {
+    const result = await listRecipes({ page, pageSize: 100 }, signal);
+    found.push(...result.items.filter((r) => r.reel_url === reelUrl && r.id !== exceptId));
+    pages = result.pages;
+  }
+  return found;
+}
+
 export function getRecipe(id: number, signal?: AbortSignal) {
   return request<Recipe>(`/api/recipes/${id}`, { signal });
 }
