@@ -91,7 +91,7 @@ Tests use fake fixture data only.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every push and pull request, with no secrets: the backend tests (Python 3.12), and the frontend typecheck, tests and production build (Node 22, installed from the lockfile). On a push to `main`, once both pass, a deploy job runs `flyctl deploy --remote-only` (the `superfly/flyctl-actions/setup-flyctl` action, pinned by commit) with the `FLY_API_TOKEN` repository secret, a deploy token for `yums-recipes` only. Pull requests never reach it. Deploys are never cancelled halfway: runs on `main` aren't cancelled by newer pushes, and deploys queue one at a time. It uses the v7 releases of `actions/checkout`, `setup-python` and `setup-node`, which run on Node 24.
+`.github/workflows/ci.yml` runs on every push and pull request, with no secrets: the backend tests (Python 3.12), the frontend typecheck, tests and production build (Node 22, installed from the lockfile), and a build of the Docker image Fly deploys (with the demo's build arg; layers cached between runs). On a push to `main`, once all three pass, a deploy job runs `flyctl deploy --remote-only` (the `superfly/flyctl-actions/setup-flyctl` action, pinned by commit) with the `FLY_API_TOKEN` repository secret, a deploy token for `yums-recipes` only. Pull requests never reach it. A second job deploys the public demo the same way (`flyctl deploy --config fly.demo.toml`) with `FLY_DEMO_API_TOKEN`, a deploy token for `yums-recipes-demo` only, and skips when that secret isn't set. Deploys are never cancelled halfway: runs on `main` aren't cancelled by newer pushes, and deploys queue one at a time. It uses the v7 releases of `actions/checkout`, `setup-python` and `setup-node`, which run on Node 24.
 
 ## Hosting
 

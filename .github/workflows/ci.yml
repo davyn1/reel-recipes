@@ -1,5 +1,6 @@
-# Runs the backend tests and the frontend typecheck, tests and build on every push and pull
-# request, then deploys main to Fly.io once both pass. Only the deploy job uses a secret.
+# Runs the backend tests, the frontend typecheck, tests and build, and a build of the Docker image
+# Fly deploys, on every push and pull request. When all pass on main, it deploys the private app
+# and the public demo to Fly.io. Only the deploy jobs use secrets.
 name: CI
 
 on:
@@ -50,12 +51,28 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      # The same Dockerfile Fly builds (with the demo's build arg, the one that differs), so a
+      # broken image shows up here instead of during a deploy. Layers are cached between runs.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+          build-args: VITE_DEMO=true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
   # Builds and deploys on Fly's servers, never from a PC (antivirus HTTPS scanning breaks it).
   # FLY_API_TOKEN is a deploy token for yums-recipes only, set as a repository secret; pull
   # requests (and forks of this public repo) never reach this job, so they never see it.
   deploy:
     name: Deploy to Fly.io
-    needs: [backend, frontend]
+    needs: [backend, frontend, docker]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # Never cancel a deploy halfway; a newer push waits for it, then deploys itself.
@@ -68,3 +85,26 @@ jobs:
       - run: flyctl deploy --remote-only --ha=false
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+  # The public demo (fly.demo.toml): made-up recipes, no password. FLY_DEMO_API_TOKEN is a deploy
+  # token for yums-recipes-demo only; without it (in a fork, say) the job skips.
+  deploy-demo:
+    name: Deploy the public demo
+    needs: [backend, frontend, docker]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-demo
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1  # v1.6
+      - name: flyctl deploy (demo)
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_DEMO_API_TOKEN }}
+        run: |
+          if [ -z "$FLY_API_TOKEN" ]; then
+            echo "FLY_DEMO_API_TOKEN isn't set; skipping the demo deploy."
+            exit 0
+          fi
+          flyctl deploy --config fly.demo.toml --remote-only --ha=false
