@@ -11,9 +11,9 @@ frontend/dist
 backend/tests
 data
 demo
-*.db
-*.db-journal
-*.sqlite
-*.sqlite3
-.env
-.env.*
+**/*.db
+**/*.db-journal
+**/*.sqlite
+**/*.sqlite3
+**/.env
+**/.env.*
