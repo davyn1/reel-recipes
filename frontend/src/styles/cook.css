@@ -337,7 +337,7 @@
 
 /* Phones: the step's own ingredients must stay above the docked bar, since they are there so a
    floury hand needn't scroll. One-line ingredient rows (amount and item; notes stay in "All
-   ingredients") and a slimmer bar. */
+   ingredients", except one that explains a blank amount) and a slimmer bar. */
 @media (max-width: 30rem) {
   .cook-named {
     margin-top: 1rem;
@@ -366,6 +366,12 @@
 
   .cook-named .cook-item .notes {
     display: none;
+  }
+
+  /* Except a note that explains a blank amount ("salt to taste"): without it, the empty tile
+     reads as missing. These notes are short, so the row stays on one line. */
+  .cook-named li.excused .cook-item .notes {
+    display: inline;
   }
 
   .cook-all {

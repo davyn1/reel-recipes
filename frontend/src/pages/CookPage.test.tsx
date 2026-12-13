@@ -37,6 +37,8 @@ test("shows the ingredients the step names, with amounts, and an empty tile wher
   const named = await screen.findByRole("region", { name: "Ingredients in this step" });
   const rows = within(named).getAllByRole("listitem").map((li) => li.textContent);
   expect(rows).toEqual(["2 tbspSoy sauce", "No amount givenSalt to taste"]);
+  // Phones hide notes to keep rows on one line, but not one that explains a blank amount
+  expect(within(named).getAllByRole("listitem").map((li) => li.classList.contains("excused"))).toEqual([false, true]);
 });
 
 test("next, back, and tapping a tile move between steps without adding history", async () => {

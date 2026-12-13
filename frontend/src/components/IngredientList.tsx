@@ -17,11 +17,16 @@ function Parsed({ ingredient: i }: { ingredient: Ingredient }) {
 // no amount to state, so its cell stays blank (no dashed frame) instead of saying "Not stated".
 const EXCUSED = /\b(to taste|optional|to serve|for serving|garnish)\b/i;
 
+/** No amount, and a note that says why ("to taste"): the note is what explains the blank tile. */
+export function isExcused(ingredient: Ingredient): boolean {
+  return !amountText(ingredient) && !!ingredient.notes && EXCUSED.test(ingredient.notes);
+}
+
 /** The amount tile: Muse's amount as written, or an empty, unglazed tile when it gave none. */
 export function AmountTile({ ingredient }: { ingredient: Ingredient }) {
   const amount = amountText(ingredient);
   if (amount) return <span className="amount">{amount}</span>;
-  if (ingredient.notes && EXCUSED.test(ingredient.notes)) {
+  if (isExcused(ingredient)) {
     return (
       <span className="amount excused">
         <span className="visually-hidden">No amount given</span>

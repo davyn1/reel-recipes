@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import { useEffect, useRef, type PointerEvent } from "react";
 
 import { getRecipe, type Recipe } from "../api";
-import { AmountTile } from "../components/IngredientList";
+import { AmountTile, isExcused } from "../components/IngredientList";
 import { ingredientsInStep } from "../format";
 import { cookHref, recipeHref, replaceRoute } from "../routes";
 import { useLoad } from "../useLoad";
@@ -131,7 +131,7 @@ function Cooking({ recipe, step }: { recipe: Recipe; step: number }) {
               <section className="cook-named" aria-label="Ingredients in this step">
                 <ul>
                   {named.map((i) => (
-                    <li key={i.position}>
+                    <li key={i.position} className={isExcused(i) ? "excused" : undefined}>
                       <AmountTile ingredient={i} />
                       <span className="cook-item">
                         {i.item}
