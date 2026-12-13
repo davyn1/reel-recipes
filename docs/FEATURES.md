@@ -57,6 +57,7 @@ A searchable recipe app built from saved Instagram recipe reels, exported as JSO
 |---|---|
 | API health check | `backend/tests/test_health.py` |
 | Hosted app: every path but the health check refused without the right password (malformed and wrong credentials too), the password opens the API and frontend, refuses to start without a 12+ character password or a built frontend | `backend/tests/test_hosted.py` |
+| Public demo: the reset fills every review state with made-up creators only, a second reset undoes visitors' decisions without duplicating anything, no password needed, a restart starts from the sample again, refuses a database that isn't a demo one | `backend/tests/test_demo.py` |
 | Browse: only imported and approved recipes, summary fields, pagination without gaps or repeats, bad paging refused | `backend/tests/test_api_browse.py`, API fixture in `backend/tests/conftest.py` (a fresh database holding the fake sample) |
 | Search: title and ingredient matches regardless of case and punctuation, partial words, accents, pending and rejected recipes never found, LIKE wildcards treated literally, paging | `backend/tests/test_api_search.py` |
 | Recipe view: every field, ranges and unknown values as stored, pending/rejected recipes 404, approved recipes show their review, bad ids | `backend/tests/test_api_recipe.py` |
@@ -96,9 +97,13 @@ Tests use fake fixture data only.
 
 The app runs on Fly.io as `yums-recipes` (https://yums-recipes.fly.dev) so it works on a phone anywhere (setup in the README). CI deploys every push to `main` that passes its checks; deploys run on GitHub's and Fly's servers because Avast's HTTPS scanning on the owner's PC breaks `fly deploy` from there. `backend/app/hosted.py` serves the API (`app.main`, unchanged) and the built frontend on one port, and asks for HTTP Basic auth with the password in the `REEL_RECIPES_PASSWORD` secret (any username) on every request except `/api/health`, which Fly's health checks use. It refuses to start without a password of at least 12 characters, or without a built frontend. The `Dockerfile` builds the frontend (Node 22) and the server (Python 3.12) remotely; the database lives on the `recipes_data` volume at `/data`, uploaded separately, so it survives deploys. Tests: `backend/tests/test_hosted.py` (everything but the health check refused without the right password, malformed credentials refused, the password opens the API and frontend, refusing to start without a password or build).
 
+### Public demo
+
+A second Fly app, `yums-recipes-demo` (`fly.demo.toml`), runs the same image as a public demo with no password: `REEL_RECIPES_DEMO=true` (`backend/app/demo.py`) fills a throwaway database in `/tmp` with the made-up recipes in `demo/demo_export.json` (invented dishes by invented `demo_…` creators, fake reel links) and gives two held-back recipes decisions, so every review tab has something to show. It resets on every start (the machine sleeps when idle) and every 24 hours, in one transaction, so visitors can approve and reject freely. It refuses to start unless its database file has "demo" in its name, so a misconfigured demo can never empty a real database. The local demo server (`demo/serve.py`) uses the same reset. Tests: `backend/tests/test_demo.py`.
+
 ## Safeguards for personal data
 
 - `data/` (exports, the database and hand-verified recipes), `.env` and SQLite files are gitignored (`.gitignore`).
-- They are also kept out of the Fly build (`.dockerignore`); the hosted database is uploaded straight to its volume and sits behind the password.
+- They are also kept out of the Fly build (`.dockerignore`, in every folder); the hosted database is uploaded straight to its volume and sits behind the password. The only recipes in the image are the made-up demo ones.
 - A pre-commit hook refuses commits that stage any of them (`.githooks/pre-commit`; enable with `git config core.hooksPath .githooks`).
 - Demos and screenshots run on made-up recipes with fake creators: `backend/.venv/Scripts/python demo/serve.py` rebuilds a gitignored `demo/demo.db` from `demo/demo_export.json` and serves the API on port 8000, with held-back recipes in every review state.

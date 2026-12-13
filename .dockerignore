@@ -10,7 +10,8 @@
 frontend/dist
 backend/tests
 data
-demo
+# demo/: only the made-up sample goes in (for the public demo); **/*.db below keeps demo.db out
+demo/serve.py
 **/*.db
 **/*.db-journal
 **/*.sqlite

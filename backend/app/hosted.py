@@ -6,6 +6,9 @@ The API in app.main has no login, so this wraps it instead of changing it. Every
 HTTP Basic auth with the password in REEL_RECIPES_PASSWORD (any username). The browser asks
 once and remembers it. Only /api/health stays open, for Fly's health checks. Without a password
 of at least MIN_PASSWORD_LENGTH characters the server refuses to start, so it never runs open.
+
+The one exception is the public demo (REEL_RECIPES_DEMO=true, see app/demo.py): made-up recipes
+in a throwaway database, reset on start and every day, open to anyone with no password.
 """
 
 import base64
@@ -18,7 +21,9 @@ from starlette.responses import PlainTextResponse
 from starlette.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from app.config import PROJECT_DIR
+from app import demo
+from app.api.deps import get_engine
+from app.config import DB_PATH, PROJECT_DIR
 from app.main import app as api_app
 
 MIN_PASSWORD_LENGTH = 12
@@ -39,8 +44,19 @@ def _password_from(headers: list[tuple[bytes, bytes]]) -> str | None:
     return None
 
 
-def create_app(password: str | None, dist_dir: Path) -> ASGIApp:
-    if not password or len(password) < MIN_PASSWORD_LENGTH:
+def create_app(password: str | None, dist_dir: Path, *, public_demo: bool = False) -> ASGIApp:
+    """The hosted app. With `public_demo`, there is no password: only ever pass it for the demo's
+    own throwaway database, which it resets to the made-up sample here."""
+    if public_demo:
+        if "demo" not in DB_PATH.name:
+            raise RuntimeError(
+                f"The demo empties its database on start; {DB_PATH} doesn't look like a demo "
+                "database. Point REEL_RECIPES_DB at a file with 'demo' in its name."
+            )
+        engine = get_engine()
+        demo.reset(engine)
+        demo.reset_periodically(engine)
+    elif not password or len(password) < MIN_PASSWORD_LENGTH:
         raise RuntimeError(
             f"Set REEL_RECIPES_PASSWORD to at least {MIN_PASSWORD_LENGTH} characters: "
             "the hosted app has no other protection."
@@ -48,7 +64,7 @@ def create_app(password: str | None, dist_dir: Path) -> ASGIApp:
     if not (dist_dir / "index.html").is_file():
         raise RuntimeError(f"No built frontend in {dist_dir}: run `npm run build` in frontend/.")
 
-    expected = password.encode("utf-8")
+    expected = (password or "").encode("utf-8")
     frontend = StaticFiles(directory=dist_dir, html=True)
     refused = PlainTextResponse(
         "Password needed.",
@@ -61,7 +77,7 @@ def create_app(password: str | None, dist_dir: Path) -> ASGIApp:
             await api_app(scope, receive, send)
             return
         path = scope.get("path", "")
-        if path not in OPEN_PATHS:
+        if not public_demo and path not in OPEN_PATHS:
             given = _password_from(scope.get("headers", []))
             if given is None or not secrets.compare_digest(given.encode("utf-8"), expected):
                 await refused(scope, receive, send)
@@ -76,7 +92,7 @@ def create_app(password: str | None, dist_dir: Path) -> ASGIApp:
 
 def _app_from_env() -> ASGIApp:
     dist = Path(os.getenv("REEL_RECIPES_FRONTEND_DIST", PROJECT_DIR / "frontend" / "dist"))
-    return create_app(os.getenv("REEL_RECIPES_PASSWORD"), dist)
+    return create_app(os.getenv("REEL_RECIPES_PASSWORD"), dist, public_demo=demo.DEMO)
 
 
 def __getattr__(name: str) -> ASGIApp:

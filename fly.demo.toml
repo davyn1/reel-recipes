@@ -1,0 +1,33 @@
+# The public demo: made-up recipes by made-up creators, no password (see backend/app/demo.py).
+# CI deploys it after every passing push to main. No volume: the database lives in /tmp and is
+# rebuilt from demo/demo_export.json every time the machine starts (it sleeps when idle, so that's
+# often) and every 24 hours.
+
+app = "yums-recipes-demo"
+primary_region = "sjc"
+
+[build]
+  [build.args]
+    VITE_DEMO = "true"
+
+[env]
+  REEL_RECIPES_DEMO = "true"
+  REEL_RECIPES_DB = "/tmp/demo.db"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/api/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

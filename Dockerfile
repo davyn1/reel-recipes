@@ -1,8 +1,12 @@
-# The hosted app on Fly.io (fly.toml). Fly builds it remotely with `fly deploy`; Docker isn't
-# needed on this PC. .dockerignore keeps data/ and every database out of the build.
+# One image for both Fly apps: your private app (fly.toml) and the public demo (fly.demo.toml).
+# Fly builds it remotely; CI checks that it builds. .dockerignore keeps data/ and every database
+# out of the build: the only recipes inside are the made-up demo ones.
 
 # 1. Build the frontend.
 FROM node:22-slim AS web
+# "true" for the public demo: the app then says it's a demo of invented recipes.
+ARG VITE_DEMO=""
+ENV VITE_DEMO=$VITE_DEMO
 WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
@@ -19,6 +23,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/alembic.ini ./
 COPY backend/migrations ./migrations
 COPY backend/app ./app
+COPY demo/demo_export.json /app/demo/demo_export.json
 COPY --from=web /web/dist /app/frontend/dist
 EXPOSE 8080
 # Fly's proxy terminates https and forwards plain http.
