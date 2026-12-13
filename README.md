@@ -2,17 +2,53 @@
 
 [![CI](https://github.com/davyn1/reel-recipes/actions/workflows/ci.yml/badge.svg)](https://github.com/davyn1/reel-recipes/actions/workflows/ci.yml)
 
-A searchable recipe app built from saved Instagram recipe reels. Meta's Muse AI exports the reels as JSON. The app checks every record, imports the good ones, and sends incomplete ones to a review queue instead of guessing at what's missing.
+A searchable recipe app built from saved Instagram recipe reels, for cooking from a phone. Meta's Muse AI exports the reels as JSON. The app checks every record, imports the good ones, and sends incomplete ones to a review queue instead of guessing at what's missing.
 
-Status: version 1 works end to end on your own machine. See [docs/FEATURES.md](docs/FEATURES.md) for what works today.
+**Try the demo: https://yums-recipes-demo.fly.dev** (invented recipes by invented creators, no login; it resets every day, so approve and reject freely).
 
 ## Version 1
 
 - [x] Import a Muse export (safe to re-run: no duplicates)
 - [x] API: browse, search by title or ingredient, view a recipe, review queue with approve/reject
-- [x] Web app for all of the above
+- [x] Web app: browse and search, recipe view with a link to the reel, cook mode, review queue
+- [x] Public demo on Fly.io, deployed by CI from `main`
 
-With the server running, the API is described at http://localhost:8000/docs.
+See [docs/FEATURES.md](docs/FEATURES.md) for everything that works today, and its known limitations.
+
+## Screens
+
+All screenshots use the demo's invented recipes.
+
+| Browse | Search | Recipe |
+|---|---|---|
+| ![Browse: recipe cards with creator, ingredient count and tags](docs/screenshots/browse.png) | ![Search for "tomato": matches in titles and ingredients](docs/screenshots/search.png) | ![Recipe: serves, prep and cook tiles, Start cooking, Open the reel, and a link to the glaze from the same reel](docs/screenshots/recipe.png) |
+
+| Cook mode | Finished | Review |
+|---|---|---|
+| ![Cook mode: one step at large size, with the ingredients it names and their amounts](docs/screenshots/cook.png) | ![Finished: "All 5 steps done. Enjoy it." with Open the reel](docs/screenshots/cook-finished.png) | ![Review: why a recipe was held back, "Not stated" tiles, and "Check this" on what the reason is about](docs/screenshots/review.png) |
+
+On a laptop the recipe page puts ingredients and steps side by side:
+
+![Recipe page at desktop width](docs/screenshots/desktop-recipe.png)
+
+## How it works
+
+1. **Export.** Muse writes saved reels as JSON: title, creator, ingredients (item, quantity, unit, notes), steps, servings, times, tags. Its output is inconsistent, so nothing is trusted blindly.
+2. **Import** (`backend/app/importer/`). Every record is validated with Pydantic. Only records that aren't objects or have no reel link are rejected, with a reason. Everything else is kept as far as it can be read: quantities like `1 1/2` or `6-7` keep their text plus a parsed min/max, units are normalized from a table (tbs, tbsp, tablespoon → tbsp), and the original JSON is stored untouched for checking Muse's accuracy later. Missing values stay missing; nothing is invented. Re-importing never duplicates (reel link plus title).
+3. **Review.** A recipe with no ingredients, no steps, mostly missing quantities, or servings and times that can't be read is held back with a plain reason. It shows up in browse only once approved.
+4. **API** (`backend/app/api/`, FastAPI on SQLite). Browse (imported and approved recipes, paged), search by title or ingredient, one recipe in full, and the review queue with approve and reject. Schema changes go through Alembic migrations, so review decisions are never lost.
+5. **Web app** (`frontend/`, React and TypeScript). Hash routes, no router or state library. It talks only to the API above.
+
+## Design decisions
+
+- **Phone at the stove first.** Big type, 44px+ tap targets, and a cook mode that shows one step at a time with the ingredients that step names, Back and Next in thumb reach, and the screen kept awake.
+- **Missing is visible, never guessed.** A fact Muse didn't give shows as a dashed "Not stated" tile. An amount stays blank only when a note explains it ("to taste", "garnish").
+- **Warm Soft UI.** Cream ground, white cards with soft warm shadows, terracotta for actions; Playfair Display for dish names, Karla for reading. Picked with the UI UX Pro Max library after a first, cobalt "tile wall" look was rejected. Details in [DESIGN.md](DESIGN.md).
+- **Built and reviewed with the Impeccable design plugin**, including its finish review, with every flagged fix made.
+- **No Instagram branding.** The app links to the original reel and nothing more.
+- **Same reel, linked.** A reel often holds a dish plus its sauce as separate recipes; each links to the others.
+- **The API never changed for the UI.** The frontend works around what the API offers (for example, finding same-reel recipes by paging the list).
+- **Private by default.** Real exports and databases are gitignored, kept out of Docker builds, and blocked by a pre-commit hook. Tests, screenshots and the demo use invented data only.
 
 ## Stack
 
@@ -38,7 +74,16 @@ npm run dev
 
 Open http://localhost:5173. The web app talks to the backend on port 8000. Frontend checks: `npm run typecheck`, `npm test`, `npm run build`.
 
-## Hosting it (Fly.io)
+## Public demo (Fly.io)
+
+The demo is a second Fly app, `yums-recipes-demo` (`fly.demo.toml`), built from the same image with `REEL_RECIPES_DEMO=true`: no password, and a throwaway database refilled from `demo/demo_export.json` on every start and every 24 hours (`backend/app/demo.py`). CI deploys it after every passing push to `main`. Setup, once:
+
+```
+fly apps create yums-recipes-demo
+fly tokens create deploy --app yums-recipes-demo --expiry 8760h   # store as the FLY_DEMO_API_TOKEN repo secret
+```
+
+## Hosting it for yourself (Fly.io)
 
 To use the app on your phone anywhere, with your PC off, it runs on Fly.io (`fly.toml`, `Dockerfile`). FastAPI serves the API and the built frontend on one port (`backend/app/hosted.py`), behind a password: the browser asks once and remembers it. The API itself has no login, so the hosted app refuses to start without one. It sleeps when idle and wakes on the next visit in a second or two.
 
@@ -50,6 +95,8 @@ fly volumes create recipes_data --region sjc --size 1
 fly secrets set REEL_RECIPES_PASSWORD="<a long password, 12+ characters>" --stage
 fly tokens create deploy --app yums-recipes --expiry 8760h | gh secret set FLY_API_TOKEN
 ```
+
+In Windows PowerShell, piping one program into another changes the token on the way; pass it as a trimmed value instead: `$t = (fly tokens create deploy --app yums-recipes --expiry 8760h | Out-String).Trim(); gh secret set FLY_API_TOKEN --body $t`.
 
 From then on, every push to `main` deploys itself once CI passes (`.github/workflows/ci.yml`). The deploy token lasts a year; renew it with the last command. `fly deploy` from your own PC also works, unless antivirus HTTPS scanning gets in the way.
 
