@@ -143,6 +143,22 @@ code {
 
 /* Shell: a quiet cream header; the dish names carry the colour. */
 
+/* The public demo only: one quiet line above the band, scrolling away with the page. */
+.demo-note {
+  margin: 0;
+  padding: 0.5rem var(--gutter);
+  background: var(--primary-wash);
+  color: var(--primary-hover);
+  font-size: var(--step--1);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.demo-note a {
+  color: inherit;
+  font-weight: 700;
+}
+
 .band {
   position: sticky;
   top: 0;

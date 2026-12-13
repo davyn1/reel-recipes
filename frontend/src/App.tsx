@@ -22,6 +22,17 @@ function useRoute(): Route {
   return route;
 }
 
+const SOURCE_URL = "https://github.com/davyn1/reel-recipes";
+
+/** The public demo's one line of context: invented recipes, safe to try, where the code is. */
+function DemoNote() {
+  return (
+    <p className="demo-note">
+      A demo with invented recipes. Try anything: it resets every day. <a href={SOURCE_URL}>Source on GitHub</a>
+    </p>
+  );
+}
+
 export default function App() {
   const route = useRoute();
   const [waiting, setWaiting] = useState<number | null>(null);
@@ -57,6 +68,7 @@ export default function App() {
       >
         Skip to content
       </a>
+      {import.meta.env.VITE_DEMO === "true" && <DemoNote />}
       <header className="band">
         <div className="band-inner">
           <div className="band-top">
