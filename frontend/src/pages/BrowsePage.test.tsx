@@ -21,7 +21,7 @@ test("lists imported and approved recipes, never pending or rejected ones", asyn
   expect(titles()).toEqual(["Caprese Pasta", "Honey Chipotle Beef", "Pork Ragu"]);
   expect(screen.getByRole("link", { name: "Caprese Pasta" })).toHaveAttribute("href", "#/recipe/1");
   expect(screen.getAllByText("by fake_cook")).toHaveLength(3);
-  expect(screen.getAllByLabelText("1 ingredient")).toHaveLength(3);
+  expect([...document.querySelectorAll(".ingredient-count")].map((p) => p.textContent)).toEqual(["1 ingredient", "1 ingredient", "1 ingredient"]);
 });
 
 test("search waits for a pause in typing, then searches and puts the query in the URL", async () => {
@@ -81,4 +81,11 @@ test("the review link shows how many recipes are waiting", async () => {
   render(<App />);
   expect(await screen.findByRole("link", { name: "Review (1 waiting)" })).toBeInTheDocument();
   expect(document.querySelector(".count")).toHaveTextContent("1");
+});
+
+test("a recipe Muse found no ingredients for says so on its card", async () => {
+  fakeApi([fakeRecipe(1, "Mystery Soup", { ingredients: [] }), fakeRecipe(2, "Toast", { ingredients: [ingredient("Bread", "2", "slices"), ingredient("Butter", null, null)] })]);
+  render(<App />);
+  await screen.findByText("2 recipes");
+  expect([...document.querySelectorAll(".ingredient-count")].map((p) => p.textContent)).toEqual(["No ingredients", "2 ingredients"]);
 });

@@ -64,12 +64,15 @@ function Results({ q, page, data }: { q: string; page: number; data: Page }) {
               <a href={recipeHref(r.id)}>{r.title ?? "Untitled recipe"}</a>
             </h2>
             <p className="byline">{r.creator ? `by ${r.creator}` : "Creator not given"}</p>
-            <p
-              className={r.ingredient_count ? "ingredient-count" : "ingredient-count empty-tile"}
-              aria-label={plural(r.ingredient_count, "ingredient")}
-            >
-              <strong>{r.ingredient_count}</strong>
-              <span aria-hidden="true">{r.ingredient_count === 1 ? "item" : "items"}</span>
+            {/* Plain words, read the same by eye and screen reader: "7 ingredients" */}
+            <p className={r.ingredient_count ? "ingredient-count" : "ingredient-count empty-tile"}>
+              {r.ingredient_count ? (
+                <>
+                  <strong>{r.ingredient_count}</strong> {r.ingredient_count === 1 ? "ingredient" : "ingredients"}
+                </>
+              ) : (
+                "No ingredients"
+              )}
             </p>
             {r.tags.length > 0 && (
               <ul className="tags" aria-label="Tags">

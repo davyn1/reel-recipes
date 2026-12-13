@@ -117,25 +117,20 @@
 /* Ingredient count: a small pill under the byline. */
 .ingredient-count {
   justify-self: start;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.3rem;
+  display: inline-block; /* not inline-flex, which would drop the space in "7 ingredients" */
   margin-top: 0.35rem;
   padding: 0.2rem 0.65rem;
   border-radius: var(--pill);
   background: var(--primary-wash);
   color: var(--primary-hover);
   font-size: var(--step--1);
+  font-weight: 500;
   line-height: 1.4;
 }
 
 .ingredient-count strong {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-}
-
-.ingredient-count span {
-  font-weight: 500;
 }
 
 .ingredient-count.empty-tile {
