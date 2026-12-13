@@ -74,7 +74,7 @@ test("approving sends the decision, leaves a confirmation in its place and updat
   const fetchMock = fakeApi(queue());
   render(<App />);
   await screen.findByRole("heading", { name: "Pork Ragu" });
-  expect(await screen.findByLabelText(", 2 waiting")).toBeInTheDocument();
+  expect(await screen.findByRole("link", { name: "Review (2 waiting)" })).toBeInTheDocument();
 
   await userEvent.click(within(item("Pork Ragu")).getByRole("button", { name: "Approve" }));
 
@@ -82,7 +82,7 @@ test("approving sends the decision, leaves a confirmation in its place and updat
   expect(screen.getByRole("link", { name: "Open it" })).toHaveAttribute("href", "#/recipe/1");
   const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST")!;
   expect([String(post[0]), post[1]!.body]).toEqual(["/api/review/1", JSON.stringify({ status: "approved" })]);
-  expect(await screen.findByLabelText(", 1 waiting")).toBeInTheDocument();
+  expect(await screen.findByRole("link", { name: "Review (1 waiting)" })).toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: "Pork Ragu" })).not.toBeInTheDocument();
   // The confirmation takes the card's place, and focus moves to it
   expect(screen.getByRole("status")).toHaveFocus();

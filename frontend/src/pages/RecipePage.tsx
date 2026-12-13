@@ -6,7 +6,8 @@ import IngredientList from "../components/IngredientList";
 import { formatMinutes, formatRange } from "../format";
 import { type ReviewField } from "../reviewFields";
 import { browseHref, cookHref, recipeHref, reviewHref } from "../routes";
-import { useLoad } from "../useLoad";
+import { useLoad, type Load } from "../useLoad";
+import { useTitle } from "../useTitle";
 
 export function ParsedToggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -104,6 +105,13 @@ function SameReel({ recipe }: { recipe: Recipe }) {
   );
 }
 
+/** A recipe page's tab title: the dish once loaded, or what went wrong. */
+export function pageTitle(result: Load<Recipe>, ready: (r: Recipe) => string): string | null {
+  if (result.state === "ready") return ready(result.data);
+  if (result.state === "error") return result.error.status === 404 ? "Not in your collection" : "Couldn't load the recipe";
+  return null;
+}
+
 export function NotInCollection() {
   return (
     <div className="notice">
@@ -118,6 +126,7 @@ export function NotInCollection() {
 
 export default function RecipePage({ id }: { id: number }) {
   const result = useLoad((signal) => getRecipe(id, signal), [id]);
+  useTitle(pageTitle(result, (r) => r.title ?? "Untitled recipe"));
   const [showParsed, setShowParsed] = useState(false);
 
   if (result.state === "loading") return <p className="loading">Loading recipe…</p>;

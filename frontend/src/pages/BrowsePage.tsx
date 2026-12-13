@@ -2,11 +2,13 @@ import { listRecipes, type Page } from "../api";
 import { plural } from "../format";
 import { browseHref, recipeHref } from "../routes";
 import { useLoad } from "../useLoad";
+import { useTitle } from "../useTitle";
 
 export const PAGE_SIZE = 20;
 
 export default function BrowsePage({ q, page }: { q: string; page: number }) {
   const result = useLoad((signal) => listRecipes({ q, page, pageSize: PAGE_SIZE }, signal), [q, page]);
+  useTitle([q.trim() && `Recipes with “${q.trim()}”`, page > 1 && `page ${page}`].filter(Boolean).join(", ") || null);
 
   if (result.state === "error") {
     return (

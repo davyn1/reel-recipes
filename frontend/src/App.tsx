@@ -7,6 +7,7 @@ import BrowsePage from "./pages/BrowsePage";
 import CookPage from "./pages/CookPage";
 import RecipePage from "./pages/RecipePage";
 import ReviewPage from "./pages/ReviewPage";
+import { useTitle } from "./useTitle";
 
 function useRoute(): Route {
   const [route, setRoute] = useState(() => parseRoute(window.location.hash));
@@ -23,6 +24,18 @@ function useRoute(): Route {
 }
 
 const SOURCE_URL = "https://github.com/davyn1/reel-recipes";
+
+function NoPage() {
+  useTitle("No page here");
+  return (
+    <div className="notice">
+      <h1>No page here</h1>
+      <p>
+        <a href={browseHref("")}>Go to your recipes</a>
+      </p>
+    </div>
+  );
+}
 
 /** The public demo's one line of context: invented recipes, safe to try, where the code is. */
 function DemoNote() {
@@ -82,9 +95,13 @@ export default function App() {
               <a href={reviewHref()} aria-current={route.name === "review" ? "page" : undefined}>
                 Review
                 {waiting ? (
-                  <span className="count" aria-label={`, ${waiting} waiting`}>
-                    {waiting}
-                  </span>
+                  <>
+                    {/* The badge is for eyes; screen readers get the words, read as part of the link */}
+                    <span className="count" aria-hidden="true">
+                      {waiting}
+                    </span>
+                    <span className="visually-hidden"> ({waiting} waiting)</span>
+                  </>
                 ) : null}
               </a>
             </nav>
@@ -96,14 +113,7 @@ export default function App() {
         {route.name === "browse" && <BrowsePage q={route.q} page={route.page} />}
         {route.name === "recipe" && <RecipePage id={route.id} />}
         {route.name === "review" && <ReviewPage status={route.status} onDecided={refreshWaiting} />}
-        {route.name === "missing" && (
-          <div className="notice">
-            <h1>No page here</h1>
-            <p>
-              <a href={browseHref("")}>Go to your recipes</a>
-            </p>
-          </div>
-        )}
+        {route.name === "missing" && <NoPage />}
       </main>
     </>
   );

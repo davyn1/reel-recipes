@@ -79,5 +79,6 @@ test("a server that can't be reached is reported, with a retry", async () => {
 test("the review link shows how many recipes are waiting", async () => {
   fakeApi(recipes());
   render(<App />);
-  expect(await screen.findByLabelText(", 1 waiting")).toHaveTextContent("1");
+  expect(await screen.findByRole("link", { name: "Review (1 waiting)" })).toBeInTheDocument();
+  expect(document.querySelector(".count")).toHaveTextContent("1");
 });

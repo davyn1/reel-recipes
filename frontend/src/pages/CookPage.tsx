@@ -6,8 +6,9 @@ import { AmountTile, isExcused } from "../components/IngredientList";
 import { ingredientsInStep } from "../format";
 import { cookHref, recipeHref, replaceRoute } from "../routes";
 import { useLoad } from "../useLoad";
+import { useTitle } from "../useTitle";
 import { useWakeLock } from "../useWakeLock";
-import { NotInCollection, ReelLink } from "./RecipePage";
+import { NotInCollection, ReelLink, pageTitle } from "./RecipePage";
 
 const SWIPE_PX = 60;
 
@@ -16,6 +17,7 @@ const SWIPE_PX = 60;
  * leaves cook mode instead of walking back through every step. */
 export default function CookPage({ id, step }: { id: number; step: number }) {
   const result = useLoad((signal) => getRecipe(id, signal), [id]);
+  useTitle(pageTitle(result, (r) => `Cooking ${r.title ?? "an untitled recipe"}`));
 
   if (result.state === "loading") {
     return (

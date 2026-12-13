@@ -6,6 +6,7 @@ import IngredientList from "../components/IngredientList";
 import { reviewFields } from "../reviewFields";
 import { recipeHref, reviewHref } from "../routes";
 import { useLoad } from "../useLoad";
+import { useTitle } from "../useTitle";
 import { CheckThis, FactTiles, ParsedToggle, ReelLink, RecipeHeader, Steps } from "./RecipePage";
 
 const TABS: { status: ReviewStatus; label: string }[] = [
@@ -31,6 +32,7 @@ const without = <T,>(map: Record<number, T>, id: number) => {
 
 export default function ReviewPage({ status, onDecided }: { status: ReviewStatus; onDecided: () => void }) {
   const result = useLoad((signal) => getReviewQueue(status, signal), [status]);
+  useTitle(status === "pending" ? "Review" : `Review: ${status}`);
   // A decided recipe stays where it was, as a short row with Undo, until you change tabs: the
   // confirmation is where you acted, not at the top of a long page.
   const [decided, setDecided] = useState<Record<number, Decided>>({});
