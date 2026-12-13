@@ -151,6 +151,25 @@
   text-wrap: pretty;
 }
 
+/* The finished screen: a quiet ending in the heading voice, centred in the space the step used,
+   with the reel one tap away to compare the result. Start again and Back stay in the bar. */
+.cook-main:has(.cook-done) {
+  display: grid;
+  align-content: center;
+}
+
+.cook-done {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.cook-done .cook-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--primary-hover);
+}
+
 .cook-hint {
   margin-top: 0.75rem;
   color: var(--fg-muted);

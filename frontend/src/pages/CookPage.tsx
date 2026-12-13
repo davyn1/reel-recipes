@@ -7,7 +7,7 @@ import { ingredientsInStep } from "../format";
 import { cookHref, recipeHref, replaceRoute } from "../routes";
 import { useLoad } from "../useLoad";
 import { useWakeLock } from "../useWakeLock";
-import { NotInCollection } from "./RecipePage";
+import { NotInCollection, ReelLink } from "./RecipePage";
 
 const SWIPE_PX = 60;
 
@@ -118,8 +118,9 @@ function Cooking({ recipe, step }: { recipe: Recipe; step: number }) {
         {total === 0 ? (
           <NoSteps recipe={recipe} />
         ) : finished ? (
-          <div className="cook-step">
+          <div className="cook-step cook-done">
             <p className="cook-text">{total === 1 ? "That was the only step." : `All ${total} steps done.`} Enjoy it.</p>
+            <ReelLink href={recipe.reel_url} />
           </div>
         ) : (
           <div className="cook-step" key={current}>
