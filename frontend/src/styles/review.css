@@ -245,6 +245,18 @@
   border-top: 1px solid var(--border);
 }
 
+/* The reason again, in a few words, where the decision is made: its own line over the buttons. */
+.reason-short {
+  flex-basis: 100%;
+  margin: 0 0 0.15rem;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+
+.reason-short strong {
+  color: var(--fg);
+}
+
 /* The decision group sits apart from the check: on the right on wide screens, below it on phones. */
 .decision {
   display: flex;

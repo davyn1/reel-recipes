@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 import { ApiError, decide, getReviewQueue, type Recipe, type ReviewStatus } from "../api";
 import IngredientList from "../components/IngredientList";
-import { reviewFields } from "../reviewFields";
+import { reviewFields, shortReasons } from "../reviewFields";
 import { recipeHref, reviewHref } from "../routes";
 import { useLoad } from "../useLoad";
 import { useTitle } from "../useTitle";
@@ -112,6 +112,9 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
           const d = decided[recipe.id];
           const error = errors[recipe.id];
           const flagged = reviewFields(recipe.review_reason);
+          const short = shortReasons(recipe);
+          // Each decision button is described by the dish, then the short reason.
+          const describedBy = [`review-${recipe.id}`, short.length > 0 && `reason-${recipe.id}`].filter(Boolean).join(" ");
           const title = recipe.title ?? "Untitled recipe";
           if (d) {
             return (
@@ -185,13 +188,20 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
                   decision button is described by the dish name, so "Approve" never stands alone
                   in a list of buttons. */}
               <div className="actions">
+                {/* By the buttons the reason at the top has long scrolled away on a phone: repeat
+                    it in a few words where the decision is made. */}
+                {short.length > 0 && (
+                  <p className="reason-short" id={`reason-${recipe.id}`}>
+                    <strong>Held back:</strong> {short.join(", ")}
+                  </p>
+                )}
                 <ReelLink href={recipe.reel_url}>Check it against the reel</ReelLink>
                 <div className="decision">
                   {status !== "approved" && (
                     <button
                       type="button"
                       className="button approve"
-                      aria-describedby={`review-${recipe.id}`}
+                      aria-describedby={describedBy}
                       disabled={busy !== null}
                       onClick={() => apply(recipe, "approved", status)}
                     >
@@ -203,7 +213,7 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
                     <button
                       type="button"
                       className="button reject"
-                      aria-describedby={`review-${recipe.id}`}
+                      aria-describedby={describedBy}
                       disabled={busy !== null}
                       onClick={() => apply(recipe, "rejected", status)}
                     >
@@ -215,7 +225,7 @@ export default function ReviewPage({ status, onDecided }: { status: ReviewStatus
                     <button
                       type="button"
                       className="button secondary"
-                      aria-describedby={`review-${recipe.id}`}
+                      aria-describedby={describedBy}
                       disabled={busy !== null}
                       onClick={() => apply(recipe, "pending", status)}
                     >

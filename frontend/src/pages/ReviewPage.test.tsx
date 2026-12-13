@@ -2,12 +2,18 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import App from "../App";
-import { fakeApi, fakeRecipe, goTo, requestedUrls } from "../test/fakeApi";
+import { fakeApi, fakeRecipe, goTo, ingredient, requestedUrls } from "../test/fakeApi";
 
 const queue = () => [
   fakeRecipe(1, "Pork Ragu", {
     review_status: "pending",
     review_reason: "most ingredients have no quantity and no note excusing it (to taste, optional, to serve, garnish)",
+    ingredients: [
+      ingredient("Pork shoulder", null, null),
+      ingredient("Tomatoes", null, null),
+      ingredient("Salt", null, null, { notes: "to taste" }), // excused: not counted as missing
+      ingredient("Pappardelle", "400", "g"),
+    ],
   }),
   fakeRecipe(2, "Smoothie", { review_status: "pending", review_reason: "no ingredients; no steps", ingredients: [], steps: [] }),
   fakeRecipe(3, "Noodles"),
@@ -22,6 +28,9 @@ test("lists waiting recipes with the reason they were held back", async () => {
   expect(await screen.findByRole("heading", { name: "Pork Ragu" })).toBeInTheDocument();
   expect(within(item("Pork Ragu")).getByText(/most ingredients have no quantity/)).toBeInTheDocument();
   expect(within(item("Smoothie")).getByText(/no ingredients; no steps/)).toBeInTheDocument();
+  // Said again in a few words just above the decision, where a phone has scrolled the reason away
+  expect(within(item("Pork Ragu")).getByText("2 of 4 amounts missing", { exact: false })).toHaveClass("reason-short");
+  expect(within(item("Smoothie")).getByText(/no ingredients, no steps/)).toHaveClass("reason-short");
   expect(within(item("Pork Ragu")).getByRole("link", { name: "Check it against the reel" })).toHaveAttribute(
     "href",
     "https://www.instagram.com/reel/FAKE1/",
@@ -64,8 +73,12 @@ test("each decision button names the recipe it applies to", async () => {
   render(<App />);
   await screen.findByRole("heading", { name: "Pork Ragu" });
   for (const name of ["Approve", "Reject"]) {
-    expect(within(item("Pork Ragu")).getByRole("button", { name })).toHaveAccessibleDescription("Pork Ragu");
-    expect(within(item("Smoothie")).getByRole("button", { name })).toHaveAccessibleDescription("Smoothie");
+    expect(within(item("Pork Ragu")).getByRole("button", { name })).toHaveAccessibleDescription(
+      "Pork Ragu Held back: 2 of 4 amounts missing",
+    );
+    expect(within(item("Smoothie")).getByRole("button", { name })).toHaveAccessibleDescription(
+      "Smoothie Held back: no ingredients, no steps",
+    );
   }
 });
 
