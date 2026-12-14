@@ -61,3 +61,19 @@ export function ingredientsInStep<T extends { item_normalized: string | null }>(
   }
   return ingredients.filter((i) => found.has(i));
 }
+
+const singularPlural = (w: string) => [w, w.endsWith("s") && w.length > 3 ? w.slice(0, -1) : `${w}s`];
+
+/** The other recipes from the same reel that a step names ("brush with the gochujang glaze" names
+ * "Gochujang Glaze"): by their whole title, or by its last word ("the glaze"), which is usually
+ * what a reel calls its sauce or dressing. Short last words are too vague to count. */
+export function recipesInStep<T extends { title: string | null }>(step: string, recipes: T[]): T[] {
+  const text = words(step);
+  return recipes.filter((r) => {
+    const title = words(r.title ?? "").trim();
+    if (!title) return false;
+    if (text.includes(` ${title} `)) return true;
+    const last = title.split(" ").pop()!;
+    return last.length >= 4 && singularPlural(last).some((f) => text.includes(` ${f} `));
+  });
+}

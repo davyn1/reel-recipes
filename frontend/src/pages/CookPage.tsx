@@ -1,9 +1,9 @@
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import { useEffect, useRef, type PointerEvent } from "react";
 
-import { getRecipe, type Recipe } from "../api";
+import { getRecipe, recipesFromReel, type Recipe } from "../api";
 import { AmountTile, isExcused } from "../components/IngredientList";
-import { ingredientsInStep } from "../format";
+import { ingredientsInStep, recipesInStep } from "../format";
 import { cookHref, recipeHref, replaceRoute } from "../routes";
 import { useLoad } from "../useLoad";
 import { useTitle } from "../useTitle";
@@ -79,6 +79,10 @@ function Cooking({ recipe, step }: { recipe: Recipe; step: number }) {
   const title = recipe.title ?? "Untitled recipe";
   const text = recipe.steps[current - 1];
   const named = text ? ingredientsInStep(text, recipe.ingredients) : [];
+  // Other recipes from this reel that the step uses ("brush with the glaze"): one tap to see how
+  // to make it. Loaded once; if the lookup fails, the step simply shows no link.
+  const sameReel = useLoad((signal) => recipesFromReel(recipe.reel_url, recipe.id, signal), [recipe.reel_url, recipe.id]);
+  const usedHere = text && sameReel.state === "ready" ? recipesInStep(text, sameReel.data) : [];
 
   return (
     <div className="cook">
@@ -144,6 +148,17 @@ function Cooking({ recipe, step }: { recipe: Recipe; step: number }) {
                   ))}
                 </ul>
               </section>
+            )}
+            {usedHere.length > 0 && (
+              <p className="same-reel cook-same-reel">
+                Also in this reel:{" "}
+                {usedHere.map((r, i) => (
+                  <span key={r.id}>
+                    {i > 0 && ", "}
+                    <a href={recipeHref(r.id)}>{r.title ?? "Untitled recipe"}</a>
+                  </span>
+                ))}
+              </p>
             )}
           </div>
         )}

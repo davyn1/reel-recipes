@@ -48,6 +48,7 @@ Picked with the UI UX Pro Max library. Its "Recipe & Cooking App" row recommends
 - **Fact cards:** serves, prep, cook; value in Karla bold, scaled to the card so words never split.
 - **Demo note (public demo only):** one centred line in terracotta on the terracotta wash above the band, scrolling away with the page: "A demo with invented recipes. Try anything: it resets every day. Source on GitHub".
 - **Same-reel line:** under the recipe buttons, one sentence: "Also in this reel:" in body text, then the other dish names as bold terracotta links, each padded to a 44px+ tap height. A line, not cards or buttons, so it stays below Start cooking in weight.
+- **Same-reel line in cook mode:** the same sentence, under the step's ingredients, only on a step that uses that recipe ("brush with the gochujang glaze"). The recipe page lists every sibling; cook mode shows only the one you need now.
 - **Ingredient list:** amounts in a fixed column of terracotta-wash chips, item and note beside them.
 - **Steps:** terracotta numbered circles.
 - **Buttons:** primary terracotta, secondary white outlined, approve green, reject red outline that fills on hover; 12px corners, 200ms transitions, slight press scale.

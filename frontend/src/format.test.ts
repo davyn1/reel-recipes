@@ -1,4 +1,4 @@
-import { amountText, formatMinutes, formatRange, ingredientsInStep, plural } from "./format";
+import { amountText, formatMinutes, formatRange, ingredientsInStep, plural, recipesInStep } from "./format";
 
 const a = (text: string | null, min: number | null = null, max = min) => ({ text, min, max });
 
@@ -39,4 +39,18 @@ test("the ingredients a step names", () => {
   expect(names("Fry the GARLIC until golden.")).toEqual(["garlic"]);
   expect(names("Season with vinegar.")).toEqual([]); // whole names only
   expect(names("Toss with garlicky oil.")).toEqual([]);
+});
+
+test("the recipes from the same reel a step names", () => {
+  const glaze = { title: "Gochujang Glaze" };
+  const pickles = { title: "Quick Pickled Onions" };
+  const dip = { title: "Herb Dip" };
+  const all = [glaze, pickles, dip];
+  expect(recipesInStep("Brush the chicken with the gochujang glaze.", all)).toEqual([glaze]);
+  expect(recipesInStep("Spoon over the rest of the glaze", all)).toEqual([glaze]); // by its last word
+  expect(recipesInStep("Top with the pickled onions and serve.", all)).toEqual([pickles]);
+  expect(recipesInStep("Pile on the onions", all)).toEqual([pickles]); // plural or singular
+  expect(recipesInStep("Dip the bread in oil.", all)).toEqual([]); // "dip": too short to trust
+  expect(recipesInStep("Glazed carrots, not the glazes", [{ title: null }])).toEqual([]);
+  expect(recipesInStep("Roast for an hour.", all)).toEqual([]);
 });

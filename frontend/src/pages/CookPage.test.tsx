@@ -134,3 +134,21 @@ test("asks to keep the screen on, and says so when it's granted", async () => {
   expect(release).toHaveBeenCalled();
   delete (navigator as { wakeLock?: unknown }).wakeLock;
 });
+
+test("a step that uses another recipe from the same reel links to it", async () => {
+  const reel = "https://www.instagram.com/reel/FAKESAME/";
+  goTo("#/recipe/5/cook?step=2");
+  fakeApi([
+    fakeRecipe(5, "Sticky Chicken", { reel_url: reel, steps: ["Roast the chicken.", "Brush with the sticky glaze."] }),
+    fakeRecipe(6, "Sticky Glaze", { reel_url: reel }),
+    fakeRecipe(7, "Other Glaze"), // another reel: never linked
+  ]);
+  render(<App />);
+  const line = await screen.findByText(/Also in this reel/);
+  expect(within(line).getByRole("link", { name: "Sticky Glaze" })).toHaveAttribute("href", "#/recipe/6");
+  expect(within(line).getAllByRole("link")).toHaveLength(1);
+  // Step 1 doesn't use it, so it shows no link
+  await userEvent.click(screen.getByRole("button", { name: "Back" }));
+  expect(await screen.findByText("Roast the chicken.")).toBeInTheDocument();
+  expect(screen.queryByText(/Also in this reel/)).not.toBeInTheDocument();
+});

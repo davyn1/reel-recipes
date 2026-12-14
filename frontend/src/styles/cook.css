@@ -151,6 +151,11 @@
   text-wrap: pretty;
 }
 
+/* A recipe from the same reel that this step uses ("the glaze"), under the step's ingredients. */
+.cook-same-reel {
+  margin-top: 0.75rem;
+}
+
 /* The finished screen: a quiet ending in the heading voice, centred in the space the step used,
    with the reel one tap away to compare the result. Start again and Back stay in the bar. */
 .cook-main:has(.cook-done) {
