@@ -66,3 +66,35 @@ def test_search_is_paginated_with_totals(api):
 
 def test_overlong_query_is_refused(api):
     assert api.get("/api/recipes", params={"q": "x" * 201}).status_code == 422
+
+
+def plural_kitchen(api):
+    for n, (title, item) in enumerate([
+        ("Summer Salad", "Cherry tomato"),
+        ("Berry Crumble", "Strawberry"),
+        ("Blueberry Muffins", "Blueberries"),
+        ("Braised Short Rib", "Bay leaf"),
+        ("Peach Cobbler", "Peach"),
+    ]):
+        api.add(recipe(reel_url=f"https://www.instagram.com/reel/PL{n}/", title=title,
+                       ingredients=[{"item": item, "quantity": 1, "unit": None}]))
+
+
+@pytest.mark.parametrize("q, found", [
+    ("tomatoes", ["Summer Salad"]),  # plural query, singular ingredient
+    ("Tomato", ["Summer Salad"]),
+    ("berries", ["Berry Crumble", "Blueberry Muffins"]),  # -ies: berry and blueberries
+    ("berry", ["Berry Crumble", "Blueberry Muffins"]),  # -y: finds "blueberries" too
+    ("bay leaves", ["Braised Short Rib"]),  # -ves
+    ("peaches", ["Peach Cobbler"]),  # -ches
+    ("muffin", ["Blueberry Muffins"]),
+])
+def test_singular_and_plural_find_each_other(api, q, found):
+    plural_kitchen(api)
+    assert search(api, q) == found
+
+
+def test_plural_forms_never_hide_what_the_plain_query_finds(api):
+    plural_kitchen(api)
+    assert search(api, "noodles") == ["Fake Garlic Noodles"]  # "noodle" would find it too
+    assert search(api, "short ribs") == ["Braised Short Rib"]

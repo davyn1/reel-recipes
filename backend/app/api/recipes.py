@@ -8,6 +8,7 @@ from app import models
 from app.api.deps import VISIBLE, get_session
 from app.api.schemas import Page, RecipeDetail, RecipeSummary
 from app.importer.schema import normalize_text
+from app.search import search_forms
 
 router = APIRouter(prefix="/api/recipes", tags=["recipes"])
 
@@ -20,12 +21,14 @@ def _contains(column, needle: str):
 
 def matches(q: str):
     """Title or any ingredient name contains the query, compared in normalized form, so
-    "Tomato", "tomato" and "TOMATO!" all find "Cherry tomatoes". No plural handling yet."""
-    needle = normalize_text(q)
+    "Tomato", "tomato" and "TOMATO!" all find "Cherry tomatoes", and in any of its singular or
+    plural forms (app/search.py), so "tomatoes" finds "Tomato paste" too."""
+    needles = search_forms(normalize_text(q))
     in_ingredients = exists().where(
-        models.Ingredient.recipe_id == models.Recipe.id, _contains(models.Ingredient.item_normalized, needle)
+        models.Ingredient.recipe_id == models.Recipe.id,
+        or_(*(_contains(models.Ingredient.item_normalized, n) for n in needles)),
     )
-    return or_(_contains(models.Recipe.title_normalized, needle), in_ingredients)
+    return or_(*(_contains(models.Recipe.title_normalized, n) for n in needles), in_ingredients)
 
 
 @router.get("", response_model=Page)

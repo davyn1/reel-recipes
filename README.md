@@ -36,7 +36,7 @@ On a laptop the recipe page puts ingredients and steps side by side:
 1. **Export.** Muse writes saved reels as JSON: title, creator, ingredients (item, quantity, unit, notes), steps, servings, times, tags. Its output is inconsistent, so nothing is trusted blindly.
 2. **Import** (`backend/app/importer/`). Every record is validated with Pydantic. Only records that aren't objects or have no reel link are rejected, with a reason. Everything else is kept as far as it can be read: quantities like `1 1/2` or `6-7` keep their text plus a parsed min/max, units are normalized from a table (tbs, tbsp, tablespoon → tbsp), and the original JSON is stored untouched for checking Muse's accuracy later. Missing values stay missing; nothing is invented. Re-importing never duplicates (reel link plus title).
 3. **Review.** A recipe with no ingredients, no steps, mostly missing quantities, or servings and times that can't be read is held back with a plain reason. It shows up in browse only once approved.
-4. **API** (`backend/app/api/`, FastAPI on SQLite). Browse (imported and approved recipes, paged), search by title or ingredient, one recipe in full, and the review queue with approve and reject. Schema changes go through Alembic migrations, so review decisions are never lost.
+4. **API** (`backend/app/api/`, FastAPI on SQLite). Browse (imported and approved recipes, paged), search by title or ingredient (singular and plural find each other: "tomatoes" finds "tomato"), one recipe in full, and the review queue with approve and reject. Schema changes go through Alembic migrations, so review decisions are never lost.
 5. **Web app** (`frontend/`, React and TypeScript). Hash routes, no router or state library. It talks only to the API above.
 
 ## Design decisions
