@@ -100,15 +100,15 @@ In Windows PowerShell, piping one program into another changes the token on the 
 
 From then on, every push to `main` deploys itself once CI passes (`.github/workflows/ci.yml`). The deploy token lasts a year; renew it with the last command. `fly deploy` from your own PC also works, unless antivirus HTTPS scanning gets in the way.
 
-Your database never goes into the image (`.dockerignore` leaves out `data/` and every `.db`); upload it to the volume separately, then restart so the app opens the new file:
+Your database never goes into the image (`.dockerignore` leaves out `data/` and every `.db`). It moves between your PC and the hosted app with `app.sync` (from `backend/`):
 
 ```
-fly ssh sftp put data/reel-recipes.db /data/upload.db
-fly ssh console -C "mv /data/upload.db /data/reel-recipes.db"
-fly apps restart yums-recipes
+.venv/Scripts/python -m app.sync push      # first time: upload data/reel-recipes.db (add --force: nothing to compare with yet)
+.venv/Scripts/python -m app.sync pull      # hosted copy -> data/reel-recipes.db
+.venv/Scripts/python -m app.sync status
 ```
 
-After that, the hosted copy holds your review decisions. To import a new export, fetch it first (`fly ssh sftp get /data/reel-recipes.db data/reel-recipes.db`), import locally, then upload it again as above, so decisions made on your phone aren't overwritten.
+After that, the hosted copy is the main one: it holds the decisions you make on your phone. To add a new export, **pull, import, push**. Push refuses if the hosted copy changed since your last pull (you approved something on your phone meanwhile), so it never overwrites those decisions; pull again, re-import, and push. Pull refuses to drop an import you haven't pushed. Each one keeps the copy it replaces in `data/backups/`.
 
 ## Your data
 
