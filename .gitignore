@@ -32,3 +32,6 @@ Thumbs.db
 # Impeccable review captures and decision pages (local working files)
 .impeccable/review/
 .impeccable/questions/
+
+# Impeccable design-review working files (reports, captures)
+.impeccable/
