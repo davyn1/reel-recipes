@@ -4,7 +4,7 @@
 
 The API in app.main has no login, so this wraps it instead of changing it. Every request needs
 HTTP Basic auth with the password in REEL_RECIPES_PASSWORD (any username). The browser asks
-once and remembers it. Only /api/health stays open, for Fly's health checks. Without a password
+once and remembers it. Only /api/health (for Fly's health checks) and the app icon and manifest stay open. Without a password
 of at least MIN_PASSWORD_LENGTH characters the server refuses to start, so it never runs open.
 
 The one exception is the public demo (REEL_RECIPES_DEMO=true, see app/demo.py): made-up recipes
@@ -27,7 +27,16 @@ from app.config import DB_PATH, PROJECT_DIR
 from app.main import app as api_app
 
 MIN_PASSWORD_LENGTH = 12
-OPEN_PATHS = {"/api/health"}
+# Open without the password: Fly's health check, and the app icon and manifest, which phones fetch
+# for the home screen without sending the login. None of them holds any recipe data.
+OPEN_PATHS = {
+    "/api/health",
+    "/icon.svg",
+    "/icon-192.png",
+    "/icon-512.png",
+    "/apple-touch-icon.png",
+    "/manifest.webmanifest",
+}
 
 
 def _password_from(headers: list[tuple[bytes, bytes]]) -> str | None:

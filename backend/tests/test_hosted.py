@@ -18,6 +18,8 @@ def auth(password: str, user: str = "cook") -> dict[str, str]:
 @pytest.fixture
 def dist(tmp_path):
     (tmp_path / "index.html").write_text("<!doctype html><title>reel-recipes</title>")
+    (tmp_path / "icon-192.png").write_bytes(b"fake png")
+    (tmp_path / "manifest.webmanifest").write_text('{"name": "Reel Recipes"}')
     return tmp_path
 
 
@@ -59,6 +61,14 @@ def test_the_password_opens_the_api_and_frontend(client):
 
 def test_health_check_stays_open(client):
     assert client.get("/api/health").json() == {"status": "ok"}
+
+
+def test_the_app_icon_and_manifest_stay_open_for_the_home_screen(client):
+    assert client.get("/icon-192.png").content == b"fake png"
+    assert client.get("/manifest.webmanifest").json() == {"name": "Reel Recipes"}
+    # Only those exact files: anything else, even another image, still needs the password
+    assert client.get("/icon-192.png/../index.html").status_code == 401
+    assert client.get("/other.png").status_code == 401
 
 
 @pytest.mark.parametrize("password", [None, "", "short"])
