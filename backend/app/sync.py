@@ -8,6 +8,7 @@ The hosted copy is the main one: approvals made on your phone live there. To add
 pull, import, push. Push refuses if the hosted copy changed since your last pull (you approved
 something on your phone meanwhile), so it never overwrites decisions you haven't got; pull again,
 re-import, then push. Pull refuses if your copy has changes you haven't pushed (a new import).
+Its state is in data/sync/state.json.
 --force overrides either check. Every pull and push first keeps the copy it replaces in
 data/backups/.
 
@@ -177,6 +178,18 @@ class Sync:
         return f"Last pull or push: {state['at']}. Your copy {local}. (Push checks the hosted copy itself.)"
 
 
+def default_paths(data: Path | None = None) -> tuple[Path, Path]:
+    """Where sync keeps its state and backups: in subfolders of data/, never data/ itself, where
+    every *.json is read as a Muse export. A state file from before this move is moved over."""
+    data = data or Path(DB_PATH).parent
+    state = data / "sync" / "state.json"
+    old = data / "sync.json"
+    if old.exists() and not state.exists():
+        state.parent.mkdir(parents=True, exist_ok=True)
+        old.replace(state)
+    return state, data / "backups"
+
+
 def app_name(fly_toml: Path = PROJECT_DIR / "fly.toml") -> str:
     return tomllib.loads(fly_toml.read_text(encoding="utf-8"))["app"]
 
@@ -188,8 +201,8 @@ def main(argv=None) -> int:
     parser.add_argument("--app", default=None, help="Fly app (default: from fly.toml)")
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    data = Path(DB_PATH).parent
-    sync = Sync(Path(DB_PATH), FlyRemote(args.app or app_name()), data / "sync.json", data / "backups")
+    state, backups = default_paths()
+    sync = Sync(Path(DB_PATH), FlyRemote(args.app or app_name()), state, backups)
     try:
         print(getattr(sync, args.action)(**({"force": args.force} if args.action != "status" else {})))
     except SyncError as e:

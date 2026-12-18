@@ -11,7 +11,8 @@ from app import models
 from app.db import make_engine
 from app.importer.run import import_files
 from app.snapshot import snapshot
-from app.sync import Sync, SyncError, fingerprint
+from app.importer.parse import EXPORT_GLOB
+from app.sync import Sync, SyncError, default_paths, fingerprint
 
 SAMPLE = Path(__file__).parent / "fixtures" / "sample_export.json"
 
@@ -144,3 +145,12 @@ def test_fingerprint_follows_content_not_bytes(tmp_path):
     assert fingerprint(a) == fingerprint(tmp_path / "b.db")
     decide(a, "approved")
     assert fingerprint(a) != fingerprint(tmp_path / "b.db")
+
+
+def test_sync_state_never_sits_where_exports_are_read(tmp_path):
+    # data/*.json are all read as Muse exports: a state file there broke every plain import
+    (tmp_path / "sync.json").write_text('{"hosted": "x", "local": "x", "at": "then"}')
+    state, backups = default_paths(tmp_path)
+    assert state.read_text().startswith('{"hosted"')  # an older state file is moved, not lost
+    assert list(tmp_path.glob(EXPORT_GLOB)) == []
+    assert state.parent != tmp_path and backups.parent == tmp_path
