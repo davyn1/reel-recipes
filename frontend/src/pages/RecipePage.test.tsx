@@ -28,7 +28,7 @@ test("shows the whole recipe with the original text", async () => {
   expect(screen.getByText("by fake_cook")).toBeInTheDocument();
   // Each fact on its own tile; what Muse didn't state says so instead of being left out or guessed.
   const facts = [...document.querySelectorAll(".fact-tiles > div")].map((d) => d.textContent);
-  expect(facts).toEqual(["Serves4–6", "Prep1\u00a0hr", "CookNot stated"]);
+  expect(facts).toEqual(["Servings4–6", "Prep1\u00a0hr", "CookNot stated"]);
   expect(within(screen.getByRole("list", { name: "Tags" })).getByText("Vietnamese")).toBeInTheDocument();
   // Search doesn't cover tags, so a tag is text, not something to tap
   expect(screen.queryByRole("link", { name: "Vietnamese" })).not.toBeInTheDocument();

@@ -64,7 +64,7 @@ test("the part of the card a reason is about says Check this", async () => {
     });
   expect(marks("Pork Ragu")).toEqual(["Ingredients"]);
   expect(marks("Smoothie")).toEqual(["Ingredients", "Steps"]);
-  expect(marks("Stew")).toEqual(["Servesa crowd"]);
+  expect(marks("Stew")).toEqual(["Servingsa crowd"]);
 });
 
 test("each decision button names the recipe it applies to", async () => {

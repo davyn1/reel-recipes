@@ -27,11 +27,11 @@ export function CheckThis() {
   );
 }
 
-/** Serves, prep and cook, each on its own tile; an empty tile says what Muse didn't state. On a
+/** Servings, prep and cook, each on its own tile; an empty tile says what Muse didn't state. On a
     review card, a tile the reason is about says "Check this". */
 export function FactTiles({ recipe, flagged }: { recipe: Recipe; flagged?: Set<ReviewField> }) {
   const facts: { field: ReviewField; label: string; value: string | null }[] = [
-    { field: "servings", label: "Serves", value: servings(recipe.servings) },
+    { field: "servings", label: "Servings", value: servings(recipe.servings) },
     { field: "prep", label: "Prep", value: formatMinutes(recipe.prep_minutes) },
     { field: "cook", label: "Cook", value: formatMinutes(recipe.cook_minutes) },
   ];
