@@ -108,7 +108,18 @@ Your database never goes into the image (`.dockerignore` leaves out `data/` and 
 .venv/Scripts/python -m app.sync status
 ```
 
-After that, the hosted copy is the main one: it holds the decisions you make on your phone. To add a new export, **pull, import, push**. Push refuses if the hosted copy changed since your last pull (you approved something on your phone meanwhile), so it never overwrites those decisions; pull again, re-import, and push. Pull refuses to drop an import you haven't pushed. Each one keeps the copy it replaces in `data/backups/`.
+After that, the hosted copy is the main one: it holds the decisions you make on your phone.
+
+**To add a new export**, save it in `data/` and publish it (from `backend/`):
+
+```
+.venv/Scripts/python -m app.publish --dry-run   # check and preview only
+.venv/Scripts/python -m app.publish             # every data/*.json, or name files
+```
+
+Publish is the data pipeline. It runs from your PC, not GitHub Actions, because real exports never go through the public repo. It validates the files (a broken one stops everything before anything is sent), previews the import against a fresh copy of the hosted database, and stops if nothing is new. Then it backs up the hosted database on the server (keeping the last 5), imports there in one transaction, and refreshes your local copy. Because the import happens on the server, decisions made on your phone are never copied over.
+
+`app.sync` is still there to work on a copy by hand: **pull, import, push**. Push refuses if the hosted copy changed since your last pull (you approved something on your phone meanwhile), so it never overwrites those decisions; pull again, re-import, and push. Pull refuses to drop an import you haven't pushed. Each one keeps the copy it replaces in `data/backups/`.
 
 ## Your data
 

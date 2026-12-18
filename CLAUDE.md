@@ -69,6 +69,8 @@ npm run typecheck && npm test && npm run build
 
 # hosted on Fly.io as yums-recipes: CI deploys every push to main that passes; setup in README
 # (fly deploy from this PC fails: Avast's HTTPS scanning breaks the build connection)
+# new exports to the hosted app (from backend/): check, preview, back up, import on the server
+.venv/Scripts/python -m app.publish [--dry-run] [FILE ...]
 # database to and from the hosted app (from backend/): pull, import, push
 .venv/Scripts/python -m app.sync [pull|push|status]
 
