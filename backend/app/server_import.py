@@ -24,15 +24,21 @@ from app.snapshot import snapshot
 KEEP_BACKUPS = 5
 
 
+def backup_database(db: Path, backups: Path) -> Path:
+    """A consistent copy of `db` in `backups`, before an import; only the last KEEP_BACKUPS stay."""
+    backups.mkdir(parents=True, exist_ok=True)
+    backup = backups / f"before-import-{datetime.now():%Y%m%d-%H%M%S-%f}.db"
+    snapshot(db, backup)
+    for old in sorted(backups.glob("before-import-*.db"))[:-KEEP_BACKUPS]:
+        old.unlink()
+    return backup
+
+
 def run(db: Path, incoming: Path, backups: Path) -> str:
     files = sorted(incoming.glob(EXPORT_GLOB))
     if not files:
         raise ExportParseError(f"no export files in {incoming}")
-    backups.mkdir(parents=True, exist_ok=True)
-    backup = backups / f"before-import-{datetime.now():%Y%m%d-%H%M%S}.db"
-    snapshot(db, backup)
-    for old in sorted(backups.glob("before-import-*.db"))[:-KEEP_BACKUPS]:
-        old.unlink()
+    backup = backup_database(db, backups)
     engine = make_engine(db)
     try:
         with Session(engine) as session, session.begin():

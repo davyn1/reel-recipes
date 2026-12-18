@@ -4,7 +4,8 @@
 
 The API in app.main has no login, so this wraps it instead of changing it. Every request needs
 HTTP Basic auth with the password in REEL_RECIPES_PASSWORD (any username). The browser asks
-once and remembers it. Only /api/health (for Fly's health checks) and the app icon and manifest stay open. Without a password
+once and remembers it. Only /api/health (for Fly's health checks) and the app icon and manifest stay open, plus Muse's
+upload to /api/import, which brings its own token (app/api/imports.py). Without a password
 of at least MIN_PASSWORD_LENGTH characters the server refuses to start, so it never runs open.
 
 The one exception is the public demo (REEL_RECIPES_DEMO=true, see app/demo.py): made-up recipes
@@ -29,6 +30,7 @@ from app.main import app as api_app
 MIN_PASSWORD_LENGTH = 12
 # Open without the password: Fly's health check, and the app icon and manifest, which phones fetch
 # for the home screen without sending the login. None of them holds any recipe data.
+UPLOAD_PATH = "/api/import"
 OPEN_PATHS = {
     "/api/health",
     "/icon.svg",
@@ -37,6 +39,17 @@ OPEN_PATHS = {
     "/apple-touch-icon.png",
     "/manifest.webmanifest",
 }
+
+
+def _token_upload(path: str, scope: Scope) -> bool:
+    """Muse's upload: /api/import with a Bearer token. It passes the password gate because the
+    endpoint checks that token itself (app/api/imports.py), and the token works nowhere else."""
+    if path != UPLOAD_PATH or scope.get("method") != "POST":
+        return False
+    return any(
+        name.lower() == b"authorization" and value.decode("latin-1").lower().startswith("bearer ")
+        for name, value in scope.get("headers", [])
+    )
 
 
 def _password_from(headers: list[tuple[bytes, bytes]]) -> str | None:
@@ -86,7 +99,7 @@ def create_app(password: str | None, dist_dir: Path, *, public_demo: bool = Fals
             await api_app(scope, receive, send)
             return
         path = scope.get("path", "")
-        if not public_demo and path not in OPEN_PATHS:
+        if not public_demo and path not in OPEN_PATHS and not _token_upload(path, scope):
             given = _password_from(scope.get("headers", []))
             if given is None or not secrets.compare_digest(given.encode("utf-8"), expected):
                 await refused(scope, receive, send)

@@ -110,7 +110,16 @@ Your database never goes into the image (`.dockerignore` leaves out `data/` and 
 
 After that, the hosted copy is the main one: it holds the decisions you make on your phone.
 
-**To add a new export**, save it in `data/` and publish it (from `backend/`):
+**New exports arrive by themselves**: Muse posts each one to the app's upload endpoint, `POST /api/import`, with a secret upload token, and the app imports it as it arrives (backing up the database first). Recipes that need review wait in the review queue. The token can only add recipes; it opens nothing else, and uploads are off until it's set. Set it once, in PowerShell; this makes a random token, sets it on Fly and leaves it on your clipboard to paste into Muse's task:
+
+```powershell
+$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); Set-Clipboard ([Convert]::ToBase64String($b) -replace '[+/=]',''); Remove-Variable b
+fly secrets set "REEL_RECIPES_IMPORT_TOKEN=$((Get-Clipboard -Raw).Trim())" --app yums-recipes
+```
+
+Then give Muse's task the address `https://yums-recipes.fly.dev/api/import`, the header `Authorization: Bearer <token>` and the export as a JSON body (`Content-Type: application/json`). To try it by hand: `curl -X POST https://yums-recipes.fly.dev/api/import -H "Authorization: Bearer <token>" -H "Content-Type: application/json" --data-binary "@recipes.json"`.
+
+**To add an export by hand** instead, save it in `data/` and publish it (from `backend/`):
 
 ```
 .venv/Scripts/python -m app.publish --dry-run   # check and preview only

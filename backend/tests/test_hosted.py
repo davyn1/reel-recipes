@@ -80,3 +80,23 @@ def test_refuses_to_start_without_a_real_password(dist, password):
 def test_refuses_to_start_without_a_built_frontend(tmp_path):
     with pytest.raises(RuntimeError, match="npm run build"):
         create_app(PASSWORD, tmp_path)
+
+
+def test_muses_upload_gets_past_the_password_and_the_endpoint_checks_its_token(client, monkeypatch):
+    monkeypatch.setenv("REEL_RECIPES_IMPORT_TOKEN", "fake-upload-token-for-tests-only")
+    export = '[{"reel_url": "https://www.instagram.com/reel/GATE1/", "title": "Gate Soup", "steps": ["Stir."]}]'
+    good = client.post("/api/import", content=export, headers={"Authorization": "Bearer fake-upload-token-for-tests-only"})
+    assert good.status_code == 200 and good.json()["file"].startswith("upload-")
+    wrong = client.post("/api/import", content=export, headers={"Authorization": "Bearer wrong"})
+    assert wrong.status_code == 401 and "upload token" in wrong.text  # refused by the endpoint, not the gate
+
+
+@pytest.mark.parametrize("method, path, headers", [
+    ("post", "/api/import", {}),  # no token: the password is needed
+    ("get", "/api/import", {"Authorization": "Bearer anything"}),  # only POST
+    ("get", "/api/recipes", {"Authorization": "Bearer anything"}),  # the token opens nothing else
+    ("post", "/api/review/1", {"Authorization": "Bearer anything"}),
+])
+def test_a_bearer_token_opens_nothing_but_the_upload(client, method, path, headers):
+    response = getattr(client, method)(path, headers=headers)
+    assert response.status_code == 401 and "Password" in response.text
