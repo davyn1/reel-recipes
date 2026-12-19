@@ -18,19 +18,15 @@ logged in. The app's name is read from fly.toml.
 """
 
 import argparse
-import shutil
 import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
-from sqlalchemy.orm import Session
-
 from app.config import DB_PATH
-from app.db import make_engine
 from app.importer.parse import EXPORT_GLOB, ExportParseError, find_export_files, load_file
-from app.importer.run import ImportSummary, database_totals, format_summary, import_files
+from app.importer.run import ImportSummary, format_summary, import_into
 from app.sync import FlyRemote, Sync, SyncError, app_name, default_paths
 
 REMOTE_INCOMING = "/data/incoming"
@@ -57,14 +53,7 @@ def preview(server: Server, files: list[Path]) -> tuple[ImportSummary, str]:
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "hosted.db"
         server.download(copy)
-        engine = make_engine(copy)
-        try:
-            with Session(engine) as session, session.begin():
-                summary = import_files(session, files)
-            with Session(engine) as session:
-                totals = database_totals(session)
-        finally:
-            engine.dispose()
+        summary, totals = import_into(copy, files)
     return summary, format_summary(summary, totals)
 
 

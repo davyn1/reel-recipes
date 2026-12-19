@@ -164,6 +164,19 @@ def database_totals(session: Session) -> dict[str, int]:
     }
 
 
+def import_into(db: str | Path, files: list[Path]) -> tuple[ImportSummary, dict[str, int]]:
+    """Import `files` into the SQLite file `db` in one transaction, and count what it then holds.
+    Raises ExportParseError before writing anything."""
+    engine = make_engine(db)
+    try:
+        with Session(engine) as session, session.begin():
+            summary = import_files(session, files)
+        with Session(engine) as session:
+            return summary, database_totals(session)
+    finally:
+        engine.dispose()
+
+
 def format_summary(summary: ImportSummary, totals: dict[str, int]) -> str:
     name = lambda o: f"{o.source_file}#{o.index}  {o.title or '(no title)'}"
     lines = [
@@ -201,17 +214,11 @@ def main(argv=None) -> int:
     if not files:
         print(f"No export files found (looked for data/{EXPORT_GLOB}).")
         return 1
-    engine = make_engine(args.db)
     try:
-        with Session(engine) as session, session.begin():
-            summary = import_files(session, files)
+        summary, totals = import_into(args.db, files)
     except ExportParseError as e:
-        engine.dispose()
         print(f"PARSE ERROR {e}\nNothing was imported.")
         return 1
-    with Session(engine) as session:
-        totals = database_totals(session)
-    engine.dispose()
     print(f"Imported {len(files)} file(s) into {args.db}")
     print(format_summary(summary, totals))
     return 0

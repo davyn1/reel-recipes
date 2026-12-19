@@ -13,12 +13,9 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from sqlalchemy.orm import Session
-
 from app.config import DB_PATH
-from app.db import make_engine
 from app.importer.parse import EXPORT_GLOB, ExportParseError
-from app.importer.run import database_totals, format_summary, import_files
+from app.importer.run import format_summary, import_into
 from app.snapshot import snapshot
 
 KEEP_BACKUPS = 5
@@ -39,14 +36,7 @@ def run(db: Path, incoming: Path, backups: Path) -> str:
     if not files:
         raise ExportParseError(f"no export files in {incoming}")
     backup = backup_database(db, backups)
-    engine = make_engine(db)
-    try:
-        with Session(engine) as session, session.begin():
-            summary = import_files(session, files)
-        with Session(engine) as session:
-            totals = database_totals(session)
-    finally:
-        engine.dispose()
+    summary, totals = import_into(db, files)
     return f"{format_summary(summary, totals)}\nThe database as it was before is in {backup}."
 
 
